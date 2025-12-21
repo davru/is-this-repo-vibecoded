@@ -7,7 +7,7 @@ import { Button } from './components/ui/button'
 import { Input } from './components/ui/input'
 import { ThemeToggle } from './components/ThemeToggle'
 
-const API_URL = 'http://localhost:8000'
+const API_URL = import.meta.env.VITE_API_URL || '/api'
 
 function App() {
   const [repoUrl, setRepoUrl] = useState('')

@@ -13,8 +13,16 @@ from app.analyzers.metadata_analyzer import MetadataAnalyzer
 app = FastAPI(title="Is This Repo Vibe Coded?")
 
 # Enable CORS for frontend
+# Allow localhost for development and Vercel domains for production
+allowed_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://*.vercel.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_origins=["http://localhost:5173", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],

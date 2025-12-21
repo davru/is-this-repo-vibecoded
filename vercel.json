@@ -1,0 +1,33 @@
+{
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "devCommand": "cd frontend && npm run dev",
+  "installCommand": "npm install --prefix frontend && pip install -r backend/requirements.txt",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "runtime": "python3.12",
+      "maxDuration": 60
+    }
+  },
+  "excludeFiles": [
+    "**/__pycache__/**",
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/.vscode/**",
+    "**/tests/**",
+    "**/*.pyc",
+    "**/.env*",
+    "**/scripts/**"
+  ]
+}

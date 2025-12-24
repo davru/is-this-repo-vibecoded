@@ -124,11 +124,11 @@ async def analyze_repo(request: AnalyzeRequest):
         )
     
     # Calculate weighted score
-    # Metadata is weighted heavily as repo characteristics are very telling
+    # Metadata is weighted most heavily as repo characteristics are very telling
     weights = {
         "commit": 0.30,
-        "code": 0.30,
-        "metadata": 0.40,
+        "code": 0.25,
+        "metadata": 0.45,
     }
     
     total_score = (
@@ -165,7 +165,12 @@ async def analyze_repo(request: AnalyzeRequest):
     
     # Process code findings
     for signal in code_analysis["signals"]:
-        severity = "critical" if code_analysis["score"] > 60 else "warning" if code_analysis["score"] > 30 else "info"
+        # Override severity for specific low-impact signals
+        if "Multiple badges in README" in signal:
+            severity = "info"  # Always informational for moderate badge count
+        else:
+            severity = "critical" if code_analysis["score"] > 60 else "warning" if code_analysis["score"] > 30 else "info"
+        
         findings.append(Finding(
             severity=severity,
             category="code",

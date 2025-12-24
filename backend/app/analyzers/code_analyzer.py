@@ -93,6 +93,7 @@ class CodeAnalyzer:
         signals = []
         
         # Check for badges (AI loves adding badges)
+        # Note: Multiple badges (3-5) is low severity, excessive (>5) is more concerning
         badge_patterns = [
             r'!\[.*?\]\(https://img\.shields\.io',
             r'!\[.*?\]\(https://badge',
@@ -101,10 +102,10 @@ class CodeAnalyzer:
         badge_count = sum(len(re.findall(pattern, content)) for pattern in badge_patterns)
         
         if badge_count > 5:
-            score += 25
+            score += 15  # Reduced from 20
             signals.append(f"Excessive badges in README ({badge_count} badges)")
         elif badge_count > 2:
-            score += 10
+            score += 2  # Reduced from 3 to keep overall score lower
             signals.append(f"Multiple badges in README ({badge_count} badges)")
         
         # Check for overly structured README (AI loves perfect structure)

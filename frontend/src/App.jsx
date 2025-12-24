@@ -1,7 +1,11 @@
 import { useState } from 'react'
-import { Search, Loader2 } from 'lucide-react'
+import { Search, Loader2, Github, Sparkles } from 'lucide-react'
 import AnalysisResults from './components/AnalysisResults'
 import ErrorMessage from './components/ErrorMessage'
+import { Card } from './components/ui/card'
+import { Button } from './components/ui/button'
+import { Input } from './components/ui/input'
+import { ThemeToggle } from './components/ThemeToggle'
 
 const API_URL = 'http://localhost:8000'
 
@@ -70,65 +74,131 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        {/* Header */}
-        <header className="mb-16">
-          <h1 className="text-4xl font-light text-black mb-3 tracking-tight">
-            Is this repo vibe coded?
+    <div className="min-h-screen bg-white dark:bg-black transition-colors">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {/* Theme Toggle */}
+        <div className="flex justify-end mb-6 sm:mb-8">
+          <ThemeToggle />
+        </div>
+
+        {/* Enhanced Hero Section */}
+        <header className="mb-12 sm:mb-16 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-gray-200 dark:border-gray-800 mb-6 sm:mb-8 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <Sparkles className="w-3 h-3" />
+            AI Code Detection
+          </div>
+          
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-black dark:text-white mb-4 sm:mb-6 tracking-tighter leading-none px-4">
+            Is this repo
+            <br />
+            <span className="italic">vibe coded</span>?
           </h1>
-          <p className="text-gray-500 text-sm">
-            Analyze GitHub repositories to detect AI-generated code patterns
+          
+          <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 px-4">
+            Detect AI-generated code patterns through heuristic analysis of commit history, 
+            code structure, and repository metadata
           </p>
+
+          {/* Stats */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-12 mb-8 sm:mb-12 text-xs sm:text-sm px-4">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-black dark:bg-white"></div>
+              <span className="text-gray-600 dark:text-gray-400">30% Commits</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-black dark:bg-white"></div>
+              <span className="text-gray-600 dark:text-gray-400">25% Code</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-black dark:bg-white"></div>
+              <span className="text-gray-600 dark:text-gray-400">45% Metadata</span>
+            </div>
+          </div>
         </header>
 
         {/* Input Form */}
-        <form onSubmit={analyzeRepo} className="mb-12">
-          <div className="border border-gray-200 rounded-none">
-            <div className="flex">
-              <input
-                id="repo-url"
-                type="text"
-                value={repoUrl}
-                onChange={(e) => setRepoUrl(e.target.value)}
-                placeholder="username/repo or https://github.com/username/repo"
-                className="flex-1 px-4 py-3 border-0 focus:outline-none focus:ring-1 focus:ring-black text-sm"
-                disabled={loading}
-              />
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-6 py-3 bg-black text-white text-sm font-medium hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Analyzing
-                  </>
-                ) : (
-                  <>
-                    <Search className="w-4 h-4" />
-                    Analyze
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </form>
+        <div className="mb-8 max-w-3xl mx-auto">
+          <Card className="overflow-hidden">
+            <form onSubmit={analyzeRepo}>
+              <div className="flex flex-col sm:flex-row">
+                <div className="flex-1 relative">
+                  <Github className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-600" />
+                  <Input
+                    type="text"
+                    value={repoUrl}
+                    onChange={(e) => setRepoUrl(e.target.value)}
+                    placeholder="username/repo or https://github.com/username/repo"
+                    className="sm:border-r-0 pl-11 focus:ring-0 focus:border-gray-200 dark:focus:border-gray-800"
+                    disabled={loading}
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="flex-shrink-0 rounded-none w-full sm:w-auto"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Analyzing
+                    </>
+                  ) : (
+                    <>
+                      <Search className="w-4 h-4" />
+                      Analyze
+                    </>
+                  )}
+                </Button>
+              </div>
+            </form>
+          </Card>
+          
+          {/* Quick hint */}
+          <p className="text-center text-xs text-gray-400 dark:text-gray-600 mt-3 px-4">
+            Enter any public GitHub repository URL or shorthand (e.g., facebook/react)
+          </p>
+        </div>
 
         {/* Error Message */}
-        {error && <ErrorMessage error={error} />}
+        {error && <div className="max-w-3xl mx-auto mb-8"><ErrorMessage error={error} /></div>}
 
         {/* Loading State */}
         {loading && (
-          <div className="border border-gray-200 py-16 text-center">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-gray-400" />
-            <p className="text-gray-500 text-sm">Analyzing repository</p>
+          <div className="max-w-3xl mx-auto">
+            <Card>
+              <div className="py-16 sm:py-20 text-center px-4">
+                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-gray-400 dark:text-gray-600" />
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Analyzing repository patterns</p>
+                <p className="text-gray-400 dark:text-gray-600 text-xs mt-2">This may take a few moments</p>
+              </div>
+            </Card>
           </div>
         )}
 
         {/* Results */}
-        {results && !loading && <AnalysisResults results={results} />}
+        {results && !loading && (
+          <div className="max-w-3xl mx-auto">
+            <AnalysisResults results={results} />
+          </div>
+        )}
+
+        {/* Footer */}
+        {!results && !loading && !error && (
+          <footer className="mt-16 sm:mt-20 pt-8 sm:pt-12 border-t border-gray-200 dark:border-gray-800">
+            <div className="text-center px-4">
+              <p className="text-xs text-gray-400 dark:text-gray-600 mb-4 sm:mb-6">
+                Powered by heuristic pattern analysis — not machine learning
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-xs text-gray-500 dark:text-gray-400">
+                <span>Commit Analysis</span>
+                <span className="hidden sm:inline text-gray-300 dark:text-gray-700">•</span>
+                <span>Code Structure</span>
+                <span className="hidden sm:inline text-gray-300 dark:text-gray-700">•</span>
+                <span>Repository Metadata</span>
+              </div>
+            </div>
+          </footer>
+        )}
       </div>
     </div>
   )

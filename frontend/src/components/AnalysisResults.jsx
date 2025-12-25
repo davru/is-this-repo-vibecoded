@@ -1,7 +1,49 @@
-import { CheckCircle, AlertTriangle, Info } from 'lucide-react'
+import { AlertCircle, AlertTriangle, Info } from 'lucide-react'
 
 function AnalysisResults({ results }) {
-  const { is_vibe_coded, confidence, breakdown, signals } = results
+  const { risk_level, confidence_score, summary, findings, breakdown } = results
+
+  const getRiskDisplay = () => {
+    switch (risk_level) {
+      case 'high':
+        return {
+          label: 'High Risk',
+          description: 'Strong indicators of AI generation',
+          icon: AlertTriangle
+        }
+      case 'medium':
+        return {
+          label: 'Medium Risk',
+          description: 'Some indicators of AI generation',
+          icon: AlertCircle
+        }
+      default:
+        return {
+          label: 'Low Risk',
+          description: 'Minimal indicators of AI generation',
+          icon: Info
+        }
+    }
+  }
+
+  const getSeverityDisplay = (severity) => {
+    switch (severity) {
+      case 'critical':
+        return { label: 'Critical', symbol: '●' }
+      case 'warning':
+        return { label: 'Warning', symbol: '◐' }
+      default:
+        return { label: 'Info', symbol: '○' }
+    }
+  }
+
+  const riskDisplay = getRiskDisplay()
+  const RiskIcon = riskDisplay.icon
+
+  // Group findings by severity
+  const criticalFindings = findings.filter(f => f.severity === 'critical')
+  const warningFindings = findings.filter(f => f.severity === 'warning')
+  const infoFindings = findings.filter(f => f.severity === 'info')
 
   return (
     <div className="border border-gray-200">
@@ -9,17 +51,16 @@ function AnalysisResults({ results }) {
       <div className="border-b border-gray-200 p-6">
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-start gap-3">
-            {is_vibe_coded ? (
-              <AlertTriangle className="w-6 h-6 text-black flex-shrink-0 mt-1" />
-            ) : (
-              <CheckCircle className="w-6 h-6 text-black flex-shrink-0 mt-1" />
-            )}
+            <RiskIcon className="w-6 h-6 text-black flex-shrink-0 mt-1" />
             <div>
               <h2 className="text-2xl font-light text-black mb-1">
-                {is_vibe_coded ? 'Likely AI-generated' : 'Likely human-written'}
+                {riskDisplay.label}
               </h2>
-              <p className="text-sm text-gray-500">
-                Confidence: {confidence}%
+              <p className="text-sm text-gray-500 mb-2">
+                {summary}
+              </p>
+              <p className="text-xs text-gray-400">
+                Confidence: {confidence_score}%
               </p>
             </div>
           </div>
@@ -29,12 +70,12 @@ function AnalysisResults({ results }) {
         <div className="w-full bg-gray-100 h-1">
           <div
             className="bg-black h-1 transition-all duration-500"
-            style={{ width: `${confidence}%` }}
+            style={{ width: `${confidence_score}%` }}
           />
         </div>
       </div>
 
-      {/* Breakdown */}
+      {/* Score Breakdown */}
       <div className="border-b border-gray-200 p-6">
         <h3 className="text-xs uppercase tracking-wider text-gray-500 mb-4">
           Score Breakdown
@@ -44,37 +85,101 @@ function AnalysisResults({ results }) {
             <div className="text-2xl font-light text-black mb-1">
               {breakdown.commit_score}
             </div>
-            <div className="text-xs text-gray-500">Commits</div>
+            <div className="text-xs text-gray-500">Commit Patterns</div>
+            <div className="text-xs text-gray-400 mt-1">
+              Analyzes commit messages, sizes, and timing
+            </div>
           </div>
           <div>
             <div className="text-2xl font-light text-black mb-1">
               {breakdown.code_score}
             </div>
             <div className="text-xs text-gray-500">Code Quality</div>
+            <div className="text-xs text-gray-400 mt-1">
+              Checks file structure and patterns
+            </div>
           </div>
           <div>
             <div className="text-2xl font-light text-black mb-1">
               {breakdown.metadata_score}
             </div>
-            <div className="text-xs text-gray-500">Metadata</div>
+            <div className="text-xs text-gray-500">Repository Metadata</div>
+            <div className="text-xs text-gray-400 mt-1">
+              Examines repo age, activity, and engagement
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Signals */}
-      {signals.length > 0 && (
+      {/* Findings grouped by severity */}
+      {(criticalFindings.length > 0 || warningFindings.length > 0 || infoFindings.length > 0) && (
         <div className="p-6">
           <h3 className="text-xs uppercase tracking-wider text-gray-500 mb-4">
-            Detected Signals ({signals.length})
+            Findings ({findings.length})
           </h3>
-          <div className="space-y-3">
-            {signals.map((signal, index) => (
-              <div key={index} className="flex items-start gap-3 text-sm">
-                <span className="text-gray-400 flex-shrink-0">—</span>
-                <span className="text-gray-700">{signal}</span>
+
+          {/* Critical Findings */}
+          {criticalFindings.length > 0 && (
+            <div className="mb-6">
+              <div className="text-xs uppercase tracking-wider text-gray-400 mb-3">
+                ● Critical
               </div>
-            ))}
-          </div>
+              <div className="space-y-3 pl-4 border-l-2 border-black">
+                {criticalFindings.map((finding, index) => (
+                  <div key={index} className="pb-3 border-b border-gray-100 last:border-0">
+                    <div className="text-sm text-black mb-1">
+                      {finding.message}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {finding.explanation}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Warning Findings */}
+          {warningFindings.length > 0 && (
+            <div className="mb-6">
+              <div className="text-xs uppercase tracking-wider text-gray-400 mb-3">
+                ◐ Warning
+              </div>
+              <div className="space-y-3 pl-4 border-l border-gray-300">
+                {warningFindings.map((finding, index) => (
+                  <div key={index} className="pb-3 border-b border-gray-100 last:border-0">
+                    <div className="text-sm text-black mb-1">
+                      {finding.message}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {finding.explanation}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Info Findings */}
+          {infoFindings.length > 0 && (
+            <div>
+              <div className="text-xs uppercase tracking-wider text-gray-400 mb-3">
+                ○ Info
+              </div>
+              <div className="space-y-3 pl-4 border-l border-gray-200">
+                {infoFindings.map((finding, index) => (
+                  <div key={index} className="pb-3 border-b border-gray-100 last:border-0">
+                    <div className="text-sm text-black mb-1">
+                      {finding.message}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {finding.explanation}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -83,8 +188,8 @@ function AnalysisResults({ results }) {
         <div className="flex items-start gap-3">
           <Info className="w-4 h-4 text-gray-400 flex-shrink-0 mt-0.5" />
           <p className="text-xs text-gray-600 leading-relaxed">
-            This analysis uses heuristics to detect AI-generated code patterns. 
-            Results should be interpreted with context and are not definitive.
+            Analysis based on heuristics and patterns commonly found in AI-generated code. 
+            Risk levels: High (70%+), Medium (40-69%), Low ({'<'}40%).
           </p>
         </div>
       </div>

@@ -26,11 +26,20 @@ class AnalyzeRequest(BaseModel):
     repo_url: str
 
 
+class Finding(BaseModel):
+    severity: str  # "critical", "warning", "info"
+    category: str  # "commits", "code", "metadata"
+    message: str
+    explanation: str
+    score_impact: int
+
+
 class AnalysisResult(BaseModel):
-    is_vibe_coded: bool
-    confidence: int
+    risk_level: str  # "high", "medium", "low"
+    confidence_score: int
+    summary: str
+    findings: list[Finding]
     breakdown: dict
-    signals: list[str]
 
 
 def parse_repo_url(url: str) -> tuple[str, str]:
@@ -115,10 +124,11 @@ async def analyze_repo(request: AnalyzeRequest):
         )
     
     # Calculate weighted score
+    # Metadata is weighted heavily as repo characteristics are very telling
     weights = {
-        "commit": 0.35,
-        "code": 0.35,
-        "metadata": 0.30,
+        "commit": 0.30,
+        "code": 0.30,
+        "metadata": 0.40,
     }
     
     total_score = (
@@ -127,30 +137,113 @@ async def analyze_repo(request: AnalyzeRequest):
         metadata_analysis["score"] * weights["metadata"]
     )
     
-    # Determine if vibe coded (threshold: 50%)
-    is_vibe_coded = total_score >= 50
+    # Determine risk level with calibrated thresholds
+    # Thresholds adjusted to reduce false positives on established repos
+    if total_score >= 70:
+        risk_level = "high"
+        summary = "This repository shows strong indicators of AI-generated code"
+    elif total_score >= 45:
+        risk_level = "medium"
+        summary = "This repository shows some indicators of AI-generated code"
+    else:
+        risk_level = "low"
+        summary = "This repository shows minimal indicators of AI-generated code"
     
-    # Collect all signals
-    all_signals = []
-    all_signals.extend([f"[Commits] {s}" for s in commit_analysis["signals"]])
-    all_signals.extend([f"[Code] {s}" for s in code_analysis["signals"]])
-    all_signals.extend([f"[Metadata] {s}" for s in metadata_analysis["signals"]])
+    # Collect and categorize findings
+    findings = []
+    
+    # Process commit findings
+    for signal in commit_analysis["signals"]:
+        severity = "critical" if commit_analysis["score"] > 60 else "warning" if commit_analysis["score"] > 30 else "info"
+        findings.append(Finding(
+            severity=severity,
+            category="commits",
+            message=signal,
+            explanation=_get_explanation("commits", signal),
+            score_impact=int(commit_analysis["score"] * weights["commit"])
+        ))
+    
+    # Process code findings
+    for signal in code_analysis["signals"]:
+        severity = "critical" if code_analysis["score"] > 60 else "warning" if code_analysis["score"] > 30 else "info"
+        findings.append(Finding(
+            severity=severity,
+            category="code",
+            message=signal,
+            explanation=_get_explanation("code", signal),
+            score_impact=int(code_analysis["score"] * weights["code"])
+        ))
+    
+    # Process metadata findings  
+    for signal in metadata_analysis["signals"]:
+        severity = "critical" if metadata_analysis["score"] > 60 else "warning" if metadata_analysis["score"] > 30 else "info"
+        findings.append(Finding(
+            severity=severity,
+            category="metadata",
+            message=signal,
+            explanation=_get_explanation("metadata", signal),
+            score_impact=int(metadata_analysis["score"] * weights["metadata"])
+        ))
+    
+    # Sort findings by severity
+    severity_order = {"critical": 0, "warning": 1, "info": 2}
+    findings.sort(key=lambda x: severity_order[x.severity])
     
     return AnalysisResult(
-        is_vibe_coded=is_vibe_coded,
-        confidence=int(total_score),
+        risk_level=risk_level,
+        confidence_score=int(total_score),
+        summary=summary,
+        findings=findings,
         breakdown={
             "commit_score": commit_analysis["score"],
             "code_score": code_analysis["score"],
             "metadata_score": metadata_analysis["score"],
-            "details": {
-                "commits": commit_analysis["details"],
-                "code": code_analysis["details"],
-                "metadata": metadata_analysis["details"],
-            }
-        },
-        signals=all_signals
+        }
     )
+
+
+def _get_explanation(category: str, signal: str) -> str:
+    """Get human-readable explanation for a signal"""
+    explanations = {
+        "commits": {
+            "large commits": "AI tools often generate complete features in single commits",
+            "generic": "Generic commit messages suggest automated or AI-assisted commits",
+            "rapid": "Multiple commits in quick succession may indicate AI scaffolding",
+            "repetitive": "Repetitive patterns suggest automated commit generation",
+            "massive initial": "Huge first commits suggest entire codebase generated at once",
+            "simultaneous": "Many files created at exact same time indicates batch generation"
+        },
+        "code": {
+            "file names": "Common AI-generated file names (utils.py, helpers.py, etc.)",
+            "structure": "Overly organized structure typical of AI scaffolding",
+            "placeholder": "Placeholder text suggests incomplete AI generation",
+            "boilerplate": "High ratio of boilerplate to custom code",
+            "readme": "Overly detailed or templated README suggests AI generation",
+            "badges": "Many badges in README common in AI-generated projects",
+            "sections": "Perfectly structured documentation typical of AI",
+            "emoji": "Excessive emojis common in AI-generated documentation"
+        },
+        "metadata": {
+            "rapid population": "Repository created and populated very quickly",
+            "engagement": "Lack of stars, forks, or community engagement",
+            "contributor": "Single contributor may indicate personal AI project",
+            "description": "Missing or generic description",
+            "new repository": "Very new repos more likely to be AI experiments",
+            "no open issues": "Zero issues suspicious for active repositories",
+            "ai tools": "Explicit mention of AI tools in description",
+            "topics": "Unusual number of topics may indicate over-optimization",
+            "small repository": "Very small size suggests quick scaffold generation"
+        }
+    }
+    
+    # Match signal to explanation
+    signal_lower = signal.lower()
+    if category in explanations:
+        for key, explanation in explanations[category].items():
+            if key in signal_lower:
+                return explanation
+    
+    return "This pattern is commonly seen in AI-generated repositories"
 
 
 @app.get("/health")

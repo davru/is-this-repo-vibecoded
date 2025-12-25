@@ -34,6 +34,17 @@ class CommitAnalyzer:
         total_score = 0
         details = {}
         
+        # Check for massive initial commit (very common in AI projects)
+        if commits:
+            first_commit = commits[-1] if len(commits) > 0 else commits[0]
+            if "stats" in first_commit:
+                total_changes = first_commit["stats"].get("total", 0)
+                if total_changes > 500:
+                    score = min(40, int(total_changes / 20))
+                    total_score += score
+                    signals.append(f"Massive initial commit ({total_changes} changes)")
+                    details["massive_initial"] = total_changes
+        
         # Analyze commit sizes
         large_commits = 0
         for commit in commits[:20]:  # Check first 20 commits
@@ -47,6 +58,27 @@ class CommitAnalyzer:
             total_score += score
             signals.append(f"Multiple large commits detected ({large_commits}/20)")
             details["large_commits"] = large_commits
+        
+        # Check for simultaneous file creation (files added at exact same time)
+        if len(commits) >= 2:
+            file_timestamps = {}
+            for commit in commits[:30]:
+                commit_date = commit.get("commit", {}).get("author", {}).get("date")
+                if commit_date and "files" in commit:
+                    for file_info in commit.get("files", []):
+                        filename = file_info.get("filename", "")
+                        if file_info.get("status") == "added" or file_info.get("additions", 0) > 0:
+                            if commit_date not in file_timestamps:
+                                file_timestamps[commit_date] = []
+                            file_timestamps[commit_date].append(filename)
+            
+            # Check if many files were created at the exact same timestamp
+            for timestamp, files in file_timestamps.items():
+                if len(files) > 10:
+                    total_score += 35
+                    signals.append(f"Multiple files created simultaneously ({len(files)} files)")
+                    details["simultaneous_files"] = len(files)
+                    break
         
         # Analyze commit messages
         generic_count = 0

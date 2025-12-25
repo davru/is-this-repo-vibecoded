@@ -92,6 +92,30 @@ class CodeAnalyzer:
         score = 0
         signals = []
         
+        # Check for badges (AI loves adding badges)
+        badge_patterns = [
+            r'!\[.*?\]\(https://img\.shields\.io',
+            r'!\[.*?\]\(https://badge',
+            r'<img.*?shields\.io',
+        ]
+        badge_count = sum(len(re.findall(pattern, content)) for pattern in badge_patterns)
+        
+        if badge_count > 5:
+            score += 25
+            signals.append(f"Excessive badges in README ({badge_count} badges)")
+        elif badge_count > 2:
+            score += 10
+            signals.append(f"Multiple badges in README ({badge_count} badges)")
+        
+        # Check for overly structured README (AI loves perfect structure)
+        section_headers = content.count("##")
+        if section_headers > 10:
+            score += 20
+            signals.append(f"Over-engineered README structure ({section_headers} sections)")
+        elif section_headers > 6:
+            score += 10
+            signals.append("Highly structured README")
+        
         # Check for generic project descriptions
         generic_phrases = [
             "This project",
@@ -101,36 +125,64 @@ class CodeAnalyzer:
             "Getting Started",
             "## Installation",
             "## Usage",
+            "## Features",
+            "## Contributing",
+            "## License",
         ]
         
-        generic_count = sum(1 for phrase in generic_phrases if phrase.lower() in content.lower())
+        generic_count = sum(1 for phrase in generic_phrases if phrase in content)
         
-        if generic_count > 5:
-            score += 15
+        if generic_count > 7:
+            score += 20
+            signals.append("Templated README structure")
+        elif generic_count > 5:
+            score += 10
             signals.append("Generic README structure")
         
-        # Check for overly detailed setup instructions
-        if content.count("```") > 6:
-            score += 10
+        # Check for overly detailed setup instructions (AI provides step-by-step)
+        code_blocks = content.count("```")
+        if code_blocks > 8:
+            score += 15
+            signals.append(f"Excessive code examples ({code_blocks // 2} blocks)")
+        elif code_blocks > 6:
+            score += 8
             signals.append("Extensive code blocks in README")
         
+        # Check for table of contents (common in AI READMEs)
+        if "## Table of Contents" in content or "## TOC" in content or "[TOC]" in content:
+            score += 12
+            signals.append("Auto-generated table of contents")
+        
         # Check for placeholder text
-        placeholders = ["TODO", "TBD", "[Your", "[Add"]
+        placeholders = ["TODO", "TBD", "[Your", "[Add", "Coming soon", "WIP"]
         placeholder_count = sum(1 for p in placeholders if p in content)
         
-        if placeholder_count > 0:
-            score += 20
-            signals.append(f"Placeholder text in README ({placeholder_count})")
+        if placeholder_count > 2:
+            score += 25
+            signals.append(f"Multiple placeholders in README ({placeholder_count})")
+        elif placeholder_count > 0:
+            score += 15
+            signals.append(f"Placeholder text in README")
         
-        # Very short README (common in AI-generated projects)
-        if len(content) < 200:
-            score += 10
-            signals.append("Minimal README")
+        # Very short README (common in quick AI projects)
+        if len(content) < 300:
+            score += 15
+            signals.append("Minimal README (< 300 chars)")
         
-        # Very long, detailed README (also common in AI scaffolding)
-        if len(content) > 3000:
+        # Very long, detailed README (AI generates comprehensive docs)
+        if len(content) > 5000:
+            score += 18
+            signals.append(f"Unusually detailed README ({len(content)} chars)")
+        elif len(content) > 3000:
             score += 10
-            signals.append("Unusually detailed README")
+            signals.append("Very detailed README")
+        
+        # Check for emoji usage (AI sometimes adds emojis for "friendliness")
+        emoji_pattern = r'[\U0001F300-\U0001F9FF]|[\U0001F600-\U0001F64F]'
+        emoji_count = len(re.findall(emoji_pattern, content))
+        if emoji_count > 8:
+            score += 12
+            signals.append(f"Excessive emoji usage ({emoji_count} emojis)")
         
         return score, signals
     

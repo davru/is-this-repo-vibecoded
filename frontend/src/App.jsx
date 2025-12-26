@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AnalysisResults from './components/AnalysisResults'
+import ErrorMessage from './components/ErrorMessage'
 
 const API_URL = 'http://localhost:8000'
 
@@ -13,7 +14,10 @@ function App() {
     e.preventDefault()
     
     if (!repoUrl.trim()) {
-      setError('Please enter a repository URL')
+      setError({ 
+        type: 'validation',
+        message: 'Please enter a repository URL' 
+      })
       return
     }
 
@@ -32,13 +36,33 @@ function App() {
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.detail || 'Analysis failed')
+        const errorMessage = errorData.detail || 'Analysis failed'
+        
+        // Determine error type based on status code and message
+        let errorType = 'error'
+        
+        if (response.status === 404 || errorMessage.includes('404') || errorMessage.includes('not found')) {
+          errorType = 'not-found'
+        } else if (errorMessage.includes('rate limit')) {
+          errorType = 'rate-limit'
+        } else if (response.status === 400) {
+          errorType = 'validation'
+        }
+        
+        throw { type: errorType, message: errorMessage }
       }
 
       const data = await response.json()
       setResults(data)
     } catch (err) {
-      setError(err.message)
+      if (err.type) {
+        setError(err)
+      } else {
+        setError({ 
+          type: 'error', 
+          message: err.message || 'An unexpected error occurred' 
+        })
+      }
     } finally {
       setLoading(false)
     }
@@ -86,12 +110,7 @@ function App() {
           </form>
 
           {/* Error Message */}
-          {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-lg mb-8">
-              <p className="font-semibold">Error</p>
-              <p>{error}</p>
-            </div>
-          )}
+          {error && <ErrorMessage error={error} />}
 
           {/* Loading State */}
           {loading && (

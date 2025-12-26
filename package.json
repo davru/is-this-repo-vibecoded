@@ -1,0 +1,6 @@
+{
+  "name": "is-this-repo-vibecoded",
+  "version": "1.0.0",
+  "description": "Analyze GitHub repositories to detect AI-generated code patterns",
+  "private": true
+}

@@ -38,77 +38,53 @@ is-this-repo-vibecoded/
 │   │       └── metadata_analyzer.py # Metadata analysis
 │   ├── requirements.txt
 │   └── .env.example
-└── frontend/
-    ├── src/
-    │   ├── App.jsx                 # Main app component
-    │   ├── components/
-    │   │   └── AnalysisResults.jsx # Results display
-    │   └── main.jsx
-    ├── package.json
-    └── vite.config.js
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                 # Main app component
+│   │   ├── components/
+│   │   │   └── AnalysisResults.jsx # Results display
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── scripts/
+│   ├── setup.sh                    # Setup script
+│   ├── start-backend.sh            # Start backend only
+│   ├── start-frontend.sh           # Start frontend only
+│   ├── start-tmux.sh               # Start with tmux split view
+│   ├── start-separate.sh           # Start in separate windows
+│   └── stop.sh                     # Stop all servers
+└── dev                             # Main CLI menu (entry point)
 ```
 
-## Setup Instructions
+## Quick Start
 
-### Prerequisites
-
-- Python 3.8+
+**Prerequisites:**
+- Python 3.8+ (3.11 or 3.12 recommended)
 - Node.js 18+
-- GitHub Personal Access Token (optional, but recommended for higher rate limits)
 
-### Backend Setup
+**Run the CLI menu:**
 
-1. Navigate to the backend directory:
 ```bash
-cd backend
+./dev
 ```
 
-2. Create a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+**First time setup:**
+1. Run `./dev`
+2. Choose option 1 (Setup) - installs all dependencies
+3. Choose option 2 or 3 to start the app
+4. Access the app at `http://localhost:5173`
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+**Stopping the app:**
+- Run `./dev` and choose option 7 (Stop all servers)
 
-4. Create a `.env` file (optional):
-```bash
-cp .env.example .env
-```
-
-5. Add your GitHub token to `.env` (optional):
-```
-GITHUB_TOKEN=your_github_personal_access_token_here
-```
-
-6. Run the backend:
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-
-The API will be available at `http://localhost:8000`
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-```bash
-cd frontend
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run the development server:
-```bash
-npm run dev
-```
-
-The frontend will be available at `http://localhost:5173`
+The CLI menu includes:
+- Setup (install dependencies)
+- Start in split view (tmux)
+- Start in separate windows
+- Start backend only
+- Start frontend only
+- Check status
+- Stop all servers
 
 ## Usage
 

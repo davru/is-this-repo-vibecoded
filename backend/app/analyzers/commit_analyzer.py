@@ -1,0 +1,130 @@
+from typing import Dict, List
+from datetime import datetime
+import re
+
+
+class CommitAnalyzer:
+    """Analyzes commit patterns to detect AI-generated code"""
+    
+    def __init__(self):
+        self.ai_commit_patterns = [
+            r"^(add|update|fix|refactor|implement).*",
+            r"^(initial commit|first commit)",
+            r"^feat:",
+            r"^fix:",
+            r"^chore:",
+        ]
+        self.generic_messages = [
+            "update",
+            "fix",
+            "changes",
+            "updates",
+            "improvements",
+            "refactor",
+            "clean up",
+            "cleanup",
+        ]
+    
+    async def analyze(self, commits: List[Dict]) -> Dict:
+        """Analyze commit patterns and return score with details"""
+        if not commits:
+            return {"score": 0, "signals": [], "details": {}}
+        
+        signals = []
+        total_score = 0
+        details = {}
+        
+        # Analyze commit sizes
+        large_commits = 0
+        for commit in commits[:20]:  # Check first 20 commits
+            if "stats" in commit:
+                total_changes = commit["stats"].get("total", 0)
+                if total_changes > 100:
+                    large_commits += 1
+        
+        if large_commits > 5:
+            score = min(30, large_commits * 3)
+            total_score += score
+            signals.append(f"Multiple large commits detected ({large_commits}/20)")
+            details["large_commits"] = large_commits
+        
+        # Analyze commit messages
+        generic_count = 0
+        conventional_count = 0
+        
+        for commit in commits[:30]:
+            message = commit.get("commit", {}).get("message", "").lower().strip()
+            
+            # Check for generic messages
+            if message in self.generic_messages:
+                generic_count += 1
+            
+            # Check for overly conventional/structured messages
+            if re.match(r"^(feat|fix|chore|docs|style|refactor|test)(\(.+\))?:", message):
+                conventional_count += 1
+        
+        if generic_count > 5:
+            score = min(20, generic_count * 2)
+            total_score += score
+            signals.append(f"Generic commit messages ({generic_count}/30)")
+            details["generic_messages"] = generic_count
+        
+        # Too many conventional commits might indicate AI scaffolding
+        if conventional_count > 20:
+            total_score += 15
+            signals.append(f"Highly structured commit messages ({conventional_count}/30)")
+            details["conventional_commits"] = conventional_count
+        
+        # Analyze commit timing patterns
+        timestamps = []
+        for commit in commits[:50]:
+            commit_date = commit.get("commit", {}).get("author", {}).get("date")
+            if commit_date:
+                try:
+                    dt = datetime.fromisoformat(commit_date.replace("Z", "+00:00"))
+                    timestamps.append(dt)
+                except:
+                    pass
+        
+        if len(timestamps) > 10:
+            # Check for unusual timing (bulk commits in short time)
+            timestamps.sort()
+            rapid_commits = 0
+            for i in range(1, len(timestamps)):
+                diff = (timestamps[i] - timestamps[i-1]).total_seconds()
+                if diff < 60:  # Less than 1 minute between commits
+                    rapid_commits += 1
+            
+            if rapid_commits > 5:
+                total_score += 20
+                signals.append(f"Rapid commit sequences detected ({rapid_commits} commits)")
+                details["rapid_commits"] = rapid_commits
+        
+        # Analyze commit message similarity
+        messages = [c.get("commit", {}).get("message", "") for c in commits[:20]]
+        if self._has_repetitive_patterns(messages):
+            total_score += 15
+            signals.append("Repetitive commit message patterns")
+            details["repetitive_patterns"] = True
+        
+        return {
+            "score": min(100, total_score),
+            "signals": signals,
+            "details": details
+        }
+    
+    def _has_repetitive_patterns(self, messages: List[str]) -> bool:
+        """Check if commit messages have repetitive patterns"""
+        if len(messages) < 5:
+            return False
+        
+        # Extract first word from each message
+        first_words = [msg.split()[0].lower() if msg.split() else "" for msg in messages]
+        
+        # If more than 70% start with same word, it's repetitive
+        if first_words:
+            most_common = max(set(first_words), key=first_words.count)
+            if first_words.count(most_common) / len(first_words) > 0.7:
+                return True
+        
+        return False

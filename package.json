@@ -1,6 +1,8 @@
 {
-  "name": "is-this-repo-vibecoded",
+  "name": "is-this-repo-vibecoded-monorepo",
   "version": "1.0.0",
-  "description": "Analyze GitHub repositories to detect AI-generated code patterns",
-  "private": true
+  "private": true,
+  "scripts": {
+    "build": "cd frontend && npm run build"
+  }
 }

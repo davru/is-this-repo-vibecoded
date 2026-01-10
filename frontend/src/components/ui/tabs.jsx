@@ -30,7 +30,7 @@ export function TabsTrigger({ value, children, className = "", activeTab, setAct
       className={`px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
         isActive
           ? 'border-black dark:border-white text-black dark:text-white'
-          : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'
+          : 'border-transparent text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white'
       } ${className}`}
       {...props}
     >

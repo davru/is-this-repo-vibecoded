@@ -34,7 +34,7 @@ export function CardTitle({ className = "", children, ...props }) {
 export function CardDescription({ className = "", children, ...props }) {
   return (
     <p
-      className={`text-xs sm:text-sm text-gray-500 dark:text-gray-400 ${className}`}
+      className={`text-xs sm:text-sm text-gray-700 dark:text-gray-300 ${className}`}
       {...props}
     >
       {children}

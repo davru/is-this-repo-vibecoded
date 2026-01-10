@@ -1,8 +1,8 @@
-import { AlertCircle, AlertTriangle, Info, Activity, Code, Database } from 'lucide-react'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './ui/card'
+import { Activity, AlertCircle, AlertTriangle, Code, Database, Info } from 'lucide-react'
 import { Badge } from './ui/badge'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card'
 import { Separator } from './ui/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 
 function AnalysisResults({ results }) {
   const { risk_level, confidence_score, summary, findings, breakdown } = results
@@ -60,7 +60,7 @@ function AnalysisResults({ results }) {
   const renderFindingsList = (findingsList) => {
     if (findingsList.length === 0) {
       return (
-        <p className="text-sm text-gray-400 dark:text-gray-600 italic">No findings in this category</p>
+        <p className="text-sm text-gray-700 dark:text-gray-300 italic">No findings in this category</p>
       )
     }
 
@@ -77,7 +77,7 @@ function AnalysisResults({ results }) {
                     {finding.severity}
                   </Badge>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
                   {finding.explanation}
                 </p>
               </div>
@@ -121,19 +121,19 @@ function AnalysisResults({ results }) {
 
         {/* Score Breakdown */}
         <CardContent className="p-4 sm:p-6">
-          <h3 className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4 sm:mb-6">
+          <h3 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4 sm:mb-6">
             Analysis Breakdown
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             <div className="space-y-2">
               <div className="flex items-center gap-2 mb-2 sm:mb-3">
                 <Activity className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Commits</span>
+                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Commits</span>
               </div>
               <div className="text-3xl font-light text-black dark:text-white">
                 {breakdown.commit_score}
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
                 Analyzes commit messages, sizes, timing, and patterns
               </p>
             </div>
@@ -141,12 +141,12 @@ function AnalysisResults({ results }) {
             <div className="space-y-2">
               <div className="flex items-center gap-2 mb-2 sm:mb-3">
                 <Code className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Code</span>
+                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Code</span>
               </div>
               <div className="text-3xl font-light text-black dark:text-white">
                 {breakdown.code_score}
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
                 Checks file structure, naming, and documentation patterns
               </p>
             </div>
@@ -154,12 +154,12 @@ function AnalysisResults({ results }) {
             <div className="space-y-2">
               <div className="flex items-center gap-2 mb-2 sm:mb-3">
                 <Database className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Metadata</span>
+                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Metadata</span>
               </div>
               <div className="text-3xl font-light text-black dark:text-white">
                 {breakdown.metadata_score}
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
                 Examines repo age, activity, and community engagement
               </p>
             </div>
@@ -173,7 +173,7 @@ function AnalysisResults({ results }) {
           <CardHeader className="p-4 sm:p-6">
             <CardTitle className="text-lg sm:text-xl">
               Detailed Findings
-              <span className="text-gray-400 dark:text-gray-600 font-normal ml-2">({findings.length})</span>
+              <span className="text-gray-700 dark:text-gray-300 font-normal ml-2">({findings.length})</span>
             </CardTitle>
             <CardDescription className="text-xs sm:text-sm">
               Review findings organized by severity or analysis category
@@ -208,7 +208,7 @@ function AnalysisResults({ results }) {
                     <div className="space-y-6 sm:space-y-8">
                       {criticalFindings.length > 0 && (
                         <div>
-                          <h4 className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3 sm:mb-4 flex items-center gap-2">
+                          <h4 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3 sm:mb-4 flex items-center gap-2">
                             <span className="text-base">●</span> Critical Issues ({criticalFindings.length})
                           </h4>
                           {renderFindingsList(criticalFindings)}
@@ -217,7 +217,7 @@ function AnalysisResults({ results }) {
 
                       {warningFindings.length > 0 && (
                         <div>
-                          <h4 className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3 sm:mb-4 flex items-center gap-2">
+                          <h4 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3 sm:mb-4 flex items-center gap-2">
                             <span className="text-base">◐</span> Warnings ({warningFindings.length})
                           </h4>
                           {renderFindingsList(warningFindings)}
@@ -226,7 +226,7 @@ function AnalysisResults({ results }) {
 
                       {infoFindings.length > 0 && (
                         <div>
-                          <h4 className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3 sm:mb-4 flex items-center gap-2">
+                          <h4 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-3 sm:mb-4 flex items-center gap-2">
                             <span className="text-base">○</span> Informational ({infoFindings.length})
                           </h4>
                           {renderFindingsList(infoFindings)}
@@ -262,11 +262,11 @@ function AnalysisResults({ results }) {
           <div className="flex items-start gap-3">
             <Info className="w-4 h-4 text-gray-400 dark:text-gray-600 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
+              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
                 Analysis based on heuristics and patterns commonly found in AI-generated code. 
                 Results are not definitive but provide indicators for further investigation.
               </p>
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 text-xs text-gray-500 dark:text-gray-400">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 text-xs text-gray-700 dark:text-gray-300">
                 <span>High Risk: 70%+</span>
                 <span className="hidden sm:inline">•</span>
                 <span>Medium Risk: 45-69%</span>

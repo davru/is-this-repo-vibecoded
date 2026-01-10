@@ -32,7 +32,7 @@ export function AlertTitle({ className = "", children, ...props }) {
 export function AlertDescription({ className = "", children, ...props }) {
   return (
     <div
-      className={`text-sm text-gray-600 dark:text-gray-400 ${className}`}
+      className={`text-sm text-gray-700 dark:text-gray-300 ${className}`}
       {...props}
     >
       {children}

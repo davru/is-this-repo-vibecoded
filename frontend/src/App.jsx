@@ -1,11 +1,11 @@
+import { Github, Heart, Loader2, Search, Sparkles } from 'lucide-react'
 import { useState } from 'react'
-import { Search, Loader2, Github, Sparkles } from 'lucide-react'
 import AnalysisResults from './components/AnalysisResults'
 import ErrorMessage from './components/ErrorMessage'
-import { Card } from './components/ui/card'
-import { Button } from './components/ui/button'
-import { Input } from './components/ui/input'
 import { ThemeToggle } from './components/ThemeToggle'
+import { Button } from './components/ui/button'
+import { Card } from './components/ui/card'
+import { Input } from './components/ui/input'
 
 const API_URL = import.meta.env.VITE_API_URL || '/api'
 
@@ -83,7 +83,7 @@ function App() {
 
         {/* Enhanced Hero Section */}
         <header className="mb-12 sm:mb-16 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-gray-200 dark:border-gray-800 mb-6 sm:mb-8 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-gray-200 dark:border-gray-800 mb-6 sm:mb-8 text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">
             <Sparkles className="w-3 h-3" />
             AI Code Detection
           </div>
@@ -94,7 +94,7 @@ function App() {
             <span className="italic">vibe coded</span>?
           </h1>
           
-          <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 px-4">
+          <p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 px-4">
             Detect AI-generated code patterns through heuristic analysis of commit history, 
             code structure, and repository metadata
           </p>
@@ -103,15 +103,15 @@ function App() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-12 mb-8 sm:mb-12 text-xs sm:text-sm px-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
-              <span className="text-gray-600 dark:text-gray-400">30% Commits</span>
+              <span className="text-gray-700 dark:text-gray-300">30% Commits</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
-              <span className="text-gray-600 dark:text-gray-400">25% Code</span>
+              <span className="text-gray-700 dark:text-gray-300">25% Code</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
-              <span className="text-gray-600 dark:text-gray-400">45% Metadata</span>
+              <span className="text-gray-700 dark:text-gray-300">45% Metadata</span>
             </div>
           </div>
         </header>
@@ -154,7 +154,7 @@ function App() {
           </Card>
           
           {/* Quick hint */}
-          <p className="text-center text-xs text-gray-400 dark:text-gray-600 mt-3 px-4">
+          <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-3 px-4">
             Enter any public GitHub repository URL or shorthand (e.g., facebook/react)
           </p>
         </div>
@@ -168,8 +168,8 @@ function App() {
             <Card>
               <div className="py-16 sm:py-20 text-center px-4">
                 <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-gray-400 dark:text-gray-600" />
-                <p className="text-gray-500 dark:text-gray-400 text-sm">Analyzing repository patterns</p>
-                <p className="text-gray-400 dark:text-gray-600 text-xs mt-2">This may take a few moments</p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">Analyzing repository patterns</p>
+                <p className="text-gray-700 dark:text-gray-300 text-xs mt-2">This may take a few moments</p>
               </div>
             </Card>
           </div>
@@ -185,16 +185,22 @@ function App() {
         {/* Footer */}
         {!results && !loading && !error && (
           <footer className="mt-16 sm:mt-20 pt-8 sm:pt-12 border-t border-gray-200 dark:border-gray-800">
-            <div className="text-center px-4">
-              <p className="text-xs text-gray-400 dark:text-gray-600 mb-4 sm:mb-6">
+            <div className="text-center px-4 text-gray-600 dark:text-gray-400">
+              <p className="text-xs mb-4">
                 Powered by heuristic pattern analysis — not machine learning
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-xs text-gray-500 dark:text-gray-400">
-                <span>Commit Analysis</span>
-                <span className="hidden sm:inline text-gray-300 dark:text-gray-700">•</span>
-                <span>Code Structure</span>
-                <span className="hidden sm:inline text-gray-300 dark:text-gray-700">•</span>
-                <span>Repository Metadata</span>
+              <div className="flex items-center justify-center gap-2 text-xs">
+                <span>Developed with</span>
+                <Heart className="w-3 h-3 fill-current" />
+                <span>by</span>
+                <a 
+                  href="https://davru.dev" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-black dark:hover:text-white transition-colors underline decoration-dotted underline-offset-2"
+                >
+                  davru
+                </a>
               </div>
             </div>
           </footer>

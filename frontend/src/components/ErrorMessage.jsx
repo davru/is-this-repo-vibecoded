@@ -69,13 +69,13 @@ function ErrorMessage({ error }) {
             </h3>
             
             {content.message && (
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+              <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
                 {content.message}
               </p>
             )}
             
             {content.reasons && content.reasons.length > 0 && (
-              <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1.5 mb-4">
+              <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1.5 mb-4">
                 {content.reasons.map((reason, index) => (
                   <li key={index} className="flex items-start gap-2">
                     <span className="text-gray-400 dark:text-gray-600">—</span>
@@ -86,7 +86,7 @@ function ErrorMessage({ error }) {
             )}
             
             {content.suggestion && (
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
+              <p className="text-xs text-gray-700 dark:text-gray-300 mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
                 {content.suggestion}
               </p>
             )}

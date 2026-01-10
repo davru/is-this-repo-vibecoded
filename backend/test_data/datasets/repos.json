@@ -1,0 +1,461 @@
+{
+  "repos": [
+    {
+      "owner": "davru",
+      "name": "stremio-ai-subs",
+      "label": "vibe-coded",
+      "notes": "User's AI-generated project"
+    },
+    {
+      "owner": "davru",
+      "name": "madmultitude.com",
+      "label": "manual-with-boilerplate",
+      "notes": "User's project with boilerplate"
+    },
+    {
+      "owner": "torvalds",
+      "name": "linux",
+      "label": "manual",
+      "notes": "Linux kernel - decades of development, pre-AI era"
+    },
+    {
+      "owner": "facebook",
+      "name": "react",
+      "label": "manual",
+      "notes": "React framework - started 2013, huge community"
+    },
+    {
+      "owner": "django",
+      "name": "django",
+      "label": "manual",
+      "notes": "Django web framework - started 2005, mature codebase"
+    },
+    {
+      "owner": "nodejs",
+      "name": "node",
+      "label": "manual",
+      "notes": "Node.js runtime - started 2009, corporate backing"
+    },
+    {
+      "owner": "golang",
+      "name": "go",
+      "label": "manual",
+      "notes": "Go language - Google project, started 2009"
+    },
+    {
+      "owner": "rails",
+      "name": "rails",
+      "label": "manual",
+      "notes": "Ruby on Rails - started 2004, revolutionary framework"
+    },
+    {
+      "owner": "vuejs",
+      "name": "vue",
+      "label": "manual",
+      "notes": "Vue.js framework - started 2014, huge adoption"
+    },
+    {
+      "owner": "angular",
+      "name": "angular",
+      "label": "manual",
+      "notes": "Angular framework - Google, started 2016"
+    },
+    {
+      "owner": "kubernetes",
+      "name": "kubernetes",
+      "label": "manual",
+      "notes": "K8s orchestration - Google/CNCF, production-critical"
+    },
+    {
+      "owner": "rust-lang",
+      "name": "rust",
+      "label": "manual",
+      "notes": "Rust language - Mozilla project, started 2010"
+    },
+    {
+      "owner": "python",
+      "name": "cpython",
+      "label": "manual",
+      "notes": "Python language implementation - started 1991"
+    },
+    {
+      "owner": "microsoft",
+      "name": "vscode",
+      "label": "manual",
+      "notes": "VS Code editor - Microsoft, millions of users"
+    },
+    {
+      "owner": "tensorflow",
+      "name": "tensorflow",
+      "label": "manual",
+      "notes": "TensorFlow ML framework - Google, pre-AI coding era"
+    },
+    {
+      "owner": "pytorch",
+      "name": "pytorch",
+      "label": "manual",
+      "notes": "PyTorch ML framework - Meta/Facebook, research-driven"
+    },
+    {
+      "owner": "electron",
+      "name": "electron",
+      "label": "manual",
+      "notes": "Electron framework - GitHub/OpenJS, widely used"
+    },
+    {
+      "owner": "docker",
+      "name": "docker-ce",
+      "label": "manual",
+      "notes": "Docker container platform - started 2013"
+    },
+    {
+      "owner": "laravel",
+      "name": "laravel",
+      "label": "manual",
+      "notes": "Laravel PHP framework - started 2011, huge ecosystem"
+    },
+    {
+      "owner": "expressjs",
+      "name": "express",
+      "label": "manual",
+      "notes": "Express.js - de facto Node.js web framework"
+    },
+    {
+      "owner": "spring-projects",
+      "name": "spring-boot",
+      "label": "manual",
+      "notes": "Spring Boot - enterprise Java framework"
+    },
+    {
+      "owner": "dotnet",
+      "name": "aspnetcore",
+      "label": "manual",
+      "notes": "ASP.NET Core - Microsoft web framework"
+    },
+    {
+      "owner": "vercel",
+      "name": "next.js",
+      "label": "manual-with-boilerplate",
+      "notes": "Next.js - uses create-next-app but heavily customized"
+    },
+    {
+      "owner": "remix-run",
+      "name": "remix",
+      "label": "manual-with-boilerplate",
+      "notes": "Remix framework - modern but uses templates"
+    },
+    {
+      "owner": "nestjs",
+      "name": "nest",
+      "label": "manual-with-boilerplate",
+      "notes": "NestJS - CLI generates boilerplate but human-maintained"
+    },
+    {
+      "owner": "redwoodjs",
+      "name": "redwood",
+      "label": "manual-with-boilerplate",
+      "notes": "RedwoodJS - heavy scaffolding but active development"
+    },
+    {
+      "owner": "blitz-js",
+      "name": "blitz",
+      "label": "manual-with-boilerplate",
+      "notes": "BlitzJS - fullstack framework with generators"
+    },
+    {
+      "owner": "TanStack",
+      "name": "query",
+      "label": "manual-with-boilerplate",
+      "notes": "React Query - modern library, some generated docs"
+    },
+    {
+      "owner": "trpc",
+      "name": "trpc",
+      "label": "manual-with-boilerplate",
+      "notes": "tRPC - type-safe APIs, uses templates"
+    },
+    {
+      "owner": "prisma",
+      "name": "prisma",
+      "label": "manual-with-boilerplate",
+      "notes": "Prisma ORM - generates client code from schema"
+    },
+    {
+      "owner": "vitejs",
+      "name": "vite",
+      "label": "manual-with-boilerplate",
+      "notes": "Vite build tool - templates but custom code"
+    },
+    {
+      "owner": "astro-build",
+      "name": "astro",
+      "label": "manual-with-boilerplate",
+      "notes": "Astro framework - starter templates but real development"
+    },
+    {
+      "owner": "shadcn-ui",
+      "name": "ui",
+      "label": "manual-with-ai-help",
+      "notes": "Shadcn UI - modern, likely used AI tools but well-maintained"
+    },
+    {
+      "owner": "radix-ui",
+      "name": "primitives",
+      "label": "manual-with-ai-help",
+      "notes": "Radix UI - high quality, modern development practices"
+    },
+    {
+      "owner": "chakra-ui",
+      "name": "chakra-ui",
+      "label": "manual-with-ai-help",
+      "notes": "Chakra UI - component library, active maintenance"
+    },
+    {
+      "owner": "tamagui",
+      "name": "tamagui",
+      "label": "manual-with-ai-help",
+      "notes": "Tamagui - universal UI kit, modern tooling"
+    },
+    {
+      "owner": "pmndrs",
+      "name": "zustand",
+      "label": "manual-with-ai-help",
+      "notes": "Zustand state management - clean, modern codebase"
+    },
+    {
+      "owner": "colinhacks",
+      "name": "zod",
+      "label": "manual-with-ai-help",
+      "notes": "Zod validation - TypeScript-first, well designed"
+    },
+    {
+      "owner": "t3-oss",
+      "name": "create-t3-app",
+      "label": "manual-with-ai-help",
+      "notes": "T3 stack - modern, opinionated starter"
+    },
+    {
+      "owner": "steven-tey",
+      "name": "dub",
+      "label": "manual-with-ai-help",
+      "notes": "Dub link shortener - modern full-stack app"
+    },
+    {
+      "owner": "upstash",
+      "name": "ratelimit",
+      "label": "manual-with-ai-help",
+      "notes": "Upstash rate limiting - serverless-first library"
+    },
+    {
+      "owner": "aidenybai",
+      "name": "million",
+      "label": "manual-with-ai-help",
+      "notes": "Million.js - innovative React compiler"
+    },
+    {
+      "owner": "supabase",
+      "name": "supabase",
+      "label": "ai-assisted",
+      "notes": "Supabase - rapid development, modern patterns suggest AI help"
+    },
+    {
+      "owner": "BuilderIO",
+      "name": "builder",
+      "label": "ai-assisted",
+      "notes": "Builder.io - visual dev tool, likely uses AI internally"
+    },
+    {
+      "owner": "mckaywrigley",
+      "name": "chatbot-ui",
+      "label": "ai-assisted",
+      "notes": "Chatbot UI - built for AI, likely built with AI"
+    },
+    {
+      "owner": "danny-avila",
+      "name": "LibreChat",
+      "label": "ai-assisted",
+      "notes": "LibreChat - AI chat platform, meta AI usage"
+    },
+    {
+      "owner": "mlc-ai",
+      "name": "web-llm",
+      "label": "ai-assisted",
+      "notes": "WebLLM - AI-focused project, likely AI-assisted"
+    },
+    {
+      "owner": "BuilderIO",
+      "name": "micro-agent",
+      "label": "vibe-coded",
+      "notes": "AI coding agent - likely bootstrapped by AI itself"
+    },
+    {
+      "owner": "Pythagora-io",
+      "name": "gpt-pilot",
+      "label": "vibe-coded",
+      "notes": "GPT Pilot - AI dev tool, meta-generated"
+    },
+    {
+      "owner": "smol-ai",
+      "name": "developer",
+      "label": "vibe-coded",
+      "notes": "Smol developer - AI that builds apps, self-referential"
+    },
+    {
+      "owner": "e2b-dev",
+      "name": "e2b",
+      "label": "vibe-coded",
+      "notes": "E2B sandbox - AI-first product, rapid development"
+    },
+    {
+      "owner": "OpenDevin",
+      "name": "OpenDevin",
+      "label": "vibe-coded",
+      "notes": "AI software engineer - bootstrap problem"
+    },
+    {
+      "owner": "AntonOsika",
+      "name": "gpt-engineer",
+      "label": "vibe-coded",
+      "notes": "GPT Engineer - generates codebases, likely self-generated"
+    },
+    {
+      "owner": "reworkd",
+      "name": "AgentGPT",
+      "label": "vibe-coded",
+      "notes": "AgentGPT - autonomous AI, rapid scaffold"
+    },
+    {
+      "owner": "TransformerOptimus",
+      "name": "SuperAGI",
+      "label": "vibe-coded",
+      "notes": "SuperAGI - AI agent framework, meta-implementation"
+    },
+    {
+      "owner": "significant-gravitas",
+      "name": "AutoGPT",
+      "label": "vibe-coded",
+      "notes": "AutoGPT - autonomous agent, likely AI-scaffolded"
+    },
+    {
+      "owner": "lobehub",
+      "name": "lobe-chat",
+      "label": "vibe-coded",
+      "notes": "Lobe Chat - rapid development, generic patterns"
+    },
+    {
+      "owner": "davru",
+      "name": "stremio-ai-subs",
+      "label": "vibe-coded"
+    },
+    {
+      "owner": "davru",
+      "name": "madmultitude.com",
+      "label": "manual-with-boilerplate"
+    },
+    {
+      "owner": "davru",
+      "name": "davru.dev",
+      "label": "manual",
+      "notes": "The only boilerplate is astro setup."
+    },
+    {
+      "owner": "davru",
+      "name": "svgl",
+      "label": "manual",
+      "notes": "This is forked from a user who built it manually, but used some framework starter template."
+    },
+    {
+      "owner": "davru",
+      "name": "fastchat",
+      "label": "manual",
+      "notes": "The only boilerplate is vite + react setup."
+    },
+    {
+      "owner": "davru",
+      "name": "spotifyrics",
+      "label": "manual"
+    },
+    {
+      "owner": "davru",
+      "name": "dsgdsr-portfolio",
+      "label": "manual",
+      "notes": "Built with Angular project generation."
+    },
+    {
+      "owner": "davru",
+      "name": "jsonhero-web",
+      "label": "manual",
+      "notes": "This is a big big project and it is forked"
+    },
+    {
+      "owner": "alangr6",
+      "name": "campo_palmer",
+      "label": "manual",
+      "notes": "The only boilerplate is vite + react setup."
+    },
+    {
+      "owner": "davru",
+      "name": "pykedex",
+      "label": "manual"
+    },
+    {
+      "owner": "davru",
+      "name": "PyPokerDeck",
+      "label": "manual"
+    },
+    {
+      "owner": "davru",
+      "name": "taller_github_php",
+      "label": "manual",
+      "notes": "This one is quite small just a hello world, but clearly it has nothing related to ai."
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "goroute-be",
+      "label": "manual",
+      "notes": "Laravel project with no AI involvement."
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "turtle-quotes",
+      "label": "manual-with-boilerplate"
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "node-mailer",
+      "label": "vibe-coded"
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "smart-whistleblower",
+      "label": "vibe-coded"
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "entropy",
+      "label": "manual-with-ai-help"
+    },
+    {
+      "owner": "1121O5116111117",
+      "name": "http-server",
+      "label": "manual"
+    },
+    {
+      "owner": "msveshnikov",
+      "name": "allchat",
+      "label": "vibe-coded"
+    },
+    {
+      "owner": "msveshnikov",
+      "name": "autocode-ai",
+      "label": "vibe-coded"
+    }
+  ],
+  "labels": {
+    "manual": "Manually coded by humans with no AI assistance",
+    "manual-with-boilerplate": "Manually coded by humans using boilerplate code or templates",
+    "manual-with-ai-help": "Manually coded by humans with some questions to AI (e.g., code snippets, suggestions)",
+    "ai-assisted": "Coded with AI assistance (Copilot, Claude, etc.) but significant human involvement",
+    "vibe-coded": "Heavily AI generated with minimal human input"
+  }
+}

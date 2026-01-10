@@ -1,0 +1,857 @@
+{
+  "metadata": {
+    "timestamp": "2026-01-10T12:06:38.021296",
+    "total_repos": 20,
+    "successful": 19,
+    "failed": 1,
+    "input_file": "repos_critical.json",
+    "batch_size": 10,
+    "num_batches": 2
+  },
+  "results": [
+    {
+      "repository": "supabase/supabase",
+      "ground_truth_label": "ai-assisted",
+      "notes": "Supabase - rapid development, modern patterns suggest AI help",
+      "timestamp": "2026-01-10T12:02:38.903119",
+      "predicted_risk_level": "low",
+      "confidence_score": 30,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 26,
+        "metadata_score": 30
+      },
+      "total_signals": 4,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 2,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (19 files)"
+        ],
+        "code": [
+          "Extensive code blocks in README",
+          "Unusually detailed README (16419 chars)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 95925,
+        "forks": 11216,
+        "open_issues": 791,
+        "size_kb": 2228575,
+        "created_at": "2019-10-12T05:56:49Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "BuilderIO/builder",
+      "ground_truth_label": "ai-assisted",
+      "notes": "Builder.io - visual dev tool, likely uses AI internally",
+      "timestamp": "2026-01-10T12:02:52.865192",
+      "predicted_risk_level": "low",
+      "confidence_score": 9,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 2,
+        "metadata_score": 0
+      },
+      "total_signals": 2,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 1,
+        "metadata": 0
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (16 files)"
+        ],
+        "code": [
+          "Multiple badges in README (5 badges)"
+        ],
+        "metadata": []
+      },
+      "repo_metadata": {
+        "stars": 8561,
+        "forks": 1137,
+        "open_issues": 168,
+        "size_kb": 319839,
+        "created_at": "2019-01-30T23:06:02Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "mckaywrigley/chatbot-ui",
+      "ground_truth_label": "ai-assisted",
+      "notes": "Chatbot UI - built for AI, likely built with AI",
+      "timestamp": "2026-01-10T12:03:05.732082",
+      "predicted_risk_level": "low",
+      "confidence_score": 39,
+      "scores": {
+        "commit_score": 20,
+        "code_score": 63,
+        "metadata_score": 35
+      },
+      "total_signals": 6,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 4,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [
+          "Rapid commit sequences detected (8 commits)"
+        ],
+        "code": [
+          "Over-engineered README structure (41 sections)",
+          "Excessive code examples (13 blocks)",
+          "Unusually detailed README (8173 chars)",
+          "Single dominant language (95.6%)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 32904,
+        "forks": 9468,
+        "open_issues": 232,
+        "size_kb": 3644,
+        "created_at": "2023-03-11T14:53:14Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "danny-avila/LibreChat",
+      "ground_truth_label": "ai-assisted",
+      "notes": "LibreChat - AI chat platform, meta AI usage",
+      "timestamp": "2026-01-10T12:03:18.089887",
+      "predicted_risk_level": "low",
+      "confidence_score": 34,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 30,
+        "metadata_score": 38
+      },
+      "total_signals": 5,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 2,
+        "metadata": 2
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (15 files)"
+        ],
+        "code": [
+          "Unusually detailed README (10621 chars)",
+          "Excessive emoji usage (23 emojis)"
+        ],
+        "metadata": [
+          "Unusually detailed description",
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 32953,
+        "forks": 6564,
+        "open_issues": 363,
+        "size_kb": 134164,
+        "created_at": "2023-02-12T01:06:52Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "mlc-ai/web-llm",
+      "ground_truth_label": "ai-assisted",
+      "notes": "WebLLM - AI-focused project, likely AI-assisted",
+      "timestamp": "2026-01-10T12:03:30.441470",
+      "predicted_risk_level": "low",
+      "confidence_score": 36,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 93,
+        "metadata_score": 0
+      },
+      "total_signals": 7,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 6,
+        "metadata": 0
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (30 files)"
+        ],
+        "code": [
+          "Excessive badges in README (7 badges)",
+          "Over-engineered README structure (27 sections)",
+          "Excessive code examples (21 blocks)",
+          "Placeholder text in README",
+          "Unusually detailed README (22065 chars)",
+          "Single dominant language (96.6%)"
+        ],
+        "metadata": []
+      },
+      "repo_metadata": {
+        "stars": 17100,
+        "forks": 1168,
+        "open_issues": 154,
+        "size_kb": 67640,
+        "created_at": "2023-04-13T18:11:59Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "BuilderIO/micro-agent",
+      "ground_truth_label": "vibe-coded",
+      "notes": "AI coding agent - likely bootstrapped by AI itself",
+      "timestamp": "2026-01-10T12:03:43.263813",
+      "predicted_risk_level": "low",
+      "confidence_score": 32,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 63,
+        "metadata_score": 30
+      },
+      "total_signals": 5,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 4,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Over-engineered README structure (22 sections)",
+          "Excessive code examples (22 blocks)",
+          "Unusually detailed README (10152 chars)",
+          "Single dominant language (98.7%)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 4256,
+        "forks": 374,
+        "open_issues": 40,
+        "size_kb": 6312,
+        "created_at": "2024-05-23T12:30:24Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "Pythagora-io/gpt-pilot",
+      "ground_truth_label": "vibe-coded",
+      "notes": "GPT Pilot - AI dev tool, meta-generated",
+      "timestamp": "2026-01-10T12:03:55.948377",
+      "predicted_risk_level": "low",
+      "confidence_score": 30,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 55,
+        "metadata_score": 30
+      },
+      "total_signals": 6,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 5,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Multiple badges in README (3 badges)",
+          "Highly structured README",
+          "Excessive code examples (6 blocks)",
+          "Unusually detailed README (10299 chars)",
+          "Excessive emoji usage (33 emojis)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 33721,
+        "forks": 3494,
+        "open_issues": 239,
+        "size_kb": 52680,
+        "created_at": "2023-08-16T11:56:07Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "smol-ai/developer",
+      "ground_truth_label": "vibe-coded",
+      "notes": "Smol developer - AI that builds apps, self-referential",
+      "timestamp": "2026-01-10T12:04:10.400864",
+      "predicted_risk_level": "low",
+      "confidence_score": 14,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 33,
+        "metadata_score": 10
+      },
+      "total_signals": 2,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 2,
+        "metadata": 0
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Excessive code examples (9 blocks)",
+          "Unusually detailed README (14147 chars)"
+        ],
+        "metadata": []
+      },
+      "repo_metadata": {
+        "stars": 12200,
+        "forks": 1091,
+        "open_issues": 87,
+        "size_kb": 185,
+        "created_at": "2023-05-13T07:19:57Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "e2b-dev/e2b",
+      "ground_truth_label": "vibe-coded",
+      "notes": "E2B sandbox - AI-first product, rapid development",
+      "timestamp": "2026-01-10T12:04:25.219511",
+      "predicted_risk_level": "low",
+      "confidence_score": 13,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 15,
+        "metadata_score": 0
+      },
+      "total_signals": 2,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 1,
+        "metadata": 0
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (22 files)"
+        ],
+        "code": [
+          "Excessive code examples (5 blocks)"
+        ],
+        "metadata": []
+      },
+      "repo_metadata": {
+        "stars": 10417,
+        "forks": 747,
+        "open_issues": 69,
+        "size_kb": 123039,
+        "created_at": "2023-03-04T13:41:18Z",
+        "language": "MDX"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "OpenDevin/OpenDevin",
+      "ground_truth_label": "vibe-coded",
+      "notes": "AI software engineer - bootstrap problem",
+      "timestamp": "2026-01-10T12:04:26.453643",
+      "error": "Redirect response '301 Moved Permanently' for url 'https://api.github.com/repos/OpenDevin/OpenDevin'\nRedirect location: 'https://api.github.com/repositories/771302083'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301",
+      "error_type": "HTTPStatusError"
+    },
+    {
+      "repository": "AntonOsika/gpt-engineer",
+      "ground_truth_label": "vibe-coded",
+      "notes": "GPT Engineer - generates codebases, likely self-generated",
+      "timestamp": "2026-01-10T12:04:49.016074",
+      "predicted_risk_level": "low",
+      "confidence_score": 28,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 50,
+        "metadata_score": 30
+      },
+      "total_signals": 5,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 4,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Multiple badges in README (5 badges)",
+          "Over-engineered README structure (16 sections)",
+          "Unusually detailed README (7851 chars)",
+          "Single dominant language (98.8%)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 55170,
+        "forks": 7340,
+        "open_issues": 65,
+        "size_kb": 20474,
+        "created_at": "2023-04-29T12:52:15Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "reworkd/AgentGPT",
+      "ground_truth_label": "vibe-coded",
+      "notes": "AgentGPT - autonomous AI, rapid scaffold",
+      "timestamp": "2026-01-10T12:05:02.782152",
+      "predicted_risk_level": "low",
+      "confidence_score": 31,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 32,
+        "metadata_score": 30
+      },
+      "total_signals": 5,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 3,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (18 files)"
+        ],
+        "code": [
+          "Multiple badges in README (4 badges)",
+          "Unusually detailed README (12397 chars)",
+          "Excessive emoji usage (20 emojis)"
+        ],
+        "metadata": [
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 35465,
+        "forks": 9463,
+        "open_issues": 220,
+        "size_kb": 91869,
+        "created_at": "2023-04-07T02:29:19Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "TransformerOptimus/SuperAGI",
+      "ground_truth_label": "vibe-coded",
+      "notes": "SuperAGI - AI agent framework, meta-implementation",
+      "timestamp": "2026-01-10T12:05:16.267831",
+      "predicted_risk_level": "low",
+      "confidence_score": 39,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 73,
+        "metadata_score": 38
+      },
+      "total_signals": 7,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 5,
+        "metadata": 2
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Excessive badges in README (14 badges)",
+          "Over-engineered README structure (16 sections)",
+          "Extensive code blocks in README",
+          "Unusually detailed README (22845 chars)",
+          "Excessive emoji usage (10 emojis)"
+        ],
+        "metadata": [
+          "Unusually detailed description",
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 17053,
+        "forks": 2152,
+        "open_issues": 204,
+        "size_kb": 63451,
+        "created_at": "2023-05-13T08:55:24Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "significant-gravitas/AutoGPT",
+      "ground_truth_label": "vibe-coded",
+      "notes": "AutoGPT - autonomous agent, likely AI-scaffolded",
+      "timestamp": "2026-01-10T12:05:30.040602",
+      "predicted_risk_level": "medium",
+      "confidence_score": 50,
+      "scores": {
+        "commit_score": 55,
+        "code_score": 65,
+        "metadata_score": 38
+      },
+      "total_signals": 8,
+      "signals_by_category": {
+        "commits": 2,
+        "code": 4,
+        "metadata": 2
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple large commits detected (10/20)",
+          "Multiple files created simultaneously (24 files)"
+        ],
+        "code": [
+          "Over-engineered README structure (28 sections)",
+          "Placeholder text in README",
+          "Unusually detailed README (11719 chars)",
+          "Excessive emoji usage (25 emojis)"
+        ],
+        "metadata": [
+          "Unusually detailed description",
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 180973,
+        "forks": 46255,
+        "open_issues": 297,
+        "size_kb": 322669,
+        "created_at": "2023-03-16T09:21:07Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "lobehub/lobe-chat",
+      "ground_truth_label": "vibe-coded",
+      "notes": "Lobe Chat - rapid development, generic patterns",
+      "timestamp": "2026-01-10T12:05:43.199661",
+      "predicted_risk_level": "medium",
+      "confidence_score": 49,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 80,
+        "metadata_score": 38
+      },
+      "total_signals": 9,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 6,
+        "metadata": 2
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (104 files)"
+        ],
+        "code": [
+          "Over-engineered README structure (44 sections)",
+          "Extensive code blocks in README",
+          "Auto-generated table of contents",
+          "Unusually detailed README (59008 chars)",
+          "Excessive emoji usage (53 emojis)",
+          "Single dominant language (98.6%)"
+        ],
+        "metadata": [
+          "Unusually detailed description",
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 69958,
+        "forks": 14385,
+        "open_issues": 1163,
+        "size_kb": 630070,
+        "created_at": "2023-05-21T07:19:12Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "davru/stremio-ai-subs",
+      "ground_truth_label": "vibe-coded",
+      "notes": "",
+      "timestamp": "2026-01-10T12:05:52.037057",
+      "predicted_risk_level": "medium",
+      "confidence_score": 64,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 67,
+        "metadata_score": 80
+      },
+      "total_signals": 10,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 5,
+        "metadata": 4
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (13 files)"
+        ],
+        "code": [
+          "Multiple badges in README (3 badges)",
+          "Over-engineered README structure (20 sections)",
+          "Excessive code examples (9 blocks)",
+          "Unusually detailed README (7810 chars)",
+          "Excessive emoji usage (17 emojis)"
+        ],
+        "metadata": [
+          "Very new repository (1.0 days old)",
+          "No community engagement",
+          "Single contributor",
+          "Description mentions AI tools"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "size_kb": 61,
+        "created_at": "2026-01-09T12:13:33Z",
+        "language": "Python"
+      },
+      "commit_stats": {
+        "total_commits": 16,
+        "commits_analyzed": 16
+      }
+    },
+    {
+      "repository": "1121O5116111117/node-mailer",
+      "ground_truth_label": "vibe-coded",
+      "notes": "",
+      "timestamp": "2026-01-10T12:06:06.506339",
+      "predicted_risk_level": "medium",
+      "confidence_score": 51,
+      "scores": {
+        "commit_score": 75,
+        "code_score": 10,
+        "metadata_score": 65
+      },
+      "total_signals": 7,
+      "signals_by_category": {
+        "commits": 2,
+        "code": 1,
+        "metadata": 4
+      },
+      "all_signals": {
+        "commits": [
+          "Massive initial commit (2056153 changes)",
+          "Multiple files created simultaneously (14 files)"
+        ],
+        "code": [
+          "Single dominant language (100.0%)"
+        ],
+        "metadata": [
+          "No community engagement despite repo size",
+          "Single contributor",
+          "No repository description",
+          "No open issues despite substantial codebase"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "size_kb": 11071,
+        "created_at": "2023-10-31T20:55:59Z",
+        "language": "JavaScript"
+      },
+      "commit_stats": {
+        "total_commits": 25,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "1121O5116111117/smart-whistleblower",
+      "ground_truth_label": "vibe-coded",
+      "notes": "",
+      "timestamp": "2026-01-10T12:06:09.986553",
+      "predicted_risk_level": "low",
+      "confidence_score": 30,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 20,
+        "metadata_score": 55
+      },
+      "total_signals": 6,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 2,
+        "metadata": 4
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Single dominant language (100.0%)",
+          "High ratio of boilerplate to custom files"
+        ],
+        "metadata": [
+          "No community engagement",
+          "Single contributor",
+          "No repository description",
+          "Very small repository (2KB)"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "size_kb": 2,
+        "created_at": "2025-04-12T09:45:30Z",
+        "language": "TypeScript"
+      },
+      "commit_stats": {
+        "total_commits": 1,
+        "commits_analyzed": 1
+      }
+    },
+    {
+      "repository": "msveshnikov/allchat",
+      "ground_truth_label": "vibe-coded",
+      "notes": "",
+      "timestamp": "2026-01-10T12:06:23.652934",
+      "predicted_risk_level": "low",
+      "confidence_score": 42,
+      "scores": {
+        "commit_score": 35,
+        "code_score": 45,
+        "metadata_score": 45
+      },
+      "total_signals": 6,
+      "signals_by_category": {
+        "commits": 1,
+        "code": 3,
+        "metadata": 2
+      },
+      "all_signals": {
+        "commits": [
+          "Multiple files created simultaneously (16 files)"
+        ],
+        "code": [
+          "Auto-generated table of contents",
+          "Placeholder text in README",
+          "Unusually detailed README (7426 chars)"
+        ],
+        "metadata": [
+          "Description mentions AI tools",
+          "No open issues despite substantial codebase"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 253,
+        "forks": 30,
+        "open_issues": 0,
+        "size_kb": 25804,
+        "created_at": "2024-03-16T15:28:49Z",
+        "language": "JavaScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    },
+    {
+      "repository": "msveshnikov/autocode-ai",
+      "ground_truth_label": "vibe-coded",
+      "notes": "",
+      "timestamp": "2026-01-10T12:06:38.018490",
+      "predicted_risk_level": "low",
+      "confidence_score": 19,
+      "scores": {
+        "commit_score": 0,
+        "code_score": 35,
+        "metadata_score": 20
+      },
+      "total_signals": 4,
+      "signals_by_category": {
+        "commits": 0,
+        "code": 3,
+        "metadata": 1
+      },
+      "all_signals": {
+        "commits": [],
+        "code": [
+          "Placeholder text in README",
+          "Very detailed README",
+          "Single dominant language (99.6%)"
+        ],
+        "metadata": [
+          "No repository description"
+        ]
+      },
+      "repo_metadata": {
+        "stars": 61,
+        "forks": 11,
+        "open_issues": 5,
+        "size_kb": 2368,
+        "created_at": "2024-08-17T12:51:00Z",
+        "language": "JavaScript"
+      },
+      "commit_stats": {
+        "total_commits": 50,
+        "commits_analyzed": 20
+      }
+    }
+  ]
+}

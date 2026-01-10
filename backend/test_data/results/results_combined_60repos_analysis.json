@@ -1,0 +1,372 @@
+{
+  "current_weights": {
+    "weights": {
+      "commit": 0.3,
+      "code": 0.25,
+      "metadata": 0.45
+    },
+    "metrics": {
+      "accuracy": 61.111111111111114,
+      "total": 54,
+      "correct": 33,
+      "class_metrics": {
+        "low": {
+          "precision": 68.75,
+          "recall": 97.05882352941177,
+          "f1": 80.48780487804878,
+          "support": 34
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 5
+        },
+        "high": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.3,
+        "code": 0.25,
+        "metadata": 0.45
+      }
+    }
+  },
+  "optimal_weights": {
+    "accuracy": 70.37037037037037,
+    "total": 54,
+    "correct": 38,
+    "class_metrics": {
+      "low": {
+        "precision": 75.55555555555556,
+        "recall": 100.0,
+        "f1": 86.07594936708861,
+        "support": 34
+      },
+      "medium": {
+        "precision": 28.57142857142857,
+        "recall": 40.0,
+        "f1": 33.33333333333333,
+        "support": 5
+      },
+      "high": {
+        "precision": 100.0,
+        "recall": 7.142857142857142,
+        "f1": 13.333333333333334,
+        "support": 15
+      }
+    },
+    "weights": {
+      "commit": 0.0,
+      "code": 0.5,
+      "metadata": 0.5
+    }
+  },
+  "top_10_weights": [
+    {
+      "accuracy": 70.37037037037037,
+      "total": 54,
+      "correct": 38,
+      "class_metrics": {
+        "low": {
+          "precision": 75.55555555555556,
+          "recall": 100.0,
+          "f1": 86.07594936708861,
+          "support": 34
+        },
+        "medium": {
+          "precision": 28.57142857142857,
+          "recall": 40.0,
+          "f1": 33.33333333333333,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.5,
+        "metadata": 0.5
+      }
+    },
+    {
+      "accuracy": 70.37037037037037,
+      "total": 54,
+      "correct": 38,
+      "class_metrics": {
+        "low": {
+          "precision": 75.55555555555556,
+          "recall": 100.0,
+          "f1": 86.07594936708861,
+          "support": 34
+        },
+        "medium": {
+          "precision": 28.57142857142857,
+          "recall": 40.0,
+          "f1": 33.33333333333333,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.55,
+        "metadata": 0.45
+      }
+    },
+    {
+      "accuracy": 70.37037037037037,
+      "total": 54,
+      "correct": 38,
+      "class_metrics": {
+        "low": {
+          "precision": 73.91304347826086,
+          "recall": 100.0,
+          "f1": 85.0,
+          "support": 34
+        },
+        "medium": {
+          "precision": 33.33333333333333,
+          "recall": 40.0,
+          "f1": 36.36363636363636,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.05,
+        "code": 0.5,
+        "metadata": 0.45
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 72.3404255319149,
+          "recall": 100.0,
+          "f1": 83.95061728395062,
+          "support": 34
+        },
+        "medium": {
+          "precision": 20.0,
+          "recall": 20.0,
+          "f1": 20.000000000000004,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.4,
+        "metadata": 0.6000000000000001
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 72.3404255319149,
+          "recall": 100.0,
+          "f1": 83.95061728395062,
+          "support": 34
+        },
+        "medium": {
+          "precision": 20.0,
+          "recall": 20.0,
+          "f1": 20.000000000000004,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.45,
+        "metadata": 0.55
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 76.74418604651163,
+          "recall": 97.05882352941177,
+          "f1": 85.71428571428571,
+          "support": 34
+        },
+        "medium": {
+          "precision": 22.22222222222222,
+          "recall": 40.0,
+          "f1": 28.57142857142857,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.6000000000000001,
+        "metadata": 0.4
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 76.74418604651163,
+          "recall": 97.05882352941177,
+          "f1": 85.71428571428571,
+          "support": 34
+        },
+        "medium": {
+          "precision": 22.22222222222222,
+          "recall": 40.0,
+          "f1": 28.57142857142857,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.0,
+        "code": 0.65,
+        "metadata": 0.35000000000000003
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 70.83333333333334,
+          "recall": 100.0,
+          "f1": 82.92682926829268,
+          "support": 34
+        },
+        "medium": {
+          "precision": 25.0,
+          "recall": 20.0,
+          "f1": 22.222222222222225,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.05,
+        "code": 0.4,
+        "metadata": 0.55
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 70.83333333333334,
+          "recall": 100.0,
+          "f1": 82.92682926829268,
+          "support": 34
+        },
+        "medium": {
+          "precision": 25.0,
+          "recall": 20.0,
+          "f1": 22.222222222222225,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.05,
+        "code": 0.45,
+        "metadata": 0.5
+      }
+    },
+    {
+      "accuracy": 68.51851851851852,
+      "total": 54,
+      "correct": 37,
+      "class_metrics": {
+        "low": {
+          "precision": 73.33333333333333,
+          "recall": 97.05882352941177,
+          "f1": 83.54430379746834,
+          "support": 34
+        },
+        "medium": {
+          "precision": 28.57142857142857,
+          "recall": 40.0,
+          "f1": 33.33333333333333,
+          "support": 5
+        },
+        "high": {
+          "precision": 100.0,
+          "recall": 7.142857142857142,
+          "f1": 13.333333333333334,
+          "support": 15
+        }
+      },
+      "weights": {
+        "commit": 0.05,
+        "code": 0.55,
+        "metadata": 0.4
+      }
+    }
+  ],
+  "improvement": 9.259259259259252
+}

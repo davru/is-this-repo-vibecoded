@@ -109,12 +109,13 @@ class CodeAnalyzer:
             signals.append(f"Multiple badges in README ({badge_count} badges)")
         
         # Check for overly structured README (AI loves perfect structure)
+        # Raised thresholds - many OSS projects have well-structured READMEs
         section_headers = content.count("##")
-        if section_headers > 10:
+        if section_headers > 15:  # Raised from 10
             score += 20
             signals.append(f"Over-engineered README structure ({section_headers} sections)")
-        elif section_headers > 6:
-            score += 10
+        elif section_headers > 10:  # Raised from 6
+            score += 8  # Reduced from 10
             signals.append("Highly structured README")
         
         # Check for generic project descriptions

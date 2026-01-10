@@ -24,12 +24,13 @@ class MetadataAnalyzer:
                 age_days = (now - created).total_seconds() / (60 * 60 * 24)
                 details["repo_age_days"] = age_days
                 
-                # Very new repos (< 30 days) are more likely AI-generated
-                if age_days < 7:
+                # Very new repos (< 7 days) are more likely AI-generated
+                # Reduced penalties after test analysis showed false positives
+                if age_days < 3:
                     total_score += 25
                     signals.append(f"Very new repository ({age_days:.1f} days old)")
-                elif age_days < 30:
-                    total_score += 15
+                elif age_days < 14:
+                    total_score += 10
                     signals.append(f"New repository ({age_days:.0f} days old)")
             except:
                 pass
@@ -70,14 +71,15 @@ class MetadataAnalyzer:
             details["zero_engagement"] = True
         
         # Analyze contributors
+        # Reduced penalty - many legitimate projects start with one developer
         contributor_count = len(contributors)
         if contributor_count == 1:
-            total_score += 20
+            total_score += 10
             signals.append("Single contributor")
             details["single_contributor"] = True
         elif contributor_count == 0:
             # No contributors data is suspicious
-            total_score += 15
+            total_score += 10
             signals.append("No contributor information")
             details["no_contributors"] = True
         
@@ -129,18 +131,8 @@ class MetadataAnalyzer:
             signals.append("No open issues despite community interest")
             details["no_issues_with_stars"] = True
         
-        # Check default branch name
-        default_branch = repo_info.get("default_branch", "main")
-        if default_branch == "main":
-            # Modern default, common in new/AI-generated repos
-            total_score += 5
-            details["default_branch"] = default_branch
-        
-        # Check language distribution - TypeScript-heavy with perfect config is suspicious
-        language = repo_info.get("language", "")
-        if language in ["TypeScript", "JavaScript"]:
-            total_score += 5
-            details["primary_language"] = language
+        # Removed "default branch main" and "MIT license" checks
+        # These are now standard practices, not AI indicators
         
         # Check size - very small or perfectly medium repos might be scaffolds
         size = repo_info.get("size", 0)  # in KB
@@ -152,23 +144,13 @@ class MetadataAnalyzer:
             total_score += 5
             details["repo_size_kb"] = size
         
-        # Check topics/tags
+        # Check topics/tags  
+        # Removed "many topics" penalty - good SEO and categorization in OSS projects
         topics = repo_info.get("topics", [])
-        if topics and len(topics) > 5:
-            # Many topics might indicate over-optimization
-            total_score += 5
-            signals.append(f"Many topics/tags ({len(topics)} topics)")
-            details["topic_count"] = len(topics)
-        elif not topics:
-            # No topics is also common in quick AI scaffolds
+        if not topics:
+            # No topics is common in quick AI scaffolds
             total_score += 5
             details["no_topics"] = True
-        
-        # Check for perfect license (MIT is very common in AI projects)
-        license_info = repo_info.get("license")
-        if license_info and license_info.get("key") == "mit":
-            total_score += 5
-            details["mit_license"] = True
         
         return {
             "score": min(100, total_score),

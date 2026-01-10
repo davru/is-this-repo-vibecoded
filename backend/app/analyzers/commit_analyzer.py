@@ -46,15 +46,16 @@ class CommitAnalyzer:
                     details["massive_initial"] = total_changes
         
         # Analyze commit sizes
+        # Increased threshold to reduce false positives on large established projects
         large_commits = 0
         for commit in commits[:20]:  # Check first 20 commits
             if "stats" in commit:
                 total_changes = commit["stats"].get("total", 0)
-                if total_changes > 100:
+                if total_changes > 200:  # Raised from 100 to 200
                     large_commits += 1
         
-        if large_commits > 5:
-            score = min(30, large_commits * 3)
+        if large_commits > 8:  # Raised from 5 to 8
+            score = min(30, large_commits * 2)  # Reduced multiplier from 3 to 2
             total_score += score
             signals.append(f"Multiple large commits detected ({large_commits}/20)")
             details["large_commits"] = large_commits

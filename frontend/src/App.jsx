@@ -103,11 +103,11 @@ function App() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-12 mb-8 sm:mb-12 text-xs sm:text-sm px-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
-              <span className="text-gray-700 dark:text-gray-300">30% Commits</span>
+              <span className="text-gray-700 dark:text-gray-300">25% Commits</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
-              <span className="text-gray-700 dark:text-gray-300">25% Code</span>
+              <span className="text-gray-700 dark:text-gray-300">30% Code</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>

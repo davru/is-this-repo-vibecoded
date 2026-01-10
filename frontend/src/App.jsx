@@ -14,6 +14,8 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState(null)
   const [error, setError] = useState(null)
+  const [cache, setCache] = useState({}) // Cache for analyzed repos
+  const [usedCache, setUsedCache] = useState(false) // Track if result is from cache
 
   const analyzeRepo = async (e) => {
     e.preventDefault()
@@ -26,9 +28,22 @@ function App() {
       return
     }
 
+    // Normalize repo URL for caching
+    const normalizedUrl = repoUrl.trim().toLowerCase()
+    
+    // Check cache first
+    if (cache[normalizedUrl]) {
+      console.log('Using cached result for:', normalizedUrl)
+      setResults(cache[normalizedUrl])
+      setError(null)
+      setUsedCache(true)
+      return
+    }
+
     setLoading(true)
     setError(null)
     setResults(null)
+    setUsedCache(false)
 
     try {
       const response = await fetch(`${API_URL}/analyze`, {
@@ -59,6 +74,12 @@ function App() {
 
       const data = await response.json()
       setResults(data)
+      
+      // Cache the successful result
+      setCache(prevCache => ({
+        ...prevCache,
+        [normalizedUrl]: data
+      }))
     } catch (err) {
       if (err.type) {
         setError(err)
@@ -119,23 +140,29 @@ function App() {
         {/* Input Form */}
         <div className="mb-8 max-w-3xl mx-auto">
           <Card className="overflow-hidden">
-            <form onSubmit={analyzeRepo}>
+            <form onSubmit={analyzeRepo} role="search" aria-label="Repository analysis form">
               <div className="flex flex-col sm:flex-row">
                 <div className="flex-1 relative">
                   <Github className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-600" />
                   <Input
                     type="text"
+                    name="repository"
+                    id="repository-input"
                     value={repoUrl}
                     onChange={(e) => setRepoUrl(e.target.value)}
                     placeholder="username/repo or https://github.com/username/repo"
                     className="sm:border-r-0 pl-11 focus:ring-0 focus:border-gray-200 dark:focus:border-gray-800"
                     disabled={loading}
+                    autoComplete="off"
+                    aria-label="GitHub repository URL"
+                    required
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={loading}
                   className="flex-shrink-0 rounded-none w-full sm:w-auto"
+                  aria-label={loading ? 'Analyzing repository' : 'Analyze repository'}
                 >
                   {loading ? (
                     <>
@@ -155,7 +182,7 @@ function App() {
           
           {/* Quick hint */}
           <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-3 px-4">
-            Enter any public GitHub repository URL or shorthand (e.g., facebook/react)
+            Press Enter or click Analyze • Results are cached to avoid duplicate API calls
           </p>
         </div>
 
@@ -178,6 +205,14 @@ function App() {
         {/* Results */}
         {results && !loading && (
           <div className="max-w-3xl mx-auto">
+            {/* Cache indicator */}
+            {usedCache && (
+              <div className="mb-4 px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-center">
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  <span className="font-medium">Cached result</span> - Analysis completed previously
+                </p>
+              </div>
+            )}
             <AnalysisResults results={results} />
           </div>
         )}

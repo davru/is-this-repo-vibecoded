@@ -103,11 +103,19 @@ class MetadataAnalyzer:
         
         # Check for AI-related keywords in description
         if description:
-            ai_keywords = ["ai", "gpt", "chatgpt", "claude", "copilot", "cursor", "generated"]
+            ai_keywords = ["ai", "gpt", "chatgpt", "claude", "copilot", "cursor", "generated", "vibe-coding", "vibecoded"]
             if any(keyword in description.lower() for keyword in ai_keywords):
                 total_score += 30
                 signals.append("Description mentions AI tools")
                 details["ai_mention_in_description"] = True
+        
+        # Check topics/tags for AI-related keywords
+        topics = repo_info.get("topics", [])
+        ai_topics = ["ai", "gpt", "chatgpt", "claude", "copilot", "cursor", "ai-generated", "vibe-coding", "vibecoded", "llm", "openai"]
+        if topics and any(topic.lower() in ai_topics for topic in topics):
+            total_score += 35
+            signals.append(f"AI-related topics detected: {[t for t in topics if t.lower() in ai_topics]}")
+            details["ai_topics"] = [t for t in topics if t.lower() in ai_topics]
         
         # Check if it has issues/wiki/pages disabled (common in quick scaffolds)
         has_issues = repo_info.get("has_issues", True)
@@ -144,9 +152,7 @@ class MetadataAnalyzer:
             total_score += 5
             details["repo_size_kb"] = size
         
-        # Check topics/tags  
-        # Removed "many topics" penalty - good SEO and categorization in OSS projects
-        topics = repo_info.get("topics", [])
+        # Check if topics list is empty (separate from AI topic check above)
         if not topics:
             # No topics is common in quick AI scaffolds
             total_score += 5

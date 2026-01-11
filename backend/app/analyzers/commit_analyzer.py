@@ -86,10 +86,14 @@ class CommitAnalyzer:
         conventional_count = 0
         bracketed_tags_count = 0  # New: [feature], [chore], [fix] pattern
         descriptive_count = 0  # New: Overly detailed messages
+        ultra_detailed_count = 0  # NEW: Extremely detailed single commits (>150 chars)
+        readme_update_count = 0  # NEW: Excessive README updates
+        repeated_word_commits = 0  # NEW: Same word repeated ("demo", "demo", "demo")
         
         for commit in commits[:30]:
             message = commit.get("commit", {}).get("message", "").strip()
             message_lower = message.lower()
+            first_line = message.split('\n')[0]  # Get first line only
             
             # Check for generic messages
             if message_lower in self.generic_messages:
@@ -104,8 +108,17 @@ class CommitAnalyzer:
                 bracketed_tags_count += 1
             
             # NEW: Check for overly descriptive messages (>60 chars, common in AI)
-            if len(message) > 60 and not message.startswith("Merge"):
+            if len(first_line) > 60 and not message.startswith("Merge"):
                 descriptive_count += 1
+            
+            # NEW: Ultra-detailed single commit (>150 chars on first line)
+            # AI often creates comprehensive summaries in single commits
+            if len(first_line) > 150:
+                ultra_detailed_count += 1
+            
+            # NEW: Excessive README updates (AI loves updating documentation)
+            if re.search(r"update.*readme|readme.*update", message_lower):
+                readme_update_count += 1
         
         if generic_count > 5:
             score = min(20, generic_count * 2)
@@ -124,7 +137,7 @@ class CommitAnalyzer:
         
         # NEW: Detect bracketed tag pattern (very common in AI-generated code)
         bracketed_ratio = bracketed_tags_count / max(total_commits_checked, 1)
-        if bracketed_ratio > 0.4:  # More than 40% use [tag] format
+        if bracketed_ratio > 0.9:  # More than 90% use [tag] format (AI is extremely consistent)
             total_score += 25
             signals.append(f"Bracketed commit tags pattern ({bracketed_tags_count}/{total_commits_checked})")
             details["bracketed_tags"] = bracketed_tags_count
@@ -135,6 +148,37 @@ class CommitAnalyzer:
             total_score += 15
             signals.append(f"Overly descriptive commit messages ({descriptive_count}/{total_commits_checked})")
             details["descriptive_messages"] = descriptive_count
+        
+        # NEW: Ultra-detailed single commits (AI comprehensive summaries)
+        if ultra_detailed_count > 0 and len(commits) <= 5:
+            # Single ultra-detailed commit in small repo = AI generated
+            total_score += 50  # Strong AI signal - comprehensive commit in tiny repo
+            signals.append(f"Ultra-detailed commit message in small repo")
+            details["ultra_detailed_commits"] = ultra_detailed_count
+        elif ultra_detailed_count >= 3:
+            total_score += 30
+            signals.append(f"Multiple ultra-detailed commits ({ultra_detailed_count})")
+            details["ultra_detailed_commits"] = ultra_detailed_count
+        
+        # NEW: Excessive README updates (AI pattern)
+        readme_ratio = readme_update_count / max(total_commits_checked, 1)
+        if readme_ratio > 0.3:  # >30% of commits are README updates
+            total_score += 20
+            signals.append(f"Excessive README updates ({readme_update_count}/{total_commits_checked})")
+            details["readme_updates"] = readme_update_count
+        
+        # NEW: Check for repetitive single-word commits (lazy human then AI cleanup)
+        messages_first_30 = [c.get("commit", {}).get("message", "").strip().lower() for c in commits[:30]]
+        single_word_commits = [msg for msg in messages_first_30 if len(msg.split()) == 1]
+        if len(single_word_commits) >= 5:
+            # Check if same word repeated
+            from collections import Counter
+            word_counts = Counter(single_word_commits)
+            most_common_word, count = word_counts.most_common(1)[0] if word_counts else ("", 0)
+            if count >= 3:  # Same word used 3+ times
+                total_score += 25
+                signals.append(f"Repeated single-word commits ('{most_common_word}' x{count})")
+                details["repeated_word_commits"] = f"{most_common_word} ({count})"
         
         # Analyze commit timing patterns
         timestamps = []
@@ -163,7 +207,7 @@ class CommitAnalyzer:
                 if diff < 60:  # Less than 1 minute between commits
                     rapid_commits += 1
             
-            if rapid_commits > 5:
+            if rapid_commits > 10:  # More than 10 commits within 1 min (was 5)
                 total_score += 20
                 signals.append(f"Rapid commit sequences detected ({rapid_commits} commits)")
                 details["rapid_commits"] = rapid_commits

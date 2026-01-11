@@ -150,6 +150,11 @@ function App() {
                     id="repository-input"
                     value={repoUrl}
                     onChange={(e) => setRepoUrl(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        analyzeRepo(e)
+                      }
+                    }}
                     placeholder="username/repo or https://github.com/username/repo"
                     className="sm:border-r-0 pl-11 focus:ring-0 focus:border-gray-200 dark:focus:border-gray-800"
                     disabled={loading}
@@ -182,7 +187,7 @@ function App() {
           
           {/* Quick hint */}
           <p className="text-center text-xs text-gray-600 dark:text-gray-400 mt-3 px-4">
-            Press Enter or click Analyze • Results are cached to avoid duplicate API calls
+            Enter any public GitHub repository URL or shorthand (e.g., facebook/react)
           </p>
         </div>
 

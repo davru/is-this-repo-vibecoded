@@ -1,0 +1,48 @@
+test_data/
+├── 📂 datasets/           Repository datasets for testing
+│   ├── repos.json                 Main dataset (76 repos, all categories)
+│   ├── repos_critical.json        Critical test cases (20 repos)
+│   ├── repos_filtered.json        Filtered subset
+│   ├── repos_medium.json          Medium-sized test set
+│   ├── repos_small.json           Quick validation set
+│   └── repos_tiny.json            Minimal test set
+│
+├── 📂 results/            Test execution results and logs
+│   ├── results_combined_60repos.json      ⭐ Full 60-repo validation
+│   ├── results_combined_60repos_analysis.json
+│   ├── results_partial_40repos.json       First 40 repos
+│   ├── results_partial_40repos_analysis.json
+│   ├── results_full_20260110_120638.json  Critical 20 repos
+│   ├── batch_results_batch1.json          Batch 1 (repos 1-10)
+│   ├── batch_results_batch2.json          Batch 2 (repos 11-20)
+│   ├── batch_results_batch3.json          Batch 3 (repos 21-30)
+│   ├── batch_results_batch4.json          Batch 4 (repos 31-40)
+│   ├── test_results_small.json            Small test results
+│   ├── test_results_small_analysis.json
+│   ├── batch_test.log                     Batch test logs
+│   └── test_run.log                       Test execution logs
+│
+├── 📂 scripts/            Analysis and testing tools
+│   ├── run_batch_tests.py         ⭐ Run tests in batches
+│   ├── run_tests.py               Analyze all repos
+│   ├── analyze_misclassifications.py  Analyze errors
+│   ├── optimize_weights.py        Grid search optimization
+│   ├── relabel_dataset.py         Identify mislabeled repos
+│   └── generate_template.py       Generate empty repo JSON
+│
+├── 📂 docs/               Documentation and reports
+│   ├── README.md                  ⭐ Detailed documentation
+│   ├── VALIDATION_SUMMARY.md      60-repo validation report (98% accuracy)
+│   └── QUICK_START.md             Quick reference guide
+│
+└── README.md              Top-level overview and quick start
+
+TOTAL: 4 directories, 27 files
+
+⭐ = Most important files
+
+QUICK COMMANDS:
+  Run tests:     python scripts/run_batch_tests.py --batch-size 10
+  Analyze:       python scripts/analyze_misclassifications.py
+  View results:  cat results/results_combined_60repos.json | python -m json.tool
+  Read docs:     cat docs/VALIDATION_SUMMARY.md

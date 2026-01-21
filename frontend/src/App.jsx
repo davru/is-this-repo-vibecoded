@@ -9,6 +9,18 @@ import { Input } from './components/ui/input'
 
 const API_URL = import.meta.env.VITE_API_URL || '/api'
 
+// Friendly console greeting for curious devs
+/* eslint-disable no-console */
+console.log(
+  '%c✨ Yes — I have been %cVIBE CODED%c ✨\n%cBuilt with ❤️ — explore more at %chttps://davru.dev',
+  'background:linear-gradient(90deg,#111827,#3b82f6); color:#fff; padding:10px 14px; border-radius:8px; font-weight:700; font-size:13px;',
+  'background:linear-gradient(90deg,#06b6d4,#8b5cf6); -webkit-background-clip:text; color:transparent; padding:10px 8px; font-weight:800; font-size:13px;',
+  'background:transparent; color:#fff; padding:10px 6px; font-weight:700; font-size:13px;',
+  'color:#9ca3af; font-size:12px; padding-top:8px;',
+  'color:#fff; font-weight:700; text-decoration:underline;'
+)
+/* eslint-enable no-console */
+
 function App() {
   const [repoUrl, setRepoUrl] = useState('')
   const [loading, setLoading] = useState(false)

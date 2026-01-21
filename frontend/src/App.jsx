@@ -150,10 +150,10 @@ function App() {
           <Card className="overflow-hidden">
             <form onSubmit={analyzeRepo} role="search" aria-label="Repository analysis form">
               <div className="flex flex-col sm:flex-row">
-                <div className="flex-1 relative">
-                  <Github className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-600" />
+                <div className="flex-1 relative group">
+                  <Github className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-600 group-focus-within:text-black group-focus-within:dark:text-white transition-colors" />
                   <Input
-                    type="text"
+                    type="search"
                     name="repository"
                     id="repository-input"
                     value={repoUrl}
@@ -164,7 +164,7 @@ function App() {
                       }
                     }}
                     placeholder="username/repo or https://github.com/username/repo"
-                    className="sm:border-r-0 pl-11 focus:border-gray-200 dark:focus:border-gray-800"
+                    className="sm:border-r-0 pl-11"
                     disabled={loading}
                     autoComplete="off"
                     aria-label="GitHub repository URL"

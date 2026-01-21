@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
 })
 
@@ -12,11 +12,11 @@ export function ThemeProvider({ children }) {
     if (stored) return stored
     
     // Check system preference
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark'
-    }
+    // if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    //   return 'dark'
+    // }
     
-    return 'light'
+    return 'dark' // Default to dark theme
   })
 
   useEffect(() => {

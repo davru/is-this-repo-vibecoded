@@ -237,7 +237,7 @@ function App() {
               <p className="text-xs mb-4">
                 Powered by heuristic pattern analysis — not machine learning
               </p>
-              <div className="flex items-center justify-center gap-2 text-xs">
+              <div className="flex items-center justify-center gap-1 text-xs">
                 <span>Developed with</span>
                 <Heart className="w-3 h-3 fill-current" />
                 <span>by</span>

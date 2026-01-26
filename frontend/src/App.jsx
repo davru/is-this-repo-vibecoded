@@ -164,7 +164,7 @@ function App() {
                       }
                     }}
                     placeholder="username/repo or https://github.com/username/repo"
-                    className="sm:border-r-0 pl-11 focus:ring-0 focus:border-gray-200 dark:focus:border-gray-800"
+                    className="sm:border-r-0 pl-11 focus:border-gray-200 dark:focus:border-gray-800"
                     disabled={loading}
                     autoComplete="off"
                     aria-label="GitHub repository URL"

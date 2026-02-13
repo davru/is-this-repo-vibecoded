@@ -21,12 +21,13 @@ function ErrorMessage({ error }) {
         return {
           icon: Clock,
           title: 'Rate limit exceeded',
-          message: 'GitHub API rate limit reached.',
+          message: error.message,
           reasons: [
-            'Wait a few minutes before trying again',
-            'Add a GitHub token to backend/.env for higher limits'
+            'You can analyze 3 repositories per minute',
+            'Wait 60 seconds before analyzing another repository',
+            'This helps prevent abuse and ensures fair usage'
           ],
-          suggestion: 'Authenticated requests: 5,000/hour. Unauthenticated: 60/hour.'
+          suggestion: 'Try again in a minute. Your previous analysis results are cached.'
         }
       
       case 'validation':

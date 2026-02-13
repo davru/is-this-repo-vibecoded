@@ -63,9 +63,11 @@ function App() {
         
         if (response.status === 404 || errorMessage.includes('404') || errorMessage.includes('not found')) {
           errorType = 'not-found'
-        } else if (errorMessage.includes('rate limit')) {
+        } else if (response.status === 429 || errorMessage.includes('rate limit')) {
           errorType = 'rate-limit'
-        } else if (response.status === 400) {
+        } else if (response.status === 400 || response.status === 422) {
+          errorType = 'validation'
+        } else if (response.status === 403) {
           errorType = 'validation'
         }
         

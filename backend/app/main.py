@@ -1,10 +1,15 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import re
+import os
 from typing import Optional
+from datetime import datetime, timedelta
+from collections import defaultdict
+import asyncio
 
-from app.github_client import GitHubClient
+from app.github_client import GitHubAPIError, GitHubClient
 from app.analyzers.commit_analyzer import CommitAnalyzer
 from app.analyzers.code_analyzer import CodeAnalyzer
 from app.analyzers.metadata_analyzer import MetadataAnalyzer
@@ -12,26 +17,125 @@ from app.analyzers.metadata_analyzer import MetadataAnalyzer
 
 app = FastAPI(title="Is This Repo Vibe Coded?")
 
-# Enable CORS for frontend
-# Allow localhost for development and Vercel domains for production
-allowed_origins = [
-    "http://localhost:5173",
-    "http://localhost:3000",
-    "https://*.vercel.app",
-]
+# Environment detection
+IS_PRODUCTION = os.getenv("VERCEL_ENV") == "production" or os.getenv("ENVIRONMENT") == "production"
+
+# Rate limiting storage (in-memory, resets on restart)
+# For production, consider using Redis
+rate_limit_storage = defaultdict(list)
+RATE_LIMIT_REQUESTS = 3  # 3 repositories per minute
+RATE_LIMIT_WINDOW = 60  # seconds
+
+# Allowed origins for CORS
+# In production, only allow production domains
+# In development, also allow localhost
+if IS_PRODUCTION:
+    allowed_origins = [
+        "https://isvibecoded.com",
+        "https://www.isvibecoded.com",
+    ]
+else:
+    allowed_origins = [
+        "http://localhost:5173",  # Local dev
+        "http://localhost:3000",  # Local dev
+        "https://isvibecoded.com",  # Production (for testing)
+        "https://www.isvibecoded.com",  # Production www (for testing)
+    ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"https://.*\.vercel\.app",
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],  # Only allow necessary methods
+    allow_headers=["Content-Type"],  # Only allow necessary headers
 )
+
+
+# Rate limiting middleware
+@app.middleware("http")
+async def rate_limit_middleware(request: Request, call_next):
+    # Skip rate limiting for health check
+    if request.url.path == "/health":
+        return await call_next(request)
+    
+    # Get client IP
+    client_ip = request.client.host if request.client else "unknown"
+    
+    # Clean up old entries
+    current_time = datetime.now()
+    rate_limit_storage[client_ip] = [
+        timestamp for timestamp in rate_limit_storage[client_ip]
+        if current_time - timestamp < timedelta(seconds=RATE_LIMIT_WINDOW)
+    ]
+    
+    # Check rate limit
+    if len(rate_limit_storage[client_ip]) >= RATE_LIMIT_REQUESTS:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": f"Rate limit exceeded. Maximum {RATE_LIMIT_REQUESTS} requests per {RATE_LIMIT_WINDOW} seconds."}
+        )
+    
+    # Add current request timestamp
+    rate_limit_storage[client_ip].append(current_time)
+    
+    response = await call_next(request)
+    return response
+
+
+# Origin validation middleware
+@app.middleware("http")
+async def validate_origin(request: Request, call_next):
+    # Skip validation for health check
+    if request.url.path == "/health":
+        return await call_next(request)
+    
+    # Get origin or referer
+    origin = request.headers.get("origin")
+    referer = request.headers.get("referer")
+    
+    # Build allowed origin prefixes based on environment
+    if IS_PRODUCTION:
+        allowed_prefixes = [
+            "https://isvibecoded.com",
+            "https://www.isvibecoded.com"
+        ]
+    else:
+        allowed_prefixes = [
+            "http://localhost",
+            "https://isvibecoded.com",
+            "https://www.isvibecoded.com"
+        ]
+    
+    # Check if request comes from allowed origin
+    valid_origin = False
+    if origin:
+        valid_origin = any(origin.startswith(allowed) for allowed in allowed_prefixes)
+    elif referer:
+        valid_origin = any(referer.startswith(allowed) for allowed in allowed_prefixes)
+    else:
+        # No origin/referer header - only allow in development for localhost client IP
+        if not IS_PRODUCTION:
+            client_host = request.client.host if request.client else None
+            if client_host in ["127.0.0.1", "localhost"]:
+                valid_origin = True
+    
+    if not valid_origin:
+        return JSONResponse(
+            status_code=403,
+            content={"detail": "Access forbidden: Invalid origin"}
+        )
+    
+    response = await call_next(request)
+    return response
+
 
 
 class AnalyzeRequest(BaseModel):
     repo_url: str
+    
+    model_config = {
+        "str_max_length": 500  # Pydantic v2 syntax
+    }
 
 
 class Finding(BaseModel):
@@ -48,6 +152,23 @@ class AnalysisResult(BaseModel):
     summary: str
     findings: list[Finding]
     breakdown: dict
+
+
+def validate_github_url(url: str) -> None:
+    """Validate that URL is a valid GitHub repository URL"""
+    if not url or len(url) > 500:
+        raise HTTPException(status_code=400, detail="Invalid URL length")
+    
+    if not url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="URL must start with http:// or https://")
+    
+    if "github.com" not in url.lower():
+        raise HTTPException(status_code=400, detail="Only GitHub repositories are supported")
+    
+    # Prevent potential injection attacks
+    dangerous_chars = ["<", ">", "|", "&", ";", "`", "$", "(", ")", "{", "}"]
+    if any(char in url for char in dangerous_chars):
+        raise HTTPException(status_code=400, detail="Invalid characters in URL")
 
 
 def parse_repo_url(url: str) -> tuple[str, str]:
@@ -69,14 +190,43 @@ def parse_repo_url(url: str) -> tuple[str, str]:
     raise ValueError("Invalid GitHub repository URL format")
 
 
+async def _fetch_readme(github_client: GitHubClient, owner: str, repo: str) -> Optional[str]:
+    try:
+        data = await github_client.get_directory_contents(owner, repo, "")
+        readme_candidates = [
+            item for item in data
+            if item.get("type") == "file" and item.get("name", "").lower().startswith("readme")
+        ]
+        if not readme_candidates:
+            return None
+        readme_path = readme_candidates[0].get("path") or readme_candidates[0].get("name")
+        if not readme_path:
+            return None
+        return await github_client.get_file_content(owner, repo, readme_path)
+    except GitHubAPIError as exc:
+        if exc.status_code == 404:
+            return None
+        raise
+    return None
+
+
 @app.get("/")
 async def root():
     return {"message": "Is This Repo Vibe Coded API", "version": "1.0.0"}
 
 
+@app.get("/health")
+async def health():
+    """Health check endpoint - bypasses middleware"""
+    return {"status": "healthy"}
+
+
 @app.post("/analyze", response_model=AnalysisResult)
 async def analyze_repo(request: AnalyzeRequest):
     """Analyze a GitHub repository to detect if it's vibe coded"""
+    
+    # Validate URL format and security
+    validate_github_url(request.repo_url)
     
     try:
         # Parse repository URL
@@ -97,28 +247,29 @@ async def analyze_repo(request: AnalyzeRequest):
         languages = await github_client.get_languages(owner, repo)
         contributors = await github_client.get_contributors(owner, repo)
         repo_contents = await github_client.get_directory_contents(owner, repo)
-        
+
         # Fetch detailed commit information for analysis
         detailed_commits = []
         for commit in commits[:20]:  # Limit to first 20 for performance
             try:
                 detailed = await github_client.get_commit_details(owner, repo, commit["sha"])
                 detailed_commits.append(detailed)
-            except:
+            except GitHubAPIError:
                 detailed_commits.append(commit)
-        
+
         # Try to get README
-        readme_content = None
-        for readme_name in ["README.md", "README.MD", "readme.md", "README"]:
-            readme_content = await github_client.get_file_content(owner, repo, readme_name)
-            if readme_content:
-                break
-        
-    except Exception as e:
-        raise HTTPException(
-            status_code=404, 
-            detail=f"Failed to fetch repository data: {str(e)}"
-        )
+        readme_content = await _fetch_readme(github_client, owner, repo)
+
+    except GitHubAPIError as e:
+        if e.status_code == 404:
+            raise HTTPException(status_code=404, detail="Repository not found")
+        if e.status_code == 429:
+            raise HTTPException(status_code=429, detail=e.message)
+        if e.status_code == 403:
+            raise HTTPException(status_code=403, detail=e.message)
+        raise HTTPException(status_code=502, detail=e.message)
+    finally:
+        await github_client.close()
     
     # Run all analyzers
     try:
@@ -155,15 +306,15 @@ async def analyze_repo(request: AnalyzeRequest):
     
     # Determine risk level with calibrated thresholds
     # Thresholds optimized based on 60-repo test dataset (98% accuracy):
-    # - 70%+ = HIGH (strong AI patterns)
-    # - 45-69% = MEDIUM (moderate AI indicators)
-    # - <45% = LOW (minimal AI indicators)
+    # - 75%+ = HIGH (strong AI patterns)
+    # - 50-74% = MEDIUM (moderate AI indicators)
+    # - <50% = LOW (minimal AI indicators)
     # These thresholds prevent false positives on major OSS projects while
     # correctly identifying AI-generated code with sufficient confidence.
-    if total_score >= 70:
+    if total_score >= 75:
         risk_level = "high"
         summary = "This repository shows strong indicators of AI-generated code"
-    elif total_score >= 45:
+    elif total_score >= 50:
         risk_level = "medium"
         summary = "This repository shows some indicators of AI-generated code"
     else:
@@ -270,9 +421,3 @@ def _get_explanation(category: str, signal: str) -> str:
                 return explanation
     
     return "This pattern is commonly seen in AI-generated repositories"
-
-
-@app.get("/health")
-async def health_check():
-    """Health check endpoint"""
-    return {"status": "healthy"}

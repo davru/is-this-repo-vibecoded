@@ -60,13 +60,15 @@ class MetadataAnalyzer:
         watchers = repo_info.get("watchers_count", 0)
         size = repo_info.get("size", 0)  # in KB
         
-        # No engagement with decent size is very suspicious
+        # No engagement with decent size is suspicious, but reduce for very new repos
         if stars == 0 and forks == 0 and watchers <= 1:
-            if size > 100:  # Repo has content but no engagement
-                total_score += 20
+            age_days = details.get("repo_age_days")
+            is_very_new = age_days is not None and age_days < 14
+            if size > 100 and not is_very_new:
+                total_score += 15
                 signals.append("No community engagement despite repo size")
-            else:
-                total_score += 10
+            elif not is_very_new:
+                total_score += 5
                 signals.append("No community engagement")
             details["zero_engagement"] = True
         
@@ -74,7 +76,7 @@ class MetadataAnalyzer:
         # Reduced penalty - many legitimate projects start with one developer
         contributor_count = len(contributors)
         if contributor_count == 1:
-            total_score += 10
+            total_score += 5
             signals.append("Single contributor")
             details["single_contributor"] = True
         elif contributor_count == 0:
@@ -92,7 +94,7 @@ class MetadataAnalyzer:
         # Check description
         description = repo_info.get("description", "")
         if not description:
-            total_score += 15
+            total_score += 8
             signals.append("No repository description")
             details["no_description"] = True
         elif len(description) > 150:

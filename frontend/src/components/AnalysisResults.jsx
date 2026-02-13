@@ -267,11 +267,11 @@ function AnalysisResults({ results }) {
                 Results are not definitive but provide indicators for further investigation.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-6 text-xs text-gray-700 dark:text-gray-300">
-                <span>High Risk: 70%+</span>
+                <span>High Risk: 75%+</span>
                 <span className="hidden sm:inline">•</span>
-                <span>Medium Risk: 45-69%</span>
+                <span>Medium Risk: 50-74%</span>
                 <span className="hidden sm:inline">•</span>
-                <span>Low Risk: &lt;45%</span>
+                <span>Low Risk: &lt;50%</span>
               </div>
             </div>
           </div>

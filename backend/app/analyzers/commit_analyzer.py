@@ -126,12 +126,12 @@ class CommitAnalyzer:
             signals.append(f"Generic commit messages ({generic_count}/30)")
             details["generic_messages"] = generic_count
         
-        # Lower threshold for conventional commits to catch smaller repos
+        # Lower signal weight for conventional commits to reduce false positives
         total_commits_checked = min(len(commits), 30)
         conventional_ratio = conventional_count / max(total_commits_checked, 1)
         
-        if conventional_ratio > 0.5:  # More than 50% are conventional
-            total_score += 20
+        if conventional_ratio > 0.7:  # More than 70% are conventional
+            total_score += 10
             signals.append(f"Highly structured commit messages ({conventional_count}/{total_commits_checked})")
             details["conventional_commits"] = conventional_count
         

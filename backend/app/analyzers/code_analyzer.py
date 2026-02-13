@@ -37,7 +37,7 @@ class CodeAnalyzer:
         common_ai_files = sum(1 for name in file_names if name.lower() in self.ai_file_patterns)
         
         if common_ai_files > 3:
-            total_score += 15
+            total_score += 10
             signals.append(f"Common AI-generated file names detected ({common_ai_files})")
             details["ai_file_patterns"] = common_ai_files
         
@@ -46,8 +46,8 @@ class CodeAnalyzer:
         common_dirs = ["src", "lib", "utils", "components", "services", "models"]
         standard_structure_count = sum(1 for d in dirs if d.lower() in common_dirs)
         
-        if standard_structure_count >= 4 and len(dirs) <= 6:
-            total_score += 10
+        if standard_structure_count >= 5 and len(dirs) <= 6:
+            total_score += 8
             signals.append("Highly standardized directory structure")
             details["standard_dirs"] = standard_structure_count
         
@@ -76,8 +76,8 @@ class CodeAnalyzer:
                             "tsconfig.json", "webpack.config.js", "vite.config.js"]
         boilerplate_count = sum(1 for name in file_names if name in boilerplate_files)
         
-        if boilerplate_count >= 3 and len(file_names) < 10:
-            total_score += 10
+        if boilerplate_count >= 4 and len(file_names) < 10:
+            total_score += 8
             signals.append("High ratio of boilerplate to custom files")
             details["boilerplate_ratio"] = f"{boilerplate_count}/{len(file_names)}"
         

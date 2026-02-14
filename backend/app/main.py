@@ -70,9 +70,17 @@ async def rate_limit_middleware(request: Request, call_next):
     
     # Check rate limit
     if len(rate_limit_storage[client_ip]) >= RATE_LIMIT_REQUESTS:
+        origin = request.headers.get("origin", "")
+        cors_headers = {}
+        if origin and any(origin.startswith(allowed) for allowed in allowed_origins):
+            cors_headers = {
+                "Access-Control-Allow-Origin": origin,
+                "Access-Control-Allow-Credentials": "true",
+            }
         return JSONResponse(
             status_code=429,
-            content={"detail": f"Rate limit exceeded. Maximum {RATE_LIMIT_REQUESTS} requests per {RATE_LIMIT_WINDOW} seconds."}
+            content={"detail": f"Rate limit exceeded. Maximum {RATE_LIMIT_REQUESTS} requests per {RATE_LIMIT_WINDOW} seconds."},
+            headers=cors_headers,
         )
     
     # Add current request timestamp
@@ -120,9 +128,17 @@ async def validate_origin(request: Request, call_next):
                 valid_origin = True
     
     if not valid_origin:
+        origin = request.headers.get("origin", "")
+        cors_headers = {}
+        if origin and any(origin.startswith(allowed) for allowed in allowed_origins):
+            cors_headers = {
+                "Access-Control-Allow-Origin": origin,
+                "Access-Control-Allow-Credentials": "true",
+            }
         return JSONResponse(
             status_code=403,
-            content={"detail": "Access forbidden: Invalid origin"}
+            content={"detail": "Access forbidden: Invalid origin"},
+            headers=cors_headers,
         )
     
     response = await call_next(request)
@@ -146,23 +162,35 @@ class Finding(BaseModel):
     score_impact: int
 
 
+class ConfidenceDriver(BaseModel):
+    category: str
+    message: str
+    score_impact: int
+
+
 class AnalysisResult(BaseModel):
     risk_level: str  # "high", "medium", "low"
     confidence_score: int
     summary: str
     findings: list[Finding]
     breakdown: dict
+    confidence_drivers: list[ConfidenceDriver]
 
 
 def validate_github_url(url: str) -> None:
     """Validate that URL is a valid GitHub repository URL"""
     if not url or len(url) > 500:
         raise HTTPException(status_code=400, detail="Invalid URL length")
-    
-    if not url.startswith(("http://", "https://")):
-        raise HTTPException(status_code=400, detail="URL must start with http:// or https://")
-    
-    if "github.com" not in url.lower():
+
+    url = url.strip()
+
+    is_full_url = url.startswith(("http://", "https://"))
+    is_shorthand = re.match(r"^[^/\s]+/[^/\s]+$", url) is not None
+
+    if not is_full_url and not is_shorthand:
+        raise HTTPException(status_code=400, detail="Enter a GitHub URL or owner/repo format")
+
+    if is_full_url and "github.com" not in url.lower():
         raise HTTPException(status_code=400, detail="Only GitHub repositories are supported")
     
     # Prevent potential injection attacks
@@ -366,6 +394,12 @@ async def analyze_repo(request: AnalyzeRequest):
     severity_order = {"critical": 0, "warning": 1, "info": 2}
     findings.sort(key=lambda x: severity_order[x.severity])
     
+    confidence_drivers = sorted(
+        findings,
+        key=lambda finding: finding.score_impact,
+        reverse=True
+    )[:3]
+
     return AnalysisResult(
         risk_level=risk_level,
         confidence_score=int(total_score),
@@ -375,7 +409,15 @@ async def analyze_repo(request: AnalyzeRequest):
             "commit_score": commit_analysis["score"],
             "code_score": code_analysis["score"],
             "metadata_score": metadata_analysis["score"],
-        }
+        },
+        confidence_drivers=[
+            ConfidenceDriver(
+                category=driver.category,
+                message=driver.message,
+                score_impact=driver.score_impact
+            )
+            for driver in confidence_drivers
+        ]
     )
 
 

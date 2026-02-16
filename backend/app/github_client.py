@@ -32,6 +32,10 @@ class GitHubClient:
 
     async def _request(self, path: str, params: Optional[Dict] = None) -> Any:
         response = await self.client.get(f"{self.base_url}{path}", params=params)
+        if response.status_code == 204:
+            return []
+        if response.status_code == 202:
+            return []
         if response.status_code == 404:
             raise GitHubAPIError(404, "Repository not found")
         if response.status_code in (403, 429):
@@ -76,8 +80,13 @@ class GitHubClient:
             raise
 
     async def get_contributors(self, owner: str, repo: str) -> List[Dict]:
-        """Get repository contributors"""
-        return cast(List[Dict], await self._request(f"/repos/{owner}/{repo}/contributors"))
+        """Get repository contributors. Returns empty list if unavailable."""
+        try:
+            return cast(List[Dict], await self._request(f"/repos/{owner}/{repo}/contributors"))
+        except GitHubAPIError as exc:
+            if exc.status_code in (403, 404):
+                return []
+            raise
 
     async def get_directory_contents(self, owner: str, repo: str, path: str = "") -> List[Dict]:
         """Get contents of a directory"""

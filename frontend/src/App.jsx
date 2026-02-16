@@ -17,6 +17,29 @@ function App() {
   const [cache, setCache] = useState({}) // Cache for analyzed repos
   const [usedCache, setUsedCache] = useState(false) // Track if result is from cache
 
+  const parseErrorBody = async (response) => {
+    const contentType = response.headers.get('content-type') || ''
+    if (contentType.includes('application/json')) {
+      const data = await response.json()
+      if (data?.detail) {
+        return data.detail
+      }
+    } else {
+      const text = await response.text()
+      if (text) {
+        try {
+          const data = JSON.parse(text)
+          if (data?.detail) {
+            return data.detail
+          }
+        } catch (parseError) {
+          // Ignore parse errors and fall back to default
+        }
+      }
+    }
+    return 'Analysis failed'
+  }
+
   const analyzeRepo = async (e) => {
     e.preventDefault()
     
@@ -33,7 +56,6 @@ function App() {
     
     // Check cache first
     if (cache[normalizedUrl]) {
-      console.log('Using cached result for:', normalizedUrl)
       setResults(cache[normalizedUrl])
       setError(null)
       setUsedCache(true)
@@ -54,46 +76,30 @@ function App() {
         body: JSON.stringify({ repo_url: repoUrl }),
       })
 
-      if (!response.ok) {
-        const errorData = await response.json()
-        const errorMessage = errorData.detail || 'Analysis failed'
-        
-        // Determine error type based on status code and message
-        let errorType = 'error'
-        
-        if (response.status === 404 || errorMessage.includes('404') || errorMessage.includes('not found')) {
-          errorType = 'not-found'
-        } else if (response.status === 429 || errorMessage.includes('rate limit')) {
-          errorType = 'rate-limit'
-        } else if (response.status === 400 || response.status === 422) {
-          errorType = 'validation'
-        } else if (response.status === 403) {
-          errorType = 'validation'
-        }
-        
-        throw { type: errorType, message: errorMessage }
-      }
-
-      const data = await response.json()
-      setResults(data)
-      
-      // Cache the successful result
-      setCache(prevCache => ({
-        ...prevCache,
-        [normalizedUrl]: data
-      }))
-    } catch (err) {
-      if (err.type) {
-        setError(err)
+      if (response.ok) {
+        const data = await response.json()
+        setResults(data)
+        setCache(prevCache => ({ ...prevCache, [normalizedUrl]: data }))
+      } else if (response.status === 429) {
+        setError({ type: 'rate-limit', message: 'Rate limit exceeded. Please try again in a minute.' })
+      } else if (response.status === 404) {
+        const msg = await parseErrorBody(response)
+        setError({ type: 'not-found', message: msg })
+      } else if (response.status === 400 || response.status === 422) {
+        const msg = await parseErrorBody(response)
+        setError({ type: 'validation', message: msg })
+      } else if (response.status === 403) {
+        const msg = await parseErrorBody(response)
+        setError({ type: 'validation', message: msg })
       } else {
-        setError({ 
-          type: 'error', 
-          message: err.message || 'An unexpected error occurred' 
-        })
+        const msg = await parseErrorBody(response)
+        setError({ type: 'error', message: msg })
       }
-    } finally {
-      setLoading(false)
+    } catch {
+      setError({ type: 'error', message: 'Network error. Please check your connection and try again.' })
     }
+
+    setLoading(false)
   }
 
   return (

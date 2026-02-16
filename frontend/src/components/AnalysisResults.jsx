@@ -5,7 +5,7 @@ import { Separator } from './ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 
 function AnalysisResults({ results }) {
-  const { risk_level, confidence_score, summary, findings, breakdown } = results
+  const { risk_level, confidence_score, summary, findings, breakdown, confidence_drivers } = results
 
   const getRiskDisplay = () => {
     switch (risk_level) {
@@ -121,48 +121,40 @@ function AnalysisResults({ results }) {
 
         {/* Score Breakdown */}
         <CardContent className="p-4 sm:p-6">
-          <h3 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-4 sm:mb-6">
+          <h3 className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">
             Analysis Breakdown
           </h3>
+          <p className="text-xs text-gray-500 dark:text-gray-500 mb-4 sm:mb-6">
+            Each category is scored 0–100. Higher means more AI-like patterns detected.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <Activity className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Commits</span>
-              </div>
-              <div className="text-3xl font-light text-black dark:text-white">
-                {breakdown.commit_score}
-              </div>
-              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-                Analyzes commit messages, sizes, timing, and patterns
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <Code className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Code</span>
-              </div>
-              <div className="text-3xl font-light text-black dark:text-white">
-                {breakdown.code_score}
-              </div>
-              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-                Checks file structure, naming, and documentation patterns
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <Database className="w-4 h-4 text-gray-400 dark:text-gray-600" />
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Metadata</span>
-              </div>
-              <div className="text-3xl font-light text-black dark:text-white">
-                {breakdown.metadata_score}
-              </div>
-              <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-                Examines repo age, activity, and community engagement
-              </p>
-            </div>
+            {[
+              { icon: Activity, label: 'Commits', score: breakdown.commit_score, desc: 'Commit messages, sizes, timing, and patterns' },
+              { icon: Code, label: 'Code', score: breakdown.code_score, desc: 'File structure, naming, and documentation patterns' },
+              { icon: Database, label: 'Metadata', score: breakdown.metadata_score, desc: 'Repo age, activity, and community engagement' },
+            ].map(({ icon: Icon, label, score, desc }) => {
+              const level = score >= 75 ? 'High' : score >= 50 ? 'Moderate' : score >= 25 ? 'Low' : 'Minimal'
+              return (
+                <div key={label} className="space-y-2">
+                  <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                    <Icon className="w-4 h-4 text-gray-400 dark:text-gray-600" />
+                    <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">{label}</span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-light text-black dark:text-white">{score}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-500">/ 100</span>
+                  </div>
+                  <div className="w-full bg-gray-100 dark:bg-gray-800 h-1.5">
+                    <div
+                      className="bg-black dark:bg-white h-1.5 transition-all duration-500 ease-out"
+                      style={{ width: `${score}%` }}
+                    />
+                  </div>
+                  <p className="text-xs font-medium text-gray-700 dark:text-gray-300">{level} AI indicators</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-500 leading-relaxed">{desc}</p>
+                </div>
+              )
+            })}
           </div>
         </CardContent>
       </Card>
@@ -252,6 +244,39 @@ function AnalysisResults({ results }) {
                 </>
               )}
             </Tabs>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Confidence Drivers */}
+      {confidence_drivers && confidence_drivers.length > 0 && (
+        <Card>
+          <CardHeader className="p-4 sm:p-6">
+            <CardTitle className="text-lg sm:text-xl">
+              Confidence Drivers
+              <span className="text-gray-700 dark:text-gray-300 font-normal ml-2">(Top {confidence_drivers.length})</span>
+            </CardTitle>
+            <CardDescription className="text-xs sm:text-sm">
+              Signals with the strongest impact on the score
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="p-4 sm:p-6">
+            <div className="space-y-3 sm:space-y-4">
+              {confidence_drivers.map((driver, index) => (
+                <div key={index} className="pb-3 sm:pb-4 border-b border-gray-100 dark:border-gray-800 last:border-0">
+                  <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-1">
+                    <h4 className="text-sm font-medium text-black dark:text-white leading-tight">{driver.message}</h4>
+                    <Badge variant="info" className="flex-shrink-0 self-start">
+                      +{driver.score_impact}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                    Category: {driver.category}
+                  </p>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}

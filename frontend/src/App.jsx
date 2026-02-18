@@ -79,6 +79,10 @@ function App() {
     setResults(null)
     setUsedCache(false)
 
+    if (window.rybbit) {
+      window.rybbit.event('analyze_repo', normalizedUrl);
+    }
+
     try {
       const response = await fetch(`${API_URL}/analyze`, {
         method: 'POST',

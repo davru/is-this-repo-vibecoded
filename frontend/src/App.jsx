@@ -80,7 +80,7 @@ function App() {
     setUsedCache(false)
 
     if (window.rybbit) {
-      window.rybbit.event('analyze_repo', normalizedUrl);
+      window.rybbit.event('analyze_repo', { repo: normalizedUrl });
     }
 
     try {

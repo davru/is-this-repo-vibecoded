@@ -18,7 +18,7 @@ const { fontFamily: monoFamily } = loadMono("normal", {
 });
 
 const REPO_TEXT = "facebook/react";
-const INPUT_ROW_HEIGHT = 80;
+const INPUT_ROW_HEIGHT = 68;
 
 export const TypeScene: React.FC = () => {
   const frame = useCurrentFrame();
@@ -60,16 +60,16 @@ export const TypeScene: React.FC = () => {
       <div
         style={{
           opacity: boxProgress,
-          width: 1200,
+          width: 1050,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 20,
+          gap: 12,
         }}
       >
         <div
           style={{
-            fontSize: 20,
+            fontSize: 16,
             color: "#555",
             letterSpacing: 3,
             textTransform: "uppercase",
@@ -100,8 +100,8 @@ export const TypeScene: React.FC = () => {
             }}
           >
             {/* GitHub icon */}
-            <div style={{ padding: "0 24px 0 28px", display: "flex", alignItems: "center" }}>
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2">
+            <div style={{ padding: "0 16px 0 20px", display: "flex", alignItems: "center" }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
               </svg>
             </div>
@@ -110,7 +110,7 @@ export const TypeScene: React.FC = () => {
             <div
               style={{
                 flex: 1,
-                fontSize: 30,
+                fontSize: 26,
                 fontFamily: monoFamily,
                 color: "#fff",
                 display: "flex",
@@ -131,18 +131,18 @@ export const TypeScene: React.FC = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: 12,
-              padding: "0 48px",
+              gap: 8,
+              padding: "0 40px",
               height: INPUT_ROW_HEIGHT,
               backgroundColor: `rgb(${Math.round(255 * clickBrightness)}, ${Math.round(255 * clickBrightness)}, ${Math.round(255 * clickBrightness)})`,
               fontFamily,
-              fontSize: 25,
+              fontSize: 21,
               fontWeight: 400,
               color: "#000",
               boxSizing: "border-box",
             }}
           >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}>
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.35-4.35" />
             </svg>

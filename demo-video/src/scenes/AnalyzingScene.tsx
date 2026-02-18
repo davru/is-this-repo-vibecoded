@@ -36,18 +36,18 @@ export const AnalyzingScene: React.FC = () => {
     >
       {/* Spinner */}
       <svg
-        width="56"
-        height="56"
+        width="52"
+        height="52"
         viewBox="0 0 24 24"
         fill="none"
         stroke="#fff"
         strokeWidth="2"
-        style={{ transform: `rotate(${rotation}deg)`, marginBottom: 28 }}
+        style={{ transform: `rotate(${rotation}deg)`, marginBottom: 20 }}
       >
         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
       </svg>
 
-      <div style={{ fontSize: 30, color: "#bbb", marginBottom: 40 }}>
+      <div style={{ fontSize: 28, color: "#bbb", marginBottom: 32 }}>
         Analyzing repository patterns
         <span style={{ opacity: dot1 }}>.</span>
         <span style={{ opacity: dot2 }}>.</span>
@@ -55,7 +55,7 @@ export const AnalyzingScene: React.FC = () => {
       </div>
 
       {/* Progress bar */}
-      <div style={{ width: 800, height: 4, backgroundColor: "#222" }}>
+      <div style={{ width: 750, height: 4, backgroundColor: "#222" }}>
         <div
           style={{
             width: `${progressWidth}%`,
@@ -68,10 +68,10 @@ export const AnalyzingScene: React.FC = () => {
       {/* Checklist */}
       <div
         style={{
-          marginTop: 40,
+          marginTop: 30,
           display: "flex",
-          gap: 56,
-          fontSize: 20,
+          gap: 44,
+          fontSize: 18,
           color: "#666",
         }}
       >
@@ -83,7 +83,7 @@ export const AnalyzingScene: React.FC = () => {
           const done = frame > delay;
           return (
             <div key={label} style={{ display: "flex", gap: 10, alignItems: "center" }}>
-              <span style={{ color: done ? "#fff" : "#333", fontSize: 18 }}>
+              <span style={{ color: done ? "#fff" : "#333", fontSize: 16 }}>
                 {done ? "+" : "-"}
               </span>
               <span style={{ color: done ? "#aaa" : "#444" }}>{label}</span>

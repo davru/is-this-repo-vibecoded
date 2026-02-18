@@ -13,8 +13,8 @@ export const RemotionRoot = () => {
         component={DemoVideo}
         durationInFrames={FPS * DURATION_SECONDS}
         fps={FPS}
-        width={1920}
-        height={1080}
+        width={1200}
+        height={628}
       />
       <Still
         id="OgImage"

@@ -21,7 +21,7 @@ export const HeroScene: React.FC = () => {
     fps,
     config: { damping: 15, stiffness: 200 },
   });
-  const titleY = interpolate(titleProgress, [0, 1], [50, 0]);
+  const titleY = interpolate(titleProgress, [0, 1], [30, 0]);
 
   const subtitleProgress = spring({
     frame,
@@ -29,7 +29,7 @@ export const HeroScene: React.FC = () => {
     config: { damping: 15, stiffness: 200 },
     delay: 6,
   });
-  const subtitleY = interpolate(subtitleProgress, [0, 1], [20, 0]);
+  const subtitleY = interpolate(subtitleProgress, [0, 1], [12, 0]);
 
   const tagProgress = spring({
     frame,
@@ -53,12 +53,12 @@ export const HeroScene: React.FC = () => {
           opacity: tagProgress,
           transform: `scale(${interpolate(tagProgress, [0, 1], [0.8, 1])})`,
           border: "1px solid #333",
-          padding: "10px 28px",
-          fontSize: 18,
+          padding: "8px 22px",
+          fontSize: 14,
           color: "#aaa",
-          letterSpacing: 5,
+          letterSpacing: 4,
           textTransform: "uppercase",
-          marginBottom: 44,
+          marginBottom: 28,
         }}
       >
         AI Code Detection
@@ -69,12 +69,12 @@ export const HeroScene: React.FC = () => {
         style={{
           opacity: titleProgress,
           transform: `translateY(${titleY}px)`,
-          fontSize: 120,
+          fontSize: 94,
           fontWeight: 300,
           color: "#fff",
           textAlign: "center",
           lineHeight: 1.05,
-          letterSpacing: -4,
+          letterSpacing: -3,
         }}
       >
         Is this repo <span style={{ fontStyle: "italic" }}>vibe coded</span>?
@@ -85,10 +85,10 @@ export const HeroScene: React.FC = () => {
         style={{
           opacity: subtitleProgress,
           transform: `translateY(${subtitleY}px)`,
-          fontSize: 32,
+          fontSize: 24,
           color: "#888",
           textAlign: "center",
-          marginTop: 36,
+          marginTop: 24,
         }}
       >
         Detect AI-generated code patterns in any GitHub repo

@@ -1,0 +1,38 @@
+{
+  "name": "is-this-vibecoded",
+  "version": "1.0.0",
+  "description": "Detect AI-generated code patterns in any git repository",
+  "type": "module",
+  "bin": {
+    "is-this-vibecoded": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "keywords": [
+    "ai",
+    "vibe-coding",
+    "vibecoded",
+    "code-detection",
+    "git",
+    "cli",
+    "analyzer"
+  ],
+  "author": "davru",
+  "license": "MIT",
+  "homepage": "https://isvibecoded.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davru/is-this-repo-vibecoded"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "ora": "^8.1.0",
+    "simple-git": "^3.27.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

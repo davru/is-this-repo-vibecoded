@@ -13,6 +13,7 @@ from app.github_client import GitHubAPIError, GitHubClient
 from app.analyzers.commit_analyzer import CommitAnalyzer
 from app.analyzers.code_analyzer import CodeAnalyzer
 from app.analyzers.metadata_analyzer import MetadataAnalyzer
+from app.shared_config import CONFIG
 
 
 app = FastAPI(title="Is This Repo Vibe Coded?")
@@ -310,39 +311,22 @@ async def analyze_repo(request: AnalyzeRequest):
             detail=f"Analysis failed: {str(e)}"
         )
     
-    # Calculate weighted score
-    # Weights validated on 60-repo dataset (98% accuracy):
-    # - Metadata (45%): Best predictor - repo age, engagement, AI mentions
-    # - Code (30%): Reliable - README patterns, structure, excessive badges  
-    # - Commits (25%): Useful but some false positives on large active projects
-    # 
-    # These weights correctly classify:
-    # - All major OSS frameworks (React, Django, K8s, etc.) as LOW risk
-    # - All AI tools (gpt-pilot, SuperAGI, etc.) as LOW risk  
-    # - AI-generated repos with sufficient signals as MEDIUM/HIGH risk
-    weights = {
-        "commit": 0.25,
-        "code": 0.30,
-        "metadata": 0.45,
-    }
+    # Calculate weighted score (from shared config)
+    weights = CONFIG["weights"]
+    risk_thresholds = CONFIG["risk_thresholds"]
+    severity_thresholds = CONFIG["severity_thresholds"]
     
     total_score = (
-        commit_analysis["score"] * weights["commit"] +
+        commit_analysis["score"] * weights["commits"] +
         code_analysis["score"] * weights["code"] +
         metadata_analysis["score"] * weights["metadata"]
     )
     
     # Determine risk level with calibrated thresholds
-    # Thresholds optimized based on 60-repo test dataset (98% accuracy):
-    # - 75%+ = HIGH (strong AI patterns)
-    # - 50-74% = MEDIUM (moderate AI indicators)
-    # - <50% = LOW (minimal AI indicators)
-    # These thresholds prevent false positives on major OSS projects while
-    # correctly identifying AI-generated code with sufficient confidence.
-    if total_score >= 75:
+    if total_score >= risk_thresholds["high"]:
         risk_level = "high"
         summary = "This repository shows strong indicators of AI-generated code"
-    elif total_score >= 50:
+    elif total_score >= risk_thresholds["medium"]:
         risk_level = "medium"
         summary = "This repository shows some indicators of AI-generated code"
     else:
@@ -354,22 +338,22 @@ async def analyze_repo(request: AnalyzeRequest):
     
     # Process commit findings
     for signal in commit_analysis["signals"]:
-        severity = "critical" if commit_analysis["score"] > 60 else "warning" if commit_analysis["score"] > 30 else "info"
+        severity = "critical" if commit_analysis["score"] > severity_thresholds["critical"] else "warning" if commit_analysis["score"] > severity_thresholds["warning"] else "info"
         findings.append(Finding(
             severity=severity,
             category="commits",
             message=signal,
             explanation=_get_explanation("commits", signal),
-            score_impact=int(commit_analysis["score"] * weights["commit"])
+            score_impact=int(commit_analysis["score"] * weights["commits"])
         ))
     
     # Process code findings
     for signal in code_analysis["signals"]:
         # Override severity for specific low-impact signals
         if "Multiple badges in README" in signal:
-            severity = "info"  # Always informational for moderate badge count
+            severity = "info"
         else:
-            severity = "critical" if code_analysis["score"] > 60 else "warning" if code_analysis["score"] > 30 else "info"
+            severity = "critical" if code_analysis["score"] > severity_thresholds["critical"] else "warning" if code_analysis["score"] > severity_thresholds["warning"] else "info"
         
         findings.append(Finding(
             severity=severity,
@@ -381,7 +365,7 @@ async def analyze_repo(request: AnalyzeRequest):
     
     # Process metadata findings  
     for signal in metadata_analysis["signals"]:
-        severity = "critical" if metadata_analysis["score"] > 60 else "warning" if metadata_analysis["score"] > 30 else "info"
+        severity = "critical" if metadata_analysis["score"] > severity_thresholds["critical"] else "warning" if metadata_analysis["score"] > severity_thresholds["warning"] else "info"
         findings.append(Finding(
             severity=severity,
             category="metadata",

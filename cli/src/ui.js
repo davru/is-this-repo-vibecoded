@@ -24,22 +24,22 @@ function getRobotFace(riskLevel) {
   if (riskLevel === 'low') {
     return [
       c('┌─────┐'),
-      c('│ ◠ ◠ │'),
-      c('│  ▽  │'),
+      c('│ • • │'),
+      c('│  ω  │'),
       c('└─────┘'),
     ];
   } else if (riskLevel === 'medium') {
     return [
       c('┌─────┐'),
-      c('│ ◉ ◉ │'),
-      c('│  ─  │'),
+      c('│ ⊙ ⊙ │'),
+      c('│  ▫  │'),
       c('└─────┘'),
     ];
   } else {
     return [
       c('┌─────┐'),
-      c('│ ✖ ✖ │'),
-      c('│  △  │'),
+      c('│ ⊘ ⊘ │'),
+      c('│  ▲  │'),
       c('└─────┘'),
     ];
   }

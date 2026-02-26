@@ -1,6 +1,6 @@
 {
   "name": "is-this-vibecoded",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Detect AI-generated code patterns in any git repository",
   "type": "module",
   "bin": {

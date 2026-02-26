@@ -2,11 +2,15 @@
 
 import chalk from 'chalk';
 import { Command } from 'commander';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import ora from 'ora';
-import { resolve } from 'path';
+import { dirname, resolve } from 'path';
+import { fileURLToPath } from 'url';
 import { analyzeRepo } from '../src/index.js';
 import { renderResults } from '../src/ui.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(resolve(__dirname, '..', 'package.json'), 'utf-8'));
 
 const green  = chalk.hex('#22c55e');
 const dim    = chalk.hex('#6b7280');
@@ -17,7 +21,7 @@ const program = new Command();
 program
   .name('is-this-vibecoded')
   .description('Detect AI-generated code patterns in any git repository')
-  .version('1.0.0')
+  .version(pkg.version)
   .argument('[path]', 'path to the git repository', '.')
   .option('-j, --json', 'output raw JSON instead of styled output')
   .action(async (repoPath, options) => {

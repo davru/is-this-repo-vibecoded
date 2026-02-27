@@ -1,6 +1,7 @@
 import { Github, Heart, Loader2, Search, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import AnalysisResults from './components/AnalysisResults'
+import CliSection from './components/CliSection'
 import ErrorMessage from './components/ErrorMessage'
 import { ThemeToggle } from './components/ThemeToggle'
 import { Button } from './components/ui/button'
@@ -120,14 +121,14 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black transition-colors">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         {/* Theme Toggle */}
         <div className="flex justify-end mb-6 sm:mb-8">
           <ThemeToggle />
         </div>
 
         {/* Enhanced Hero Section */}
-        <header className="mb-12 sm:mb-16 text-center">
+        <header className="mb-12 sm:mb-14 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-gray-200 dark:border-gray-800 mb-6 sm:mb-8 text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">
             <Sparkles className="w-3 h-3" />
             AI Code Detection
@@ -139,12 +140,12 @@ function App() {
             <span className="italic">vibe coded</span>?
           </h1>
           
-          <p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 px-4">
+          <p className="text-gray-700 dark:text-gray-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed px-4">
             Detect AI-generated code patterns through heuristic analysis of commit history, 
             code structure, and repository metadata
           </p>
 
-          {/* Stats */}
+          {/* Stats
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-12 mb-8 sm:mb-12 text-xs sm:text-sm px-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black dark:bg-white"></div>
@@ -159,10 +160,11 @@ function App() {
               <span className="text-gray-700 dark:text-gray-300">45% Metadata</span>
             </div>
           </div>
+          */}
         </header>
 
         {/* Input Form */}
-        <div className="mb-8 max-w-3xl mx-auto">
+        <div className="mb-12 max-w-3xl mx-auto">
           <Card className="overflow-hidden">
             <form onSubmit={analyzeRepo} role="search" aria-label="Repository analysis form">
               <div className="flex flex-col sm:flex-row">
@@ -248,26 +250,30 @@ function App() {
 
         {/* Footer */}
         {!results && !loading && !error && (
-          <footer className="mt-16 sm:mt-20 pt-8 sm:pt-12 border-t border-gray-200 dark:border-gray-800">
-            <div className="text-center px-4 text-gray-600 dark:text-gray-400">
-              <p className="text-xs mb-4">
-                Powered by heuristic pattern analysis — not machine learning
-              </p>
-              <div className="flex items-center justify-center gap-1 text-xs">
-                <span>Developed with</span>
-                <Heart className="w-3 h-3 fill-current" />
-                <span>by</span>
-                <a 
-                  href="https://davru.dev" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:text-black dark:hover:text-white transition-colors underline decoration-dotted underline-offset-2"
-                >
-                  davru
-                </a>
+          <>
+            <CliSection />
+
+            <footer className="mt-20 sm:mt-24 pt-10 sm:pt-14 border-t border-gray-200 dark:border-gray-800">
+              <div className="text-center px-4 text-gray-600 dark:text-gray-400">
+                <p className="text-xs mb-4">
+                  Powered by heuristic pattern analysis — not machine learning
+                </p>
+                <div className="flex items-center justify-center gap-1 text-xs">
+                  <span>Developed with</span>
+                  <Heart className="w-3 h-3 fill-current" />
+                  <span>by</span>
+                  <a 
+                    href="https://davru.dev" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="hover:text-black dark:hover:text-white transition-colors underline decoration-dotted underline-offset-2"
+                  >
+                    davru
+                  </a>
+                </div>
               </div>
-            </div>
-          </footer>
+            </footer>
+          </>
         )}
       </div>
     </div>

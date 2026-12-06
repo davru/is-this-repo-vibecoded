@@ -1,0 +1,12 @@
+{
+  "name": "@isvibecoded/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Analysis engine shared by isvibecoded.com and the is-this-vibecoded CLI.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./local": "./src/sources/local-git.ts"
+  },
+  "sideEffects": false
+}

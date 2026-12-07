@@ -31,6 +31,19 @@ html.dark {
   background-color: black;
 }
 
+/* One visible focus style for every control (WCAG 2.4.7). In the base layer so
+   a component can move the ring to a wrapper with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;

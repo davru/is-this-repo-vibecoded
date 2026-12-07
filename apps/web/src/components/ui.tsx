@@ -3,11 +3,14 @@ import type { ComponentProps, ReactNode } from 'react'
 const cx = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(' ')
 
+/** Secondary text that passes WCAG AA on every background the site uses. */
+export const MUTED = 'text-gray-600 dark:text-gray-400'
+
 export function Card({ className, ...props }: ComponentProps<'section'>) {
   return (
     <section
       className={cx(
-        'border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900',
+        'border border-gray-200 bg-white dark:border-gray-800 dark:bg-black',
         className,
       )}
       {...props}
@@ -19,32 +22,23 @@ export function CardHeader({
   title,
   description,
   aside,
+  id,
 }: {
   title: ReactNode
   description?: ReactNode
   aside?: ReactNode
+  id?: string
 }) {
   return (
-    <header className="flex items-start justify-between gap-4 border-b border-gray-200 p-4 sm:p-6 dark:border-gray-800">
+    <header className="flex items-start justify-between gap-4 border-b border-gray-200 px-4 py-4 sm:px-5 dark:border-gray-800">
       <div>
-        <h2 className="text-lg font-light tracking-tight text-black sm:text-xl dark:text-white">
+        <h2 id={id} className="text-lg tracking-tight text-black dark:text-white">
           {title}
         </h2>
-        {description && (
-          <p className="mt-1 text-xs text-gray-600 sm:text-sm dark:text-gray-400">{description}</p>
-        )}
+        {description && <p className={cx('mt-0.5 text-sm', MUTED)}>{description}</p>}
       </div>
       {aside}
     </header>
-  )
-}
-
-export function Eyebrow({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
-  return (
-    <div className="inline-flex items-center gap-2 border border-gray-200 px-3 py-1.5 text-xs uppercase tracking-wider text-gray-700 sm:px-4 sm:py-2 dark:border-gray-800 dark:text-gray-300">
-      {icon}
-      {children}
-    </div>
   )
 }
 
@@ -54,7 +48,7 @@ export function Meter({ value, className }: { value: number; className?: string 
     <div aria-hidden="true" className={cx('h-1.5 w-full bg-gray-100 dark:bg-gray-800', className)}>
       <div
         className="h-full bg-black transition-[width] duration-700 ease-out dark:bg-white"
-        style={{ width: `${value}%` }}
+        style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>
   )
@@ -73,6 +67,14 @@ export function Tag({ children, strong }: { children: ReactNode; strong?: boolea
       {children}
     </span>
   )
+}
+
+export const button = {
+  base: 'inline-flex min-h-10 items-center justify-center gap-2 border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+  solid:
+    'border-black bg-black text-white hover:bg-gray-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-gray-200',
+  outline:
+    'border-gray-300 bg-white text-black hover:bg-gray-50 dark:border-gray-700 dark:bg-black dark:text-white dark:hover:bg-gray-900',
 }
 
 export function GitHubIcon({ className }: { className?: string }) {

@@ -5,7 +5,6 @@ import { navigate, reportPath } from '../lib/router.ts'
 import { ErrorMessage } from './ErrorMessage.tsx'
 import { LoadingState } from './LoadingState.tsx'
 import { ReportView } from './ReportView.tsx'
-import { SearchForm } from './SearchForm.tsx'
 
 type State =
   { status: 'loading' } | { status: 'done'; report: Report } | { status: 'error'; error: ApiError }
@@ -62,12 +61,9 @@ export function ReportPage({ repo }: { repo: string }) {
 
   return (
     <main>
-      <div className="mb-8 sm:mb-10">
-        <SearchForm key={repo} initial={repo} busy={state.status === 'loading'} />
-      </div>
       {state.status === 'loading' && <LoadingState repo={repo} />}
       {state.status === 'error' && (
-        <ErrorMessage error={state.error} onRetry={() => setAttempt((n) => n + 1)} />
+        <ErrorMessage repo={repo} error={state.error} onRetry={() => setAttempt((n) => n + 1)} />
       )}
       {state.status === 'done' && <ReportView report={state.report} />}
     </main>

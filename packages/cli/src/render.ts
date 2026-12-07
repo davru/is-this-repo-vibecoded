@@ -1,11 +1,7 @@
-import type { Report, Signal, Verdict } from '@isvibecoded/core'
+import { type Report, reportUrl, type Signal, type Verdict } from '@isvibecoded/core'
 import { type Palette, visibleLength } from './color.ts'
 
-export const SITE_URL = 'https://isvibecoded.com'
-
-export function reportUrl(report: Report): string | null {
-  return report.repo.fullName ? `${SITE_URL}/${report.repo.fullName}` : null
-}
+export { renderMarkdown, reportUrl, SITE_URL } from '@isvibecoded/core'
 
 const FACES: Record<Verdict, string[]> = {
   low: ['┌─────┐', '│ • • │', '│  ω  │', '└─────┘'],
@@ -181,39 +177,4 @@ export function renderText(report: Report, c: Palette, options: RenderOptions = 
     out.push(`  ${c.dim('Run with --verbose to see the evidence behind each signal.')}`)
   out.push('')
   return out.join('\n')
-}
-
-/** GitHub-flavoured Markdown, handy for PR comments and CI summaries. */
-export function renderMarkdown(report: Report): string {
-  const name = report.repo.fullName ?? report.repo.name
-  const url = reportUrl(report)
-  const emoji = report.verdict === 'high' ? '🔴' : report.verdict === 'medium' ? '🟠' : '🟢'
-  const lines = [
-    `## ${emoji} ${name}: ${report.score}/100 · ${report.verdictLabel}`,
-    '',
-    report.summary,
-    '',
-  ]
-  if (report.tools.length > 0) {
-    lines.push('| AI tool | Commits | Found in |', '| --- | ---: | --- |')
-    for (const tool of report.tools) {
-      const where = [...tool.files.map((file) => `\`${file}\``), ...tool.hints].join(', ') || '-'
-      lines.push(
-        `| ${tool.url ? `[${tool.name}](${tool.url})` : tool.name} | ${tool.commits} | ${where.replaceAll('|', '\\|')} |`,
-      )
-    }
-    lines.push('')
-  }
-  if (report.signals.length > 0) {
-    lines.push('<details><summary>Signals</summary>', '')
-    for (const signal of report.signals) {
-      lines.push(`- **${signalPoints(signal)}** ${signal.title}`)
-    }
-    lines.push('', '</details>', '')
-  }
-  lines.push(
-    `<sub>AI evidence ${report.breakdown.evidence} · AI patterns ${report.breakdown.heuristics} · human signs ${report.breakdown.human} · ${report.stats.analyzedCommits} commits analyzed · model ${report.modelVersion} · ${url ? `[full report](${url})` : `[isvibecoded.com](${SITE_URL})`}</sub>`,
-    '',
-  )
-  return lines.join('\n')
 }

@@ -10,13 +10,14 @@
  * review the code is AI-assisted, not vibe coded.
  */
 import { authoredCommits } from './commits.ts'
+import { explainScore } from './score.ts'
 import { collectEvidence } from './signals/evidence.ts'
 import { collectHeuristics } from './signals/heuristics.ts'
 import type { Report, RepoSnapshot, Signal, SignalCategory, Verdict } from './types.ts'
 import { MODEL_VERSION } from './version.ts'
 
+export { HUMAN_DAMPING } from './score.ts'
 export const THRESHOLDS = { high: 70, medium: 45 } as const
-export const HUMAN_DAMPING = 0.8
 
 export interface AnalyzeOptions {
   /** Ignore direct evidence. Used by the evaluation to measure heuristics alone. */
@@ -94,8 +95,11 @@ export function analyze(snapshot: RepoSnapshot, options: AnalyzeOptions = {}): R
   const heuristicScore = clamp(aiPoints)
   const humanScore = clamp(humanPoints)
   const evidenceValue = evidenceScore(evidenceSignals)
-  const aiShare = 1 - (1 - evidenceValue / 100) * (1 - heuristicScore / 100)
-  const score = Math.round(100 * aiShare * (1 - (HUMAN_DAMPING * humanScore) / 100))
+  const { score } = explainScore({
+    evidence: evidenceValue,
+    heuristics: heuristicScore,
+    human: humanScore,
+  })
   const verdict: Verdict =
     score >= THRESHOLDS.high ? 'high' : score >= THRESHOLDS.medium ? 'medium' : 'low'
 

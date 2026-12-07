@@ -1,0 +1,1864 @@
+[
+  {
+    "repo": "Adarsh1019/neon-legal-core",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 46,
+    "breakdown": [95, 25, 33],
+    "signals": [
+      "Massive initial commit (11597 changes)",
+      "Multiple files created simultaneously (11 files)",
+      "Complete project scaffolding (4 config files)",
+      "Minimal README (< 300 chars)",
+      "Single dominant language (97.1%)",
+      "No community engagement despite repo size",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "Ananta-Paul/S.K.DEVELOPERS",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 49,
+    "breakdown": [55, 10, 73],
+    "signals": [
+      "Multiple files created simultaneously (84 files)",
+      "Complete project scaffolding (4 config files)",
+      "Single dominant language (96.7%)",
+      "Repository populated very quickly (1.9 minutes)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Bayebaradiop/medibook_web",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 40,
+    "breakdown": [53, 40, 33],
+    "signals": [
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (299 files)",
+      "Placeholder text in README",
+      "Minimal README (< 300 chars)",
+      "Single dominant language (98.5%)",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Dhanasri-Parisam/box-office-hub-main",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 51,
+    "breakdown": [100, 10, 53],
+    "signals": [
+      "Massive initial commit (16673 changes)",
+      "Multiple files created simultaneously (16 files)",
+      "Overly descriptive commit messages (2/3)",
+      "Excessive README updates (1/3)",
+      "Complete project scaffolding (5 config files)",
+      "Single dominant language (98.0%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Dineshraja03/my-portfolio",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 29,
+    "breakdown": [55, 10, 28],
+    "signals": [
+      "Multiple files created simultaneously (86 files)",
+      "Complete project scaffolding (4 config files)",
+      "Single dominant language (96.3%)",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "FahmyAlmaliki/cattlecare_ngantang",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 51,
+    "breakdown": [100, 10, 53],
+    "signals": [
+      "Massive initial commit (15337 changes)",
+      "Multiple files created simultaneously (14 files)",
+      "Complete project scaffolding (4 config files)",
+      "Repetitive commit message patterns",
+      "Single dominant language (97.2%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "HarishRM24/portfolio",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 24,
+    "breakdown": [0, 10, 48],
+    "signals": [
+      "Single dominant language (96.6%)",
+      "No community engagement despite repo size",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "KirranKumar18/Quorum",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 40,
+    "breakdown": [100, 0, 35],
+    "signals": [
+      "Massive initial commit (12756 changes)",
+      "Multiple large commits detected (14/20)",
+      "Multiple files created simultaneously (211 files)",
+      "Complete project scaffolding (4 config files)",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "KrystalDeFi/vault-leaderboard",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 33,
+    "breakdown": [90, 10, 18],
+    "signals": [
+      "Massive initial commit (899 changes)",
+      "Multiple files created simultaneously (13 files)",
+      "Single author for all commits",
+      "Single dominant language (98.1%)",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "Linushaddai99/happy_birthday",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 40,
+    "breakdown": [55, 10, 53],
+    "signals": [
+      "Multiple files created simultaneously (85 files)",
+      "Complete project scaffolding (4 config files)",
+      "Single dominant language (96.9%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "MDharunPrasad/giglabs-intern-venture",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 36,
+    "breakdown": [100, 10, 18],
+    "signals": [
+      "Massive initial commit (12754 changes)",
+      "Multiple large commits detected (11/20)",
+      "Multiple files created simultaneously (76 files)",
+      "Rapid development cycle (20 commits in 6.8 days)",
+      "Complete project scaffolding (4 config files)",
+      "Single dominant language (98.3%)",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "MerilinMartinson/merilinmartinson",
+    "label": "vibe",
+    "source": "lovable",
+    "note": "README de plantilla de Lovable",
+    "score": 31,
+    "breakdown": [35, 10, 43],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Single dominant language (96.0%)",
+      "No community engagement despite repo size",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Aliya-Tariq/TickTickLife",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 49,
+    "breakdown": [35, 75, 40],
+    "signals": [
+      "Excessive README updates (7/20)",
+      "Single author for all commits",
+      "Excessive badges in README (13 badges)",
+      "Over-engineered README structure (20 sections)",
+      "Unusually detailed README (7416 chars)",
+      "Excessive emoji usage (44 emojis)",
+      "Single dominant language (96.6%)",
+      "Single contributor",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "Contractor-x/MIND-MIRROR",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 72,
+    "breakdown": [70, 78, 70],
+    "signals": [
+      "Excessive README updates (20/20)",
+      "Rapid commit sequences detected (16 commits)",
+      "Single author for all commits",
+      "Repetitive commit message patterns",
+      "Highly structured README",
+      "Excessive code examples (7 blocks)",
+      "Placeholder text in README",
+      "Unusually detailed README (7722 chars)",
+      "Excessive emoji usage (21 emojis)",
+      "Single dominant language (97.5%)",
+      "Description mentions AI tools",
+      "AI-related topics detected: ['ai']"
+    ]
+  },
+  {
+    "repo": "EchoCog/echopiler-silver-goggles",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 30,
+    "breakdown": [30, 33, 28],
+    "signals": [
+      "Single author for all commits",
+      "Repetitive commit message patterns",
+      "Placeholder text in README",
+      "Unusually detailed README (10144 chars)",
+      "No community engagement despite repo size",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "GC-CODER1/Karuna-Android",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 58,
+    "breakdown": [60, 65, 53],
+    "signals": [
+      "Massive initial commit (45865 changes)",
+      "Complete project scaffolding (5 config files)",
+      "Over-engineered README structure (39 sections)",
+      "Excessive code examples (10 blocks)",
+      "Unusually detailed README (7453 chars)",
+      "Excessive emoji usage (12 emojis)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Kelbie/bitchat.land",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 51,
+    "breakdown": [100, 60, 18],
+    "signals": [
+      "Massive initial commit (2250 changes)",
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (37 files)",
+      "Repeated single-word commits ('fix' x3)",
+      "Single author for all commits",
+      "Over-engineered README structure (23 sections)",
+      "Unusually detailed README (10531 chars)",
+      "Excessive emoji usage (13 emojis)",
+      "Single dominant language (97.8%)",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "MarceloEyer/djzeneyer",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 16,
+    "breakdown": [30, 10, 13],
+    "signals": [
+      "Highly structured commit messages (17/20)",
+      "Rapid development cycle (20 commits in 4.4 days)",
+      "Very detailed README",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "MatthewHA233/LingFlow",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 47,
+    "breakdown": [100, 23, 35],
+    "signals": [
+      "Massive initial commit (601 changes)",
+      "Multiple large commits detected (18/20)",
+      "Multiple files created simultaneously (12 files)",
+      "Single author for all commits",
+      "Highly structured README",
+      "Excessive code examples (6 blocks)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "NorthSeacoder/weekly",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 32,
+    "breakdown": [82, 16, 15],
+    "signals": [
+      "Multiple large commits detected (11/20)",
+      "Multiple files created simultaneously (65 files)",
+      "Repeated single-word commits ('update' x3)",
+      "Highly structured README",
+      "Extensive code blocks in README",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "SIREMMYBUSINESS/-Talent-Optimization-Agent-System",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 47,
+    "breakdown": [93, 12, 45],
+    "signals": [
+      "Multiple large commits detected (14/20)",
+      "Multiple files created simultaneously (29 files)",
+      "Single author for all commits",
+      "Repetitive commit message patterns",
+      "Excessive emoji usage (9 emojis)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Skragus/ThreadLink",
+    "label": "vibe",
+    "source": "bolt",
+    "note": "Contiene .bolt/prompt",
+    "score": 31,
+    "breakdown": [0, 30, 50],
+    "signals": [
+      "Over-engineered README structure (16 sections)",
+      "Very detailed README",
+      "Description mentions AI tools",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Bludger7/v0-muus-life-website-design",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 34,
+    "breakdown": [60, 0, 43],
+    "signals": [
+      "Massive initial commit (517 changes)",
+      "Multiple files created simultaneously (26 files)",
+      "No community engagement despite repo size",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "DalijayTechHub/my-portfolio-it-support-specialist",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 45,
+    "breakdown": [100, 10, 38],
+    "signals": [
+      "Massive initial commit (13434 changes)",
+      "Multiple files created simultaneously (104 files)",
+      "Overly descriptive commit messages (8/11)",
+      "Rapid development cycle (11 commits in 0.2 days)",
+      "Single author for all commits",
+      "Single dominant language (97.7%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "Deoamutomb/CAD_Agent",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 23,
+    "breakdown": [70, 0, 13],
+    "signals": [
+      "Multiple files created simultaneously (300 files)",
+      "Rapid development cycle (20 commits in 0.1 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "DilanBernal/virtuoso-ui-web-app",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 42,
+    "breakdown": [75, 0, 53],
+    "signals": [
+      "Massive initial commit (6349 changes)",
+      "Multiple files created simultaneously (44 files)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "FattybuthappOG/nouncil",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 17,
+    "breakdown": [35, 10, 13],
+    "signals": [
+      "Multiple files created simultaneously (80 files)",
+      "Single dominant language (98.6%)",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "Julia-proj/lii.lab-91",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 26,
+    "breakdown": [35, 10, 33],
+    "signals": [
+      "Multiple files created simultaneously (12 files)",
+      "Single dominant language (98.5%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "KaiqueSousaFarias/CopaMage",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 43,
+    "breakdown": [75, 10, 48],
+    "signals": [
+      "Multiple files created simultaneously (16 files)",
+      "Highly structured commit messages (19/20)",
+      "Single author for all commits",
+      "Repetitive commit message patterns",
+      "Single dominant language (96.2%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "KristianLake/feel-the-stars",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 29,
+    "breakdown": [75, 0, 23],
+    "signals": [
+      "Massive initial commit (4495 changes)",
+      "Multiple files created simultaneously (26 files)",
+      "No community engagement",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "Luckyspot0gold/crypto-clashers",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 25,
+    "breakdown": [50, 0, 28],
+    "signals": [
+      "Rapid development cycle (20 commits in 3.7 days)",
+      "Single author for all commits",
+      "Repetitive commit message patterns",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "MaxWindt/v0-verwandlungsraum",
+    "label": "vibe",
+    "source": "v0",
+    "note": "README sincronizado con v0",
+    "score": 31,
+    "breakdown": [75, 0, 28],
+    "signals": [
+      "Massive initial commit (828 changes)",
+      "Multiple files created simultaneously (32 files)",
+      "No community engagement despite repo size",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "CamelGoong/travel_buddy",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "94% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 55,
+    "breakdown": [100, 45, 38],
+    "signals": [
+      "Massive initial commit (32597 changes)",
+      "Multiple files created simultaneously (44 files)",
+      "Highly structured commit messages (15/16)",
+      "Rapid development cycle (16 commits in 1.1 days)",
+      "Unusually high commit frequency (14.1 commits/day)",
+      "Over-engineered README structure (18 sections)",
+      "Excessive code examples (7 blocks)",
+      "Very detailed README",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "DungVC-Dev/anytap",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "90% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 73,
+    "breakdown": [100, 48, 75],
+    "signals": [
+      "Massive initial commit (60448 changes)",
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (14 files)",
+      "Rapid development cycle (20 commits in 0.8 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Single author for all commits",
+      "Excessive badges in README (9 badges)",
+      "Excessive code examples (5 blocks)",
+      "Unusually detailed README (8181 chars)",
+      "Very new repository (1.2 days old)",
+      "Single contributor",
+      "Description mentions AI tools",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Hugo-Grellier/ballast",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "89% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 40,
+    "breakdown": [100, 10, 28],
+    "signals": [
+      "Massive initial commit (852 changes)",
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (15 files)",
+      "Highly structured commit messages (20/20)",
+      "Overly descriptive commit messages (19/20)",
+      "Rapid development cycle (20 commits in 1.1 days)",
+      "Unusually high commit frequency (18.2 commits/day)",
+      "Single author for all commits",
+      "Very detailed README",
+      "No community engagement despite repo size",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "JaeMoonNoh/toddler-content",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 64,
+    "breakdown": [100, 53, 53],
+    "signals": [
+      "Massive initial commit (4493 changes)",
+      "Multiple large commits detected (14/20)",
+      "Multiple files created simultaneously (11 files)",
+      "Highly structured commit messages (20/20)",
+      "Rapid development cycle (20 commits in 4.2 days)",
+      "Single author for all commits",
+      "Over-engineered README structure (22 sections)",
+      "Excessive code examples (11 blocks)",
+      "Unusually detailed README (9633 chars)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "airvzxf/c2flowch",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "54% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 43,
+    "breakdown": [100, 33, 20],
+    "signals": [
+      "Massive initial commit (1251 changes)",
+      "Multiple files created simultaneously (12 files)",
+      "Highly structured commit messages (20/20)",
+      "Overly descriptive commit messages (16/20)",
+      "Rapid development cycle (20 commits in 1.6 days)",
+      "Unusually high commit frequency (12.7 commits/day)",
+      "Single author for all commits",
+      "Excessive code examples (10 blocks)",
+      "Unusually detailed README (9731 chars)",
+      "No community engagement despite repo size"
+    ]
+  },
+  {
+    "repo": "ak-ingots/ingot-mail",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 41,
+    "breakdown": [15, 35, 60],
+    "signals": [
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Excessive code examples (8 blocks)",
+      "Unusually detailed README (6446 chars)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "ak-ingots/ingot-pymongo",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 34,
+    "breakdown": [15, 35, 45],
+    "signals": [
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Excessive code examples (6 blocks)",
+      "Unusually detailed README (5215 chars)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "ak-ingots/ingot-settings",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 23,
+    "breakdown": [15, 20, 30],
+    "signals": [
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Extensive code blocks in README",
+      "Very detailed README",
+      "No community engagement despite repo size",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "ak-ingots/ingot-starlette",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 37,
+    "breakdown": [50, 37, 30],
+    "signals": [
+      "Multiple files created simultaneously (19 files)",
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Excessive code examples (5 blocks)",
+      "Very detailed README",
+      "Single dominant language (95.5%)",
+      "No community engagement despite repo size",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "argus-foundry/argus",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "57% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 43,
+    "breakdown": [100, 53, 5],
+    "signals": [
+      "Massive initial commit (637 changes)",
+      "Multiple large commits detected (14/20)",
+      "Multiple files created simultaneously (27 files)",
+      "Rapid development cycle (20 commits in 4.1 days)",
+      "Over-engineered README structure (166 sections)",
+      "Excessive code examples (28 blocks)",
+      "Unusually detailed README (253996 chars)"
+    ]
+  },
+  {
+    "repo": "briandconnelly/skills",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "78% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 27,
+    "breakdown": [100, 0, 5],
+    "signals": [
+      "Multiple large commits detected (18/20)",
+      "Multiple files created simultaneously (11 files)",
+      "Highly structured commit messages (20/20)",
+      "Overly descriptive commit messages (19/20)",
+      "Single author for all commits"
+    ]
+  },
+  {
+    "repo": "bryan-uipath/ottospace",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "97% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 30,
+    "breakdown": [100, 10, 5],
+    "signals": [
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (14 files)",
+      "Highly structured commit messages (18/20)",
+      "Overly descriptive commit messages (16/20)",
+      "Rapid development cycle (20 commits in 0.7 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Single author for all commits",
+      "Very detailed README"
+    ]
+  },
+  {
+    "repo": "cth5132-creator/toy-project",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "91% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 51,
+    "breakdown": [100, 15, 48],
+    "signals": [
+      "Massive initial commit (17538 changes)",
+      "Multiple files created simultaneously (14 files)",
+      "Highly structured commit messages (9/11)",
+      "Rapid development cycle (11 commits in 0.2 days)",
+      "Single author for all commits",
+      "Excessive code examples (5 blocks)",
+      "Very new repository (2.7 days old)",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "cth5132-creator/toy-project2",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "93% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 57,
+    "breakdown": [100, 15, 63],
+    "signals": [
+      "Massive initial commit (32640 changes)",
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (12 files)",
+      "Highly structured commit messages (14/15)",
+      "Rapid development cycle (15 commits in 1.1 days)",
+      "Unusually high commit frequency (13.8 commits/day)",
+      "Single author for all commits",
+      "Excessive code examples (5 blocks)",
+      "Very new repository (2.5 days old)",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "danielterwiel/effect-ui-hugeicons",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "100% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 59,
+    "breakdown": [90, 51, 48],
+    "signals": [
+      "Massive initial commit (15548 changes)",
+      "Multiple files created simultaneously (46 files)",
+      "Single author for all commits",
+      "Highly structured README",
+      "Excessive code examples (5 blocks)",
+      "Unusually detailed README (16952 chars)",
+      "Single dominant language (99.7%)",
+      "New repository (4 days old)",
+      "Single contributor",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "dlwlsk0428/todo-tutorial",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "55% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 33,
+    "breakdown": [45, 23, 33],
+    "signals": [
+      "Multiple files created simultaneously (25 files)",
+      "Highly structured commit messages (19/20)",
+      "Highly structured README",
+      "Excessive code examples (8 blocks)",
+      "No community engagement despite repo size",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "edotz/git-workflow",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "73% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 34,
+    "breakdown": [45, 10, 45],
+    "signals": [
+      "Multiple files created simultaneously (21 files)",
+      "Highly structured commit messages (19/20)",
+      "Single dominant language (98.3%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "ekuku80-wq/toy_project",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "81% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 49,
+    "breakdown": [92, 15, 48],
+    "signals": [
+      "Multiple large commits detected (11/20)",
+      "Multiple files created simultaneously (30 files)",
+      "Rapid development cycle (20 commits in 0.1 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Excessive code examples (5 blocks)",
+      "Very new repository (2.7 days old)",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "elcapitan88/atomik-pine-runner",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "68% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 42,
+    "breakdown": [55, 28, 45],
+    "signals": [
+      "Multiple large commits detected (10/20)",
+      "Multiple files created simultaneously (23 files)",
+      "Unusually detailed README (13471 chars)",
+      "Single dominant language (99.8%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "fdmorison/tia_databricks",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "84% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 46,
+    "breakdown": [80, 20, 45],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Highly structured commit messages (18/20)",
+      "Rapid development cycle (20 commits in 7.0 days)",
+      "Single author for all commits",
+      "Very detailed README",
+      "Single dominant language (98.7%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "frenchfries777mc/tools",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "72% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 39,
+    "breakdown": [70, 10, 43],
+    "signals": [
+      "Multiple files created simultaneously (16 files)",
+      "Rapid development cycle (20 commits in 6.5 days)",
+      "Single author for all commits",
+      "Very detailed README",
+      "No community engagement despite repo size",
+      "No repository description",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "letsrevel/revel-frontend",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "97% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 34,
+    "breakdown": [100, 33, 0],
+    "signals": [
+      "Multiple large commits detected (10/20)",
+      "Multiple files created simultaneously (13 files)",
+      "Highly structured commit messages (20/20)",
+      "Overly descriptive commit messages (13/20)",
+      "Rapid development cycle (20 commits in 3.1 days)",
+      "Excessive badges in README (6 badges)",
+      "Unusually detailed README (5732 chars)"
+    ]
+  },
+  {
+    "repo": "pebbles-hq/pebbles",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "96% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 64,
+    "breakdown": [65, 65, 63],
+    "signals": [
+      "Multiple files created simultaneously (13 files)",
+      "Overly descriptive commit messages (19/20)",
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Over-engineered README structure (16 sections)",
+      "Excessive code examples (7 blocks)",
+      "Unusually detailed README (26255 chars)",
+      "Single dominant language (97.1%)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "Unusually detailed description",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "rzvdaniel/automaton",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "98% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 30,
+    "breakdown": [100, 12, 5],
+    "signals": [
+      "Multiple files created simultaneously (13 files)",
+      "Overly descriptive commit messages (20/20)",
+      "Rapid development cycle (20 commits in 1.2 days)",
+      "Unusually high commit frequency (17.2 commits/day)",
+      "Single author for all commits",
+      "Multiple badges in README (3 badges)",
+      "Very detailed README"
+    ]
+  },
+  {
+    "repo": "soyoung135-cpu/feedme-clone",
+    "label": "vibe",
+    "source": "claude-code",
+    "note": "86% de los \u00faltimos commits con trailer de Claude Code (dic. 2026)",
+    "score": 42,
+    "breakdown": [85, 15, 38],
+    "signals": [
+      "Massive initial commit (32419 changes)",
+      "Multiple files created simultaneously (15 files)",
+      "Highly structured commit messages (6/7)",
+      "Excessive code examples (5 blocks)",
+      "No community engagement despite repo size",
+      "Single contributor",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "OpenST/kit-web",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 11,
+    "breakdown": [0, 15, 15],
+    "signals": ["Excessive code examples (5 blocks)", "No open issues despite substantial codebase"]
+  },
+  {
+    "repo": "pegnovi/Hotel-App",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 15,
+    "breakdown": [35, 0, 15],
+    "signals": ["Multiple files created simultaneously (18 files)", "Single contributor"]
+  },
+  {
+    "repo": "946629031/Node.js-let-your-project-online-server",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 33,
+    "breakdown": [15, 63, 25],
+    "signals": [
+      "Single author for all commits",
+      "Over-engineered README structure (85 sections)",
+      "Excessive code examples (46 blocks)",
+      "Unusually detailed README (33682 chars)",
+      "Single dominant language (100.0%)",
+      "Single contributor",
+      "No open issues despite community interest"
+    ]
+  },
+  {
+    "repo": "yekeren/Story-Video_ads_understanding",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 22,
+    "breakdown": [35, 0, 30],
+    "signals": [
+      "Multiple files created simultaneously (43 files)",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "N0taN3rd/chrome-remote-interface-py",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 46,
+    "breakdown": [100, 43, 20],
+    "signals": [
+      "Massive initial commit (22238 changes)",
+      "Multiple large commits detected (14/20)",
+      "Multiple files created simultaneously (68 files)",
+      "Excessive code examples (7 blocks)",
+      "Unusually detailed README (8257 chars)",
+      "Single dominant language (95.4%)",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "mikeasilva/living-wage",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 9,
+    "breakdown": [0, 25, 5],
+    "signals": ["Minimal README (< 300 chars)", "Single dominant language (100.0%)"]
+  },
+  {
+    "repo": "andrasfelfoldi/FakeSudokuPuzzleGenerator",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 26,
+    "breakdown": [50, 20, 18],
+    "signals": [
+      "Multiple files created simultaneously (20 files)",
+      "Single author for all commits",
+      "Very detailed README",
+      "Single dominant language (100.0%)",
+      "Single contributor",
+      "Unusually detailed description"
+    ]
+  },
+  {
+    "repo": "tbtimes/lede",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 22,
+    "breakdown": [0, 68, 5],
+    "signals": [
+      "Over-engineered README structure (43 sections)",
+      "Excessive code examples (5 blocks)",
+      "Placeholder text in README",
+      "Unusually detailed README (22443 chars)"
+    ]
+  },
+  {
+    "repo": "deer-inc/invoice-generator",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 6,
+    "breakdown": [25, 0, 0],
+    "signals": ["Repeated single-word commits ('update' x3)"]
+  },
+  {
+    "repo": "endorama/devenv",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 36,
+    "breakdown": [70, 48, 10],
+    "signals": [
+      "Multiple files created simultaneously (14 files)",
+      "Rapid commit sequences detected (11 commits)",
+      "Single author for all commits",
+      "Over-engineered README structure (16 sections)",
+      "Unusually detailed README (6316 chars)",
+      "Single dominant language (98.4%)",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "3scale-labs/ostia",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 43,
+    "breakdown": [93, 25, 28],
+    "signals": [
+      "Massive initial commit (2086 changes)",
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (25 files)",
+      "Excessive code examples (11 blocks)",
+      "Single dominant language (97.2%)",
+      "No repository description",
+      "Issues and wiki disabled"
+    ]
+  },
+  {
+    "repo": "hashworks/go-xREL-API",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 26,
+    "breakdown": [75, 10, 10],
+    "signals": [
+      "Massive initial commit (1392 changes)",
+      "Multiple files created simultaneously (24 files)",
+      "Single dominant language (100.0%)",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "karstx/alfred-bonjour-vnc-workflow",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 2,
+    "breakdown": [0, 0, 5],
+    "signals": ["Single contributor"]
+  },
+  {
+    "repo": "bloom-solutions/stellar_base-rails",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 43,
+    "breakdown": [35, 55, 40],
+    "signals": [
+      "Multiple files created simultaneously (14 files)",
+      "Over-engineered README structure (18 sections)",
+      "Excessive code examples (10 blocks)",
+      "Very detailed README",
+      "Single dominant language (95.8%)",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "katelovescode/aphorism",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 4,
+    "breakdown": [0, 0, 10],
+    "signals": []
+  },
+  {
+    "repo": "uniqcle/Bitrix",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 27,
+    "breakdown": [35, 25, 25],
+    "signals": [
+      "Multiple files created simultaneously (84 files)",
+      "Minimal README (< 300 chars)",
+      "Single dominant language (99.1%)",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "Napp/apicore",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 21,
+    "breakdown": [35, 35, 5],
+    "signals": [
+      "Multiple files created simultaneously (14 files)",
+      "Excessive code examples (5 blocks)",
+      "Very detailed README",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "temori1919/artisanbrowser",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 27,
+    "breakdown": [75, 14, 10],
+    "signals": [
+      "Massive initial commit (1860 changes)",
+      "Multiple files created simultaneously (11 files)",
+      "Multiple badges in README (3 badges)",
+      "Auto-generated table of contents",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "laniywh/simple-web-app",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 33,
+    "breakdown": [75, 10, 25],
+    "signals": [
+      "Massive initial commit (1591 changes)",
+      "Multiple files created simultaneously (42 files)",
+      "Single dominant language (99.1%)",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "arboriginal/SimpleCompass",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 22,
+    "breakdown": [50, 10, 15],
+    "signals": [
+      "Multiple files created simultaneously (25 files)",
+      "Single author for all commits",
+      "Single dominant language (100.0%)",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "Ragurajan21/vision",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 17,
+    "breakdown": [40, 10, 10],
+    "signals": [
+      "Massive initial commit (4484 changes)",
+      "Single dominant language (100.0%)",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "jrouaix/csharp-expr-rs",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 16,
+    "breakdown": [35, 10, 10],
+    "signals": [
+      "Multiple files created simultaneously (12 files)",
+      "Very detailed README",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "venil7/rust-minimax",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 26,
+    "breakdown": [70, 0, 20],
+    "signals": [
+      "Multiple files created simultaneously (13 files)",
+      "Single author for all commits",
+      "Complete project scaffolding (4 config files)",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "kviver/bitfield-register",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 14,
+    "breakdown": [35, 10, 5],
+    "signals": [
+      "Multiple files created simultaneously (12 files)",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "dormon/imguiDormon",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 22,
+    "breakdown": [35, 0, 30],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "p2pcoinspro/p2p-master",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 21,
+    "breakdown": [50, 0, 20],
+    "signals": [
+      "Multiple files created simultaneously (18 files)",
+      "Repetitive commit message patterns",
+      "Single contributor",
+      "No open issues despite substantial codebase"
+    ]
+  },
+  {
+    "repo": "njoy/constants",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 33,
+    "breakdown": [53, 38, 20],
+    "signals": [
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (14 files)",
+      "Over-engineered README structure (16 sections)",
+      "Unusually detailed README (12640 chars)",
+      "No open issues despite community interest"
+    ]
+  },
+  {
+    "repo": "nixzhu/computation",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 33,
+    "breakdown": [75, 10, 25],
+    "signals": [
+      "Multiple files created simultaneously (22 files)",
+      "Repeated single-word commits ('update' x5)",
+      "Single author for all commits",
+      "Single dominant language (100.0%)",
+      "Single contributor",
+      "No open issues despite community interest"
+    ]
+  },
+  {
+    "repo": "shamatar/EthereumABI",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 30,
+    "breakdown": [75, 25, 10],
+    "signals": [
+      "Massive initial commit (18084 changes)",
+      "Multiple files created simultaneously (109 files)",
+      "Minimal README (< 300 chars)",
+      "Single dominant language (97.9%)"
+    ]
+  },
+  {
+    "repo": "LinXunFeng/LXFPOP",
+    "label": "human",
+    "source": "pre-ai-small",
+    "note": "Creado 2016-2019, sin pushes despu\u00e9s de oct. 2020",
+    "score": 25,
+    "breakdown": [55, 25, 10],
+    "signals": [
+      "Multiple files created simultaneously (34 files)",
+      "Excessive README updates (1/3)",
+      "Minimal README (< 300 chars)",
+      "Single dominant language (100.0%)",
+      "Single contributor"
+    ]
+  },
+  {
+    "repo": "django/django",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 20,
+    "breakdown": [50, 10, 10],
+    "signals": [
+      "Multiple files created simultaneously (21 files)",
+      "Overly descriptive commit messages (16/20)",
+      "Single dominant language (97.2%)",
+      "Issues and wiki disabled"
+    ]
+  },
+  {
+    "repo": "golang/go",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 13,
+    "breakdown": [55, 0, 0],
+    "signals": [
+      "Multiple files created simultaneously (12 files)",
+      "Rapid development cycle (20 commits in 4.9 days)"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 11,
+    "breakdown": [35, 10, 0],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Single dominant language (99.9%)"
+    ]
+  },
+  {
+    "repo": "expressjs/express",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 21,
+    "breakdown": [0, 73, 0],
+    "signals": [
+      "Over-engineered README structure (18 sections)",
+      "Generic README structure",
+      "Excessive code examples (11 blocks)",
+      "Unusually detailed README (10372 chars)",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "BurntSushi/ripgrep",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 26,
+    "breakdown": [45, 51, 0],
+    "signals": [
+      "Multiple files created simultaneously (13 files)",
+      "Highly structured commit messages (20/20)",
+      "Highly structured README",
+      "Excessive code examples (31 blocks)",
+      "Unusually detailed README (21517 chars)",
+      "Single dominant language (95.2%)"
+    ]
+  },
+  {
+    "repo": "tokio-rs/tokio",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 19,
+    "breakdown": [35, 36, 0],
+    "signals": [
+      "Multiple files created simultaneously (12 files)",
+      "Highly structured README",
+      "Unusually detailed README (9680 chars)",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "psf/requests",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 9,
+    "breakdown": [15, 20, 0],
+    "signals": [
+      "Repetitive commit message patterns",
+      "Multiple badges in README (3 badges)",
+      "Extensive code blocks in README",
+      "Single dominant language (99.4%)"
+    ]
+  },
+  {
+    "repo": "redis/redis",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 28,
+    "breakdown": [35, 53, 8],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Over-engineered README structure (33 sections)",
+      "Excessive code examples (27 blocks)",
+      "Unusually detailed README (31342 chars)",
+      "Unusually detailed description"
+    ]
+  },
+  {
+    "repo": "jquery/jquery",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 24,
+    "breakdown": [35, 53, 0],
+    "signals": [
+      "Multiple files created simultaneously (19 files)",
+      "Over-engineered README structure (35 sections)",
+      "Excessive code examples (29 blocks)",
+      "Unusually detailed README (15042 chars)"
+    ]
+  },
+  {
+    "repo": "lodash/lodash",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 10,
+    "breakdown": [10, 28, 0],
+    "signals": [
+      "Highly structured commit messages (15/20)",
+      "Extensive code blocks in README",
+      "Very detailed README",
+      "Single dominant language (97.2%)"
+    ]
+  },
+  {
+    "repo": "sindresorhus/got",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 31,
+    "breakdown": [50, 63, 0],
+    "signals": [
+      "Multiple files created simultaneously (148 files)",
+      "Single author for all commits",
+      "Over-engineered README structure (19 sections)",
+      "Placeholder text in README",
+      "Unusually detailed README (19378 chars)",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "vuejs/core",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 20,
+    "breakdown": [60, 10, 5],
+    "signals": [
+      "Multiple files created simultaneously (13 files)",
+      "Highly structured commit messages (18/20)",
+      "Overly descriptive commit messages (16/20)",
+      "Single dominant language (97.1%)"
+    ]
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 0,
+    "breakdown": [0, 2, 0],
+    "signals": ["Multiple badges in README (4 badges)"]
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "label": "established",
+    "source": "pre-ai-large",
+    "note": "Proyecto maduro anterior a los asistentes de IA",
+    "score": 28,
+    "breakdown": [35, 65, 0],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Multiple badges in README (3 badges)",
+      "Over-engineered README structure (31 sections)",
+      "Excessive code examples (12 blocks)",
+      "Unusually detailed README (22608 chars)",
+      "Single dominant language (100.0%)"
+    ]
+  },
+  {
+    "repo": "rails/rails",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 28,
+    "breakdown": [35, 20, 30],
+    "signals": [
+      "Rapid development cycle (20 commits in 0.6 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Very detailed README",
+      "Single dominant language (98.1%)",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 5,
+    "breakdown": [20, 0, 0],
+    "signals": ["Rapid development cycle (20 commits in 2.2 days)"]
+  },
+  {
+    "repo": "torvalds/linux",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 36,
+    "breakdown": [68, 28, 25],
+    "signals": [
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (61 files)",
+      "Repetitive commit message patterns",
+      "Unusually detailed README (6034 chars)",
+      "Single dominant language (97.8%)",
+      "No contributor information",
+      "Issues and wiki disabled"
+    ]
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 16,
+    "breakdown": [65, 0, 0],
+    "signals": [
+      "Multiple files created simultaneously (11 files)",
+      "Highly structured commit messages (20/20)",
+      "Rapid development cycle (20 commits in 4.0 days)"
+    ]
+  },
+  {
+    "repo": "vercel/next.js",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 28,
+    "breakdown": [100, 12, 0],
+    "signals": [
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (22 files)",
+      "Overly descriptive commit messages (14/20)",
+      "Rapid development cycle (20 commits in 1.3 days)",
+      "Unusually high commit frequency (16.0 commits/day)",
+      "Multiple badges in README (4 badges)",
+      "Very detailed README"
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 47,
+    "breakdown": [85, 88, 0],
+    "signals": [
+      "Multiple files created simultaneously (24 files)",
+      "Overly descriptive commit messages (17/20)",
+      "Rapid development cycle (20 commits in 0.7 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Excessive badges in README (7 badges)",
+      "Highly structured README",
+      "Generic README structure",
+      "Excessive code examples (13 blocks)",
+      "Auto-generated table of contents",
+      "Unusually detailed README (19599 chars)",
+      "Single dominant language (96.7%)"
+    ]
+  },
+  {
+    "repo": "react/react",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 35,
+    "breakdown": [100, 35, 0],
+    "signals": [
+      "Massive initial commit (705 changes)",
+      "Multiple large commits detected (12/20)",
+      "Multiple files created simultaneously (46 files)",
+      "Overly descriptive commit messages (17/20)",
+      "Rapid commit sequences detected (12 commits)",
+      "Multiple badges in README (3 badges)",
+      "Placeholder text in README",
+      "Unusually detailed README (5296 chars)"
+    ]
+  },
+  {
+    "repo": "denoland/deno",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 22,
+    "breakdown": [60, 25, 0],
+    "signals": [
+      "Multiple files created simultaneously (48 files)",
+      "Highly structured commit messages (17/20)",
+      "Overly descriptive commit messages (14/20)",
+      "Excessive code examples (8 blocks)",
+      "Very detailed README"
+    ]
+  },
+  {
+    "repo": "oven-sh/bun",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 40,
+    "breakdown": [100, 50, 0],
+    "signals": [
+      "Massive initial commit (527 changes)",
+      "Multiple large commits detected (15/20)",
+      "Multiple files created simultaneously (12 files)",
+      "Rapid development cycle (20 commits in 2.3 days)",
+      "Multiple badges in README (3 badges)",
+      "Excessive code examples (5 blocks)",
+      "Placeholder text in README",
+      "Unusually detailed README (26256 chars)"
+    ]
+  },
+  {
+    "repo": "withastro/astro",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 37,
+    "breakdown": [100, 43, 0],
+    "signals": [
+      "Massive initial commit (631 changes)",
+      "Multiple large commits detected (9/20)",
+      "Multiple files created simultaneously (34 files)",
+      "Rapid development cycle (20 commits in 0.5 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Complete project scaffolding (4 config files)",
+      "Excessive badges in README (22 badges)",
+      "Unusually detailed README (8341 chars)",
+      "Single dominant language (95.1%)"
+    ]
+  },
+  {
+    "repo": "pydantic/pydantic",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 12,
+    "breakdown": [20, 25, 0],
+    "signals": [
+      "Rapid development cycle (20 commits in 4.3 days)",
+      "Excessive badges in README (7 badges)",
+      "Very detailed README"
+    ]
+  },
+  {
+    "repo": "biomejs/biome",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 46,
+    "breakdown": [100, 26, 30],
+    "signals": [
+      "Multiple large commits detected (18/20)",
+      "Multiple files created simultaneously (42 files)",
+      "Highly structured commit messages (17/20)",
+      "Rapid development cycle (20 commits in 2.0 days)",
+      "Unusually high commit frequency (10.2 commits/day)",
+      "Highly structured README",
+      "Unusually detailed README (11156 chars)",
+      "Description mentions AI tools"
+    ]
+  },
+  {
+    "repo": "microsoft/vscode",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "error": "GitHub API access forbidden"
+  },
+  {
+    "repo": "openai/codex",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 37,
+    "breakdown": [100, 35, 5],
+    "signals": [
+      "Multiple large commits detected (13/20)",
+      "Multiple files created simultaneously (14 files)",
+      "Overly descriptive commit messages (18/20)",
+      "Rapid development cycle (20 commits in 0.7 days)",
+      "Unusually high commit frequency (20.0 commits/day)",
+      "Excessive code examples (6 blocks)",
+      "Very detailed README",
+      "Single dominant language (97.5%)"
+    ]
+  },
+  {
+    "repo": "nuwave/lighthouse",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 20,
+    "breakdown": [71, 10, 0],
+    "signals": [
+      "Massive initial commit (726 changes)",
+      "Multiple files created simultaneously (29 files)",
+      "Single dominant language (99.7%)"
+    ]
+  },
+  {
+    "repo": "MaineK00n/vuls-data-update",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 33,
+    "breakdown": [100, 10, 13],
+    "signals": [
+      "Multiple large commits detected (11/20)",
+      "Multiple files created simultaneously (31 files)",
+      "Highly structured commit messages (16/20)",
+      "Overly descriptive commit messages (19/20)",
+      "Rapid development cycle (20 commits in 6.8 days)",
+      "Single dominant language (100.0%)",
+      "No repository description"
+    ]
+  },
+  {
+    "repo": "envoyproxy/go-control-plane",
+    "label": "assisted",
+    "source": "mature-with-agents",
+    "note": "Historia humana larga con ficheros de agente o commits de IA recientes",
+    "score": 24,
+    "breakdown": [76, 10, 5],
+    "signals": [
+      "Massive initial commit (536 changes)",
+      "Overly descriptive commit messages (20/20)",
+      "Rapid development cycle (20 commits in 5.3 days)",
+      "Repetitive commit message patterns",
+      "Very detailed README"
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "name": "is-this-vibecoded",
+  "version": "1.0.0",
+  "description": "Find out how much of a git repository was written by AI, and by which tools. Works on local checkouts and GitHub repos.",
+  "type": "module",
+  "bin": {
+    "is-this-vibecoded": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "ai",
+    "vibe-coding",
+    "vibecoded",
+    "ai-detection",
+    "claude-code",
+    "cursor",
+    "copilot",
+    "lovable",
+    "git",
+    "cli"
+  ],
+  "author": "davru",
+  "license": "MIT",
+  "homepage": "https://isvibecoded.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davru/is-this-repo-vibecoded.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/davru/is-this-repo-vibecoded/issues",
+  "devDependencies": {
+    "@isvibecoded/core": "workspace:*",
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

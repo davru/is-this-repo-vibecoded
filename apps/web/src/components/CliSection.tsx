@@ -1,6 +1,7 @@
-import { Check, Copy, Terminal } from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
-import { Eyebrow } from './ui.tsx'
+import { useCopy } from '../lib/copy.ts'
+import { cx, MUTED } from './ui.tsx'
 
 const MANAGERS = [
   { id: 'npx', command: 'npx is-this-vibecoded' },
@@ -10,19 +11,11 @@ const MANAGERS = [
   { id: 'deno', command: 'deno x npm:is-this-vibecoded' },
 ] as const
 
-export function useCopy(): [boolean, (text: string) => Promise<void>] {
-  const [copied, setCopied] = useState(false)
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // Clipboard blocked: the text stays selectable on screen.
-    }
-  }
-  return [copied, copy]
-}
+const USES = [
+  { args: '', note: 'this folder' },
+  { args: ' owner/repo', note: 'any public repo' },
+  { args: ' --fail-above 70', note: 'gate CI' },
+]
 
 export function CliSection() {
   const [active, setActive] = useState<(typeof MANAGERS)[number]['id']>('npx')
@@ -30,17 +23,25 @@ export function CliSection() {
   const current = MANAGERS.find((manager) => manager.id === active) ?? MANAGERS[0]
 
   return (
-    <section className="mx-auto mt-20 max-w-3xl text-center sm:mt-24" aria-labelledby="cli-title">
-      <Eyebrow icon={<Terminal className="h-3 w-3" aria-hidden="true" />}>Run it locally</Eyebrow>
-      <h2
-        id="cli-title"
-        className="mt-4 mb-6 text-xl font-light tracking-tight text-black sm:text-2xl dark:text-white"
-      >
-        Private repos, your terminal, your CI
-      </h2>
+    <section
+      id="cli"
+      className="grid gap-8 border-t border-gray-200 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] dark:border-gray-800"
+      aria-labelledby="cli-title"
+    >
+      <div>
+        <h2 id="cli-title" className="text-3xl tracking-tight text-black dark:text-white">
+          Same analysis in your terminal
+        </h2>
+        <p className={cx('mt-3', MUTED)}>
+          For private repositories and CI. It reads git locally and sends nothing anywhere. Add{' '}
+          <code className="font-mono text-sm whitespace-nowrap">--json</code> or{' '}
+          <code className="font-mono text-sm whitespace-nowrap">--format markdown</code> for
+          machines and pull requests.
+        </p>
+      </div>
 
-      <div className="overflow-hidden border border-gray-200 text-left dark:border-gray-800">
-        <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-1 dark:border-gray-800 dark:bg-gray-950">
+      <div className="min-w-0 border border-gray-200 dark:border-gray-800">
+        <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-950">
           <div className="flex overflow-x-auto" role="tablist" aria-label="Package manager">
             {MANAGERS.map((manager) => (
               <button
@@ -49,11 +50,12 @@ export function CliSection() {
                 role="tab"
                 aria-selected={active === manager.id}
                 onClick={() => setActive(manager.id)}
-                className={`-mb-px border-b-2 px-4 py-2.5 text-xs font-medium transition-colors ${
+                className={cx(
+                  '-mb-px min-h-11 border-b-2 px-4 text-sm transition-colors',
                   active === manager.id
                     ? 'border-black text-black dark:border-white dark:text-white'
-                    : 'border-transparent text-gray-500 hover:text-black dark:hover:text-white'
-                }`}
+                    : 'border-transparent text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white',
+                )}
               >
                 {manager.id}
               </button>
@@ -62,45 +64,29 @@ export function CliSection() {
           <button
             type="button"
             onClick={() => copy(current.command)}
-            className="mr-1 p-2 text-gray-400 transition-colors hover:text-black dark:hover:text-white"
-            aria-label={copied ? 'Copied' : 'Copy command'}
+            className="mr-1 inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-black dark:text-white"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <Check className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5" />
+              <Copy className="h-4 w-4" aria-hidden="true" />
             )}
+            <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
-        <div className="bg-white px-5 py-4 sm:px-6 sm:py-5 dark:bg-black">
-          <code className="font-mono text-sm text-black dark:text-white">
-            <span className="pr-4 text-gray-400 select-none dark:text-gray-600">$</span>
-            {current.command}
-          </code>
-        </div>
+        <pre className="overflow-x-auto px-5 py-4 font-mono text-sm leading-7 text-black dark:text-white">
+          {USES.map((use) => (
+            <span key={use.note} className="block">
+              <span className="select-none text-gray-600 dark:text-gray-400">$ </span>
+              {current.command}
+              {use.args}
+              <span className="select-none text-gray-600 dark:text-gray-400">
+                {'  '}# {use.note}
+              </span>
+            </span>
+          ))}
+        </pre>
       </div>
-
-      <ul className="mt-6 grid gap-3 text-left text-xs text-gray-600 sm:grid-cols-3 dark:text-gray-400">
-        <li className="border border-gray-200 p-4 dark:border-gray-800">
-          <strong className="mb-1 block font-medium text-black dark:text-white">
-            Local and private
-          </strong>
-          Run it inside any clone. It reads git directly and sends nothing anywhere.
-        </li>
-        <li className="border border-gray-200 p-4 dark:border-gray-800">
-          <strong className="mb-1 block font-medium text-black dark:text-white">
-            Any GitHub repo
-          </strong>
-          <code className="font-mono">npx is-this-vibecoded owner/repo</code> analyzes without
-          cloning.
-        </li>
-        <li className="border border-gray-200 p-4 dark:border-gray-800">
-          <strong className="mb-1 block font-medium text-black dark:text-white">CI ready</strong>
-          <code className="font-mono">--json</code>,{' '}
-          <code className="font-mono">--format markdown</code> and{' '}
-          <code className="font-mono">--fail-above</code>.
-        </li>
-      </ul>
     </section>
   )
 }

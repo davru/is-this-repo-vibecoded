@@ -10,8 +10,8 @@ export function App() {
   const route = useRoute()
   return (
     <div className="min-h-screen bg-white transition-colors dark:bg-black">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        <Header />
+      <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
+        <Header route={route} />
         {route.page === 'home' && <Home />}
         {route.page === 'report' && <ReportPage key={route.repo.toLowerCase()} repo={route.repo} />}
         {route.page === 'methodology' && <Methodology />}

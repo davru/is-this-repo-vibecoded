@@ -37,7 +37,11 @@ export function navigate(path: string, options: { replace?: boolean } = {}): voi
   if (options.replace) history.replaceState(null, '', path)
   else history.pushState(null, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))
-  if (!options.replace) window.scrollTo({ top: 0 })
+  if (options.replace) return
+  const hash = path.split('#')[1]
+  if (!hash) window.scrollTo({ top: 0 })
+  // Links such as /methodology#score: scroll once the new page has rendered.
+  else requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView())
 }
 
 export function useRoute(): Route {

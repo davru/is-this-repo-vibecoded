@@ -118,10 +118,10 @@ Kept for clients of the first version. Body `{"repo": "owner/name"}` (or the old
 GET /api/badge?repo=owner/name[&label=text]
 ```
 
-An SVG badge with the score, coloured by verdict, cached like the report. On error it shows a grey badge (`not found`, `invalid repo`, `unknown`).
+An SVG badge reading `vibe score | 56/100`, coloured by verdict, cached like the report. `label` replaces the left-hand text. On error it shows a grey badge (`not found`, `invalid repo`, `unknown`).
 
 ```markdown
-[![Vibe coded score](https://isvibecoded.com/api/badge?repo=owner/name)](https://isvibecoded.com/owner/name)
+[![Vibe score](https://isvibecoded.com/api/badge?repo=owner/name)](https://isvibecoded.com/owner/name)
 ```
 
 ## `GET /health`

@@ -161,7 +161,7 @@ describe('GET /api/badge', () => {
     expect(response.headers.get('content-type')).toContain('image/svg+xml')
     expect(response.headers.get('cache-control')).toBe(CACHE_OK)
     const svg = await response.text()
-    expect(svg).toMatch(/^<svg[^>]+aria-label="vibe coded: \d+%"/)
+    expect(svg).toMatch(/^<svg[^>]+aria-label="vibe score: \d+\/100"/)
   })
 
   it('degrades to a grey badge and escapes the label', async () => {

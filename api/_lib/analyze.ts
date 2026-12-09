@@ -149,14 +149,14 @@ export async function handleAnalyze(request: Request, deps: Dependencies = {}): 
 export async function handleBadge(request: Request, deps: Dependencies = {}): Promise<Response> {
   const url = new URL(request.url)
   const repo = url.searchParams.get('repo') ?? ''
-  const label = (url.searchParams.get('label') ?? 'vibe coded').slice(0, 40)
+  const label = (url.searchParams.get('label') ?? 'vibe score').slice(0, 40)
   const svg = (message: string, color: string, cache: string) =>
     new Response(renderBadge(label, message, color), {
       headers: { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': cache, ...CORS },
     })
   try {
     const report = await getReport(repo, deps)
-    return svg(`${report.score}%`, BADGE_COLORS[report.verdict], CACHE_OK)
+    return svg(`${report.score}/100`, BADGE_COLORS[report.verdict], CACHE_OK)
   } catch (error) {
     const message =
       error instanceof RepoRefError

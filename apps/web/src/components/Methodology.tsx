@@ -1,6 +1,9 @@
 import { SIGNAL_CATALOG, type SignalInfo, THRESHOLDS, TOOLS } from '@isvibecoded/core'
 import { useEffect } from 'react'
+import { EXAMPLE } from '../lib/examples.ts'
 import { TOOL_KIND_LABEL } from '../lib/format.ts'
+import { ScoreMath } from './ScoreMath.tsx'
+import { ScoreScale } from './ScoreScale.tsx'
 import { Card, Tag } from './ui.tsx'
 
 function pointsLabel(info: SignalInfo): string {
@@ -105,14 +108,29 @@ export function Methodology() {
         </ul>
       </Section>
 
+      <Section id="example" title="A worked example">
+        <p className={p}>
+          <code className="font-mono">{EXAMPLE.repo}</code>: Claude Code signs a quarter of the
+          recent commits (evidence {EXAMPLE.breakdown.evidence}), the code shows no habits of
+          generated code (patterns {EXAMPLE.breakdown.heuristics}), and the history starts in 2013
+          with over two thousand contributors (human signs {EXAMPLE.breakdown.human}).
+        </p>
+        <Card className="space-y-6 p-4 sm:p-6">
+          <ScoreMath breakdown={EXAMPLE.breakdown} heading={false} />
+          <ScoreScale score={EXAMPLE.score} verdict={EXAMPLE.verdict} repo={EXAMPLE.repo} />
+        </Card>
+      </Section>
+
+      <Section id="limits" title="Limits">
+        <LimitsList />
+      </Section>
+
       <Section id="signals" title="Every signal">
         {groups.map(([title, signals]) => (
           <div key={title}>
-            <h3 className="mb-3 text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">
-              {title}
-            </h3>
+            <h3 className="mb-3 text-base font-medium text-black dark:text-white">{title}</h3>
             <Card>
-              <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+              <ul className="divide-y divide-gray-200 dark:divide-gray-800">
                 {signals.map((info) => (
                   <li
                     key={info.id}
@@ -123,7 +141,9 @@ export function Methodology() {
                     </span>
                     <span className="text-sm text-gray-700 dark:text-gray-300">
                       {info.summary}{' '}
-                      <code className="ml-1 font-mono text-[11px] text-gray-400">{info.id}</code>
+                      <code className="ml-1 font-mono text-xs text-gray-600 dark:text-gray-400">
+                        {info.id}
+                      </code>
                     </span>
                   </li>
                 ))}
@@ -134,13 +154,13 @@ export function Methodology() {
       </Section>
 
       <Section id="tools" title="Tools it recognises">
-        <Card className="divide-y divide-gray-100 dark:divide-gray-800">
+        <Card className="divide-y divide-gray-200 dark:divide-gray-800">
           {kinds.map((kind) => {
             const tools = TOOLS.filter((tool) => tool.kind === kind && tool.id !== 'unspecified')
             if (tools.length === 0) return null
             return (
               <div key={kind} className="flex flex-col gap-2 p-4 sm:flex-row sm:gap-4">
-                <span className="w-32 shrink-0 text-xs uppercase tracking-wider text-gray-500">
+                <span className="w-32 shrink-0 text-sm text-gray-600 dark:text-gray-400">
                   {TOOL_KIND_LABEL[kind]}
                 </span>
                 <span className="text-sm text-gray-700 dark:text-gray-300">
@@ -150,28 +170,6 @@ export function Methodology() {
             )
           })}
         </Card>
-      </Section>
-
-      <Section id="limits" title="Limits">
-        <ul className={`${p} list-disc space-y-2 pl-5`}>
-          <li>
-            It is an estimate, not proof. Code pasted from a chat window leaves no trailer, and a
-            careful human can trigger a few patterns. Read the signals, not just the number.
-          </li>
-          <li>
-            Squashed or rewritten histories hide most commit signals. Shallow clones hide the age of
-            the project.
-          </li>
-          <li>
-            Only public GitHub repositories can be analyzed on the website. The CLI works on any
-            local git repository.
-          </li>
-          <li>
-            The model is checked against a labelled set of over a hundred repositories
-            (AI-generated, pre-AI, large community projects); the dataset and the evaluation live in
-            the repository.
-          </li>
-        </ul>
       </Section>
 
       <Section id="api" title="API, badge and CLI">
@@ -193,5 +191,28 @@ export function Methodology() {
         </p>
       </Section>
     </main>
+  )
+}
+
+function LimitsList() {
+  return (
+    <ul className={`${p} list-disc space-y-2 pl-5`}>
+      <li>
+        It is an estimate, not proof. Code pasted from a chat window leaves no trailer, and a
+        careful human can trigger a few patterns. Read the signals, not just the number.
+      </li>
+      <li>
+        Squashed or rewritten histories hide most commit signals. Shallow clones hide the age of the
+        project.
+      </li>
+      <li>
+        Only public GitHub repositories can be analyzed on the website. The CLI works on any local
+        git repository.
+      </li>
+      <li>
+        The model is checked against a labelled set of over a hundred repositories (AI-generated,
+        pre-AI, large community projects); the dataset and the evaluation live in the repository.
+      </li>
+    </ul>
   )
 }

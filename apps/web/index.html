@@ -3,12 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the theme before the first paint: saved choice, else the system preference.
+      (() => {
+        let saved = null
+        try {
+          saved = localStorage.getItem('theme')
+        } catch {}
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
     
     <!-- Primary Meta Tags -->
-    <title>Is this repo vibe coded? - Detect AI-generated code in GitHub repositories</title>
-    <meta name="title" content="Is this repo vibe coded? - Detect AI-generated code" />
-    <meta name="description" content="Free AI code detection tool for GitHub repositories. Analyze commit patterns, code structure, and repository metadata to identify AI-generated or vibe coded projects. Instant analysis with detailed confidence scores." />
-    <meta name="keywords" content="AI code detection, vibe coded, AI-generated code, GitHub analyzer, repository analysis, code authenticity, AI tool detection, commit pattern analysis, Cursor AI, Claude, ChatGPT code, code quality checker" />
+    <title>Is this repo vibe coded? Find out how much of a GitHub repo was written by AI</title>
+    <meta name="title" content="Is this repo vibe coded? Detect AI-generated code" />
+    <meta name="description" content="Free tool that shows how much of a GitHub repository was written by AI and with which tools: Claude Code, Codex, Copilot, Cursor, Lovable, Bolt, v0 and more. Evidence from commits and files, a 0-100 score, a badge and a CLI." />
+    <meta name="keywords" content="vibe coding, vibe coded, AI-generated code detection, AI code detector, Claude Code, Codex, GitHub Copilot, Cursor, Lovable, Bolt, v0, GitHub repository analyzer" />
     <meta name="author" content="davru" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://isvibecoded.com/" />
@@ -20,8 +33,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://isvibecoded.com/" />
-    <meta property="og:title" content="Is this repo vibe coded? - Detect AI-generated code" />
-    <meta property="og:description" content="Free tool to analyze GitHub repositories and detect AI-generated code patterns. Get instant confidence scores on whether a repo was vibe coded with AI tools like Cursor, Claude, or ChatGPT." />
+    <meta property="og:title" content="Is this repo vibe coded?" />
+    <meta property="og:description" content="How much of a GitHub repository was written by AI, with which tools, and whether anyone was reviewing. Claude Code, Codex, Copilot, Cursor, Lovable, Bolt, v0 and more." />
     <meta property="og:site_name" content="Is this repo vibe coded?" />
     <meta property="og:image" content="https://isvibecoded.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,8 +45,8 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://isvibecoded.com/" />
-    <meta name="twitter:title" content="Is this repo vibe coded? - Detect AI-generated code" />
-    <meta name="twitter:description" content="Free tool to analyze GitHub repositories and detect AI-generated code patterns. Instant analysis with detailed confidence scores." />
+    <meta name="twitter:title" content="Is this repo vibe coded?" />
+    <meta name="twitter:description" content="How much of a GitHub repository was written by AI, and with which tools. Free, with a badge and a CLI." />
     <meta name="twitter:image" content="https://isvibecoded.com/og-image.png" />
     <meta name="twitter:image:alt" content="Is this repo vibe coded? - AI Code Detection tool" />
     
@@ -52,7 +65,7 @@
       "name": "Is this repo vibe coded?",
       "alternateName": "isvibecoded",
       "applicationCategory": "DeveloperApplication",
-      "description": "Free AI code detection tool for analyzing GitHub repositories to identify AI-generated or vibe coded projects through commit patterns, code structure, and metadata analysis.",
+      "description": "Free tool that shows how much of a GitHub repository was written by AI and with which tools, from agent-signed commits, app-builder templates, agent config files and the habits of generated code.",
       "url": "https://isvibecoded.com/",
       "image": "https://isvibecoded.com/og-image.png",
       "screenshot": "https://isvibecoded.com/og-image.png",
@@ -67,34 +80,35 @@
         "priceCurrency": "USD"
       },
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "softwareVersion": "1.0",
+      "softwareVersion": "2.0",
       "operatingSystem": "Any",
       "featureList": [
-        "GitHub repository analysis",
-        "AI-generated code detection",
-        "Commit pattern analysis",
-        "Code structure analysis",
-        "Repository metadata analysis",
-        "Confidence scoring",
-        "Detailed findings breakdown"
+        "Detects Claude Code, Codex, Copilot, Cursor, Devin, Jules, Aider and other coding agents",
+        "Detects projects generated by Lovable, Bolt, v0 and Replit",
+        "0-100 score with the evidence behind it",
+        "README badge",
+        "Command-line tool for local and private repositories",
+        "JSON API"
       ],
       "keywords": "AI code detection, vibe coded, AI-generated code, GitHub analyzer, repository analysis",
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "datePublished": "2026-01-13",
-      "dateModified": "2026-02-17"
+      "dateModified": "2026-12-12"
     }
     </script>
 
     <!-- Analytics -->
+    <!-- async, not defer: a deferred script runs in order with the app module, so a slow analytics host would block the app -->
     <script
       src="https://analytics.davru.dev/api/script.js"
       data-site-id="7adc9f81f8ec"
-      defer
+      async
     ></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>Is this repo vibe coded? needs JavaScript. You can also run <code>npx is-this-vibecoded</code>.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,7 +1,5 @@
 # Dependencies
 node_modules/
-# The demo video is a standalone npm project whose lockfile was never versioned
-demo-video/package-lock.json
 
 # Build output
 dist/

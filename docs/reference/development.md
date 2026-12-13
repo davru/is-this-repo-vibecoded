@@ -40,7 +40,6 @@ apps/web          the website (React 19, Vite 8, Tailwind 4)
 api               Vercel functions; logic in api/_lib (not deployed as functions)
 evals             labelled dataset (dataset.json) and the record/run scripts
 docs              this documentation
-demo-video        promo video project (standalone Remotion project, not in the workspace)
 ```
 
 ## Where changes go

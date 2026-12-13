@@ -5,7 +5,6 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!demo-video",
       "!.iteration",
       "!evals/fixtures",
       "!evals/results",

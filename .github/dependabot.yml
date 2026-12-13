@@ -1,7 +1,6 @@
 version: 2
 updates:
-  # The pnpm workspace (root, apps/web, packages/*). The standalone demo-video
-  # project has no lockfile and is not updated.
+  # The pnpm workspace (root, apps/web, packages/*).
   - package-ecosystem: npm
     directory: /
     schedule:

@@ -63,7 +63,7 @@ export function SearchForm() {
           </label>
           <button
             type="submit"
-            className="inline-flex h-13 shrink-0 items-center justify-center gap-2 bg-black px-7 font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+            className="inline-flex h-13 shrink-0 items-center justify-center gap-2 bg-black px-7 sm:h-auto font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             Analyze

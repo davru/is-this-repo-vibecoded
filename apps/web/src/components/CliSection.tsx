@@ -42,7 +42,11 @@ export function CliSection() {
 
       <div className="min-w-0 border border-gray-200 dark:border-gray-800">
         <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-950">
-          <div className="flex overflow-x-auto" role="tablist" aria-label="Package manager">
+          <div
+            className="flex overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="tablist"
+            aria-label="Package manager"
+          >
             {MANAGERS.map((manager) => (
               <button
                 key={manager.id}
@@ -51,7 +55,7 @@ export function CliSection() {
                 aria-selected={active === manager.id}
                 onClick={() => setActive(manager.id)}
                 className={cx(
-                  '-mb-px min-h-11 border-b-2 px-4 text-sm transition-colors',
+                  'min-h-11 shrink-0 border-b-2 px-4 text-sm transition-colors',
                   active === manager.id
                     ? 'border-black text-black dark:border-white dark:text-white'
                     : 'border-transparent text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white',

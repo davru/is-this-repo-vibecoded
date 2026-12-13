@@ -1,6 +1,6 @@
-# How the score works
+# Scoring model
 
-Model version 2.0.0 (`packages/core/src/version.ts`). The same text, generated from the code, is on [isvibecoded.com/methodology](https://isvibecoded.com/methodology).
+Reference for model version 2.1.0 (`packages/core/src/version.ts`): every signal, its points and the formula. The same list, generated from the code, is on [isvibecoded.com/methodology](https://isvibecoded.com/methodology). Why the model works this way: [ADR 0002](../adr/0002-evidence-first-scoring.md).
 
 ## What the score means
 
@@ -14,17 +14,17 @@ Model version 2.0.0 (`packages/core/src/version.ts`). The same text, generated f
 
 The report also gives an **AI involvement** level, independent of the score:
 
-| Level        | Meaning                                                            |
-| ------------ | ------------------------------------------------------------------ |
-| `none`       | No trace of AI tooling.                                            |
-| `configured` | Agent config files exist, but no commit is attributed to an agent. |
-| `occasional` | Less than 20% of the analyzed commits are attributed to agents.    |
-| `frequent`   | 20–50%.                                                            |
-| `pervasive`  | 50% or more, or the project comes from an app builder.             |
+| Level        | Meaning                                                                                        |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| `none`       | No trace of AI tooling.                                                                        |
+| `configured` | Agent config files exist, but no commit is attributed to an agent.                             |
+| `occasional` | Less than 20% of the analyzed commits are attributed to agents, or agent branches were merged. |
+| `frequent`   | 20–50%.                                                                                        |
+| `pervasive`  | 50% or more, or the project comes from an app builder.                                         |
 
 ## What is analyzed
 
-The last 100 commits on the default branch, the root commit, the contributor count, the full file list, and the text of the README, `.gitignore`, `package.json` and up to 12 source files spread across the tree. Merge commits and dependency bots (Dependabot, Renovate...) are left out of commit-based signals.
+The last 100 commits on the default branch, the root commit, the contributor count, the full file list, and the text of the README, `.gitignore`, `package.json` and up to 12 source files spread across the tree. Merge commits and dependency bots (Dependabot, Renovate...) are left out of commit-based signals; merge commits are only read to find the branches they brought in.
 
 ## Formula
 
@@ -43,15 +43,16 @@ Evidence and patterns combine like independent probabilities: one strong proof i
 
 ## Evidence
 
-| Signal                         | Value             | When                                                                                                                                                                                                                                                                                     |
-| ------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `evidence.agent-commits`       | 30 / 60 / 85 / 95 | Commits credit an agent: `Co-Authored-By` trailers (Claude, Codex, Copilot, Cursor, Amp, Gemini, OpenCode...), “Generated with” footers, or commits authored by agent bots (Copilot coding agent, Devin, Jules, Lovable, v0...). 95 at ≥50% of commits, 85 at ≥20%, 60 at ≥5%, 30 below. |
-| `evidence.app-builder`         | 95                | Lovable, Bolt, v0, Replit or Firebase Studio template README, platform files (`.bolt/`, `replit.md`...) or builder-only dependencies (`lovable-tagger`).                                                                                                                                 |
-| `evidence.self-declared`       | 80                | The README says it was built with an AI tool. Mentions of AI APIs (“built with the Claude API”) do not count.                                                                                                                                                                            |
-| `evidence.agent-config`        | 35 / 40 / 70      | Agent instruction files are committed (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `.github/copilot-instructions.md`, `GEMINI.md`, `.windsurfrules`...). 70 when an agent's chat log is committed (`.aider.chat.history.md`), 40 for several tools, 35 otherwise.                         |
-| `evidence.ignored-agent-files` | 15                | `.gitignore` keeps agent files out of the repo (`.claude/`, `CLAUDE.local.md`...).                                                                                                                                                                                                       |
+| Signal                         | Value             | When                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `evidence.agent-commits`       | 30 / 60 / 85 / 95 | Commits credit an agent: `Co-Authored-By` trailers (Claude Code, Codex, Copilot, Cursor, Gemini CLI, Aider, Qwen Code, OpenHands, Amp...), `Assisted-by: AGENT:MODEL` trailers, “Generated with” footers, or commits authored by agent bots (Copilot coding agent, Codex, Devin, Jules, Factory, Lovable, v0...). 95 at ≥50% of commits, 85 at ≥20%, 60 at ≥5%, 30 below. |
+| `evidence.agent-branches`      | 40 / 60           | Merges of branches that agents create for their pull requests: `copilot/`, `codex/`, `claude/`, `devin/<timestamp>-`. Only merges dated 2025 or later count. 60 when they are at least 20% of the merges analyzed, 40 otherwise.                                                                                                                                          |
+| `evidence.app-builder`         | 95                | Lovable, Bolt, v0, Replit or Firebase Studio template README, platform files (`.bolt/`, `replit.md`...) or builder-only dependencies (`lovable-tagger`).                                                                                                                                                                                                                  |
+| `evidence.self-declared`       | 80                | The README says it was built with an AI tool. Mentions of AI APIs (“built with the Claude API”) do not count.                                                                                                                                                                                                                                                             |
+| `evidence.agent-config`        | 35 / 40 / 70      | Agent instruction files are committed (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `.github/copilot-instructions.md`, `GEMINI.md`, `.windsurfrules`...). 70 when an agent's chat log is committed (`.aider.chat.history.md`), 40 for several tools, 35 otherwise.                                                                                                          |
+| `evidence.ignored-agent-files` | 15                | `.gitignore` keeps agent files out of the repo (`.claude/`, `CLAUDE.local.md`...).                                                                                                                                                                                                                                                                                        |
 
-The full list of tool fingerprints is in `packages/core/src/tools.ts`.
+Every tool fingerprint, with its source, is listed in [detectors.md](detectors.md). When a signature names the AI model (`Co-Authored-By: Claude Opus 4.5`, `aider (openai/gpt-5.2)`, `Assisted-by: Crush:kimi-k3.1-pro`), the report lists it under the tool's `models`. Models do not change the score.
 
 ## AI patterns
 
@@ -95,7 +96,7 @@ The full list of tool fingerprints is in `packages/core/src/tools.ts`.
 | `established` |    14 | Large community projects (Django, Go, Flask, Express, Redis...).                                                   |
 | `assisted`    |    17 | Large projects that use AI agents openly (React, Next.js, Bun, Deno, Codex...).                                    |
 
-Results of `pnpm eval` for model 2.0.0, with the first model (Python, 2026) as baseline:
+Results of `pnpm eval` for model 2.1.0, with the first model (Python, 2026) as baseline:
 
 |                     | AUC vibe vs human | vibe ≥ 45 | human ≥ 45 | established ≥ 45 |
 | ------------------- | ----------------: | --------: | ---------: | ---------------: |
@@ -104,5 +105,7 @@ Results of `pnpm eval` for model 2.0.0, with the first model (Python, 2026) as b
 | v2                  |              1.00 |      100% |         0% |               7% |
 
 Read these numbers with care. The `vibe` repositories were found _through_ the same evidence the model uses (agent trailers, builder templates), so the full model's 100% is partly circular. The fair comparison is **heuristics only**: without any direct evidence, v2 separates generated from human projects better than v1 (AUC 0.88 vs 0.84) and keeps human projects much further from the threshold (highest human score 14, against 46 for v1). The one established project above 45 is Redis, where agents sign about a quarter of recent commits.
+
+Model 2.1.0 gives the same metrics as 2.0.0. Four scores moved, all upwards and none in a human or established repository: torvalds/linux 31 → 33 (`Assisted-by: OpenAI Codex`), withastro/astro 24 → 26 (Mistral Vibe), and two vibe projects 99 → 100 (merged `codex/` and `claude/` branches). The mean score of `assisted` projects went from 43.8 to 44.0.
 
 Known blind spots: code pasted from a chat window leaves no trailer; squashed or rewritten histories hide commit signals; a careful person can trigger a few patterns. The verdict is an estimate; the signals are the useful part.

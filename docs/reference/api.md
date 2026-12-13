@@ -15,7 +15,7 @@ GET /api/analyze?repo=owner/name
 ```jsonc
 {
   "schemaVersion": 2,
-  "modelVersion": "2.0.0",
+  "modelVersion": "2.1.0",
   "analyzedAt": "2026-12-12T17:00:00.000Z",
   "repo": {
     "name": "react",
@@ -44,6 +44,10 @@ GET /api/analyze?repo=owner/name
       "kind": "agent",
       "url": "https://claude.com/claude-code",
       "commits": 25,
+      "models": [
+        { "name": "Claude Fable 5.2", "commits": 16 },
+        { "name": "Claude Opus 5.5", "commits": 1 }
+      ],
       "files": [".claude/settings.json"],
       "hints": []
     }
@@ -79,7 +83,7 @@ GET /api/analyze?repo=owner/name
 }
 ```
 
-The TypeScript definition is `Report` in [`packages/core/src/types.ts`](../packages/core/src/types.ts); signal ids are documented in [SCORING.md](SCORING.md). `repo.fullName` is the canonical name: GitHub renames are followed, so `facebook/react` returns `react/react`.
+The TypeScript definition is `Report` in [`packages/core/src/types.ts`](../../packages/core/src/types.ts); signal ids are documented in [scoring.md](scoring.md) and tool ids in [detectors.md](detectors.md). `tools[].models` lists the AI models named in that tool's commit signatures (empty when the tool does not name one). `repo.fullName` is the canonical name: GitHub renames are followed, so `facebook/react` returns `react/react`.
 
 ### Errors
 
@@ -126,7 +130,18 @@ An SVG badge reading `vibe score | 56/100`, coloured by verdict, cached like the
 
 ## `GET /health`
 
-`{"status": "ok", "modelVersion": "2.0.0"}`.
+`{"status": "ok", "modelVersion": "2.1.0"}`.
+
+## Versioning
+
+- `schemaVersion` changes only when a field is removed, renamed or changes meaning. New fields can appear within a version: ignore the ones you do not know.
+- Reports are cached for up to a day (see [Caching](#caching)), so a response can come from an older model than `/api/health` reports. Check `modelVersion`, and treat fields added after version 2.0.0 as optional.
+- `modelVersion` follows the detection model: a new version can change scores for the same repository.
+
+| Model | Schema | Change                                                                                    |
+| ----- | ------ | ----------------------------------------------------------------------------------------- |
+| 2.1.0 | 2      | Added `tools[].models`, the `evidence.agent-branches` signal and new tool ids (additive). |
+| 2.0.0 | 2      | First TypeScript model.                                                                   |
 
 ## Fair use
 

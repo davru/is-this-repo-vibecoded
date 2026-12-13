@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased · model 2.1.0
+
+### Detection model 2.1.0
+
+- Reports name the AI model when a commit signature does (`Co-Authored-By: Claude Opus 4.5`, `aider (openai/gpt-5.2)`, `Assisted-by: Crush:kimi-k3.1-pro`): new `tools[].models` field, shown on the website, in the CLI and in Markdown reports. Additive: `schemaVersion` stays 2.
+- New signal `evidence.agent-branches`: merges of `copilot/`, `codex/`, `claude/` and `devin/` branches from 2025 on.
+- New tools: Gemini Code Assist, Qwen Code, OpenHands, Factory Droid, Mistral Vibe and Crush. New fingerprints for Codex (`codex@openai.com`, kernel-style `Assisted-by`), Devin, Kiro, Roo Code, opencode, Windsurf and v0, and the Linux kernel `Assisted-by: AGENT:MODEL` trailer for any agent.
+- Fixed: the Gemini CLI release bot (`gemini-cli-robot`) and Gemini Code Assist review suggestions were credited to Gemini CLI; people called Cline or Kiro could be credited to those agents.
+
+### Project
+
+- Open-source groundwork: code of conduct, security policy, issue and pull request templates, Dependabot, package metadata.
+- Documentation reorganised into tutorials, how-to guides, reference and explanation, with a guide to adding detectors and architecture decision records.
+
 ## 2026-12 · Website 2.0, CLI 1.0.0, model 2.0.0
 
 The project was rewritten around one shared TypeScript core.
@@ -10,7 +24,7 @@ The project was rewritten around one shared TypeScript core.
 - New heuristics (agent-style commit bodies, report files, assistant comments, burst histories) and human signs (pre-AI history, contributors) that lower the score instead of being ignored.
 - The score now measures AI-written code _without oversight_; reports include the tools found, the AI involvement level and the evidence behind each signal.
 - Fixed: the root commit was the latest commit in the CLI; merges counted as authored work; the word “ai” matched inside other words; good practices (tests, CI) raised the score.
-- Evaluated on 118 labelled repositories (see docs/SCORING.md).
+- Evaluated on 118 labelled repositories (see docs/reference/scoring.md).
 
 ### Website
 

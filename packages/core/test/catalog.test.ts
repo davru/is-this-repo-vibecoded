@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
-import { analyze, type RepoSnapshot, SIGNAL_CATALOG, SIGNALS_BY_ID } from '../src/index.ts'
+import { analyze, type RepoSnapshot, SIGNAL_CATALOG, SIGNALS_BY_ID, TOOLS } from '../src/index.ts'
 
 const sources = ['signals/evidence.ts', 'signals/heuristics.ts'].map((file) =>
   readFileSync(join(import.meta.dirname, '../src', file), 'utf8'),
@@ -45,5 +45,14 @@ describe('signal catalogue', () => {
         expect(signal.points, `${signal.id} in ${path}`).toBeLessThanOrEqual(high)
       }
     }
+  })
+
+  it('documents every tool in docs/reference/detectors.md', () => {
+    const page = readFileSync(
+      join(import.meta.dirname, '../../../docs/reference/detectors.md'),
+      'utf8',
+    )
+    const missing = TOOLS.filter((tool) => !page.includes(`\`${tool.id}\``)).map((tool) => tool.id)
+    expect(missing).toEqual([])
   })
 })

@@ -5,7 +5,7 @@
  * stats). Without a token it falls back to REST, which has no per-commit stats
  * and a limit of 60 requests per hour per IP.
  *
- * Requests per analysis: ~5 API calls + ~15 raw file downloads (raw files do
+ * Requests per analysis: ~6 API calls + ~15 raw file downloads (raw files do
  * not count against the API rate limit).
  */
 import { MAX_TEXT_LENGTH, textFilesToFetch } from '../files.ts'

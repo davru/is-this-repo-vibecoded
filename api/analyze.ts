@@ -1,4 +1,4 @@
-// GET /api/analyze?repo=owner/name → analysis report (JSON). See docs/API.md.
+// GET /api/analyze?repo=owner/name → analysis report (JSON). See docs/reference/api.md.
 import { handleAnalyze } from './_lib/analyze.ts'
 
 const deps = () => ({ token: process.env.GITHUB_TOKEN || undefined })

@@ -1,13 +1,18 @@
 # Changelog
 
-## Unreleased · model 2.1.0
+## 2026-12-13 · CLI 1.1.0, model 2.1.0
 
 ### Detection model 2.1.0
 
 - Reports name the AI model when a commit signature does (`Co-Authored-By: Claude Opus 4.5`, `aider (openai/gpt-5.2)`, `Assisted-by: Crush:kimi-k3.1-pro`): new `tools[].models` field, shown on the website, in the CLI and in Markdown reports. Additive: `schemaVersion` stays 2.
 - New signal `evidence.agent-branches`: merges of `copilot/`, `codex/`, `claude/` and `devin/` branches from 2025 on.
 - New tools: Gemini Code Assist, Qwen Code, OpenHands, Factory Droid, Mistral Vibe and Crush. New fingerprints for Codex (`codex@openai.com`, kernel-style `Assisted-by`), Devin, Kiro, Roo Code, opencode, Windsurf and v0, and the Linux kernel `Assisted-by: AGENT:MODEL` trailer for any agent.
+- The same model signed with and without a provider prefix (`kimi-k3`, `moonshotai/kimi-k3`) is counted once.
 - Fixed: the Gemini CLI release bot (`gemini-cli-robot`) and Gemini Code Assist review suggestions were credited to Gemini CLI; people called Cline or Kiro could be credited to those agents.
+
+### Website
+
+- The home search button lines up with the input on desktop; the package-manager tabs no longer show a scrollbar.
 
 ### Project
 

@@ -1,6 +1,6 @@
 {
   "name": "is-this-vibecoded",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Find out how much of a git repository was written by AI, and by which tools. Works on local checkouts and GitHub repos.",
   "type": "module",
   "bin": {

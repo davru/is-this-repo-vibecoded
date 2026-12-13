@@ -1,0 +1,53 @@
+name: Wrong score (false positive or negative)
+description: A repository scores much higher or lower than it should.
+title: "[score] owner/repo: "
+labels: ["detection", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Wrong scores are how the model gets better. Please keep the discussion about the signals, not about the people behind the repository.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: "`owner/repo` on GitHub, or describe the local repository if it is private."
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: What went wrong
+      options:
+        - False positive (scored as AI-built, but it is mostly human work)
+        - False negative (scored as human-made, but it was built with AI)
+        - Wrong tool or model detected
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score and verdict you got
+      placeholder: "72/100, Likely vibe coded"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and how you know
+      description: For example "the history goes back to 2015" or "every commit after March was written with Cursor, but the commits are not signed".
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: Signals that look wrong
+      description: Copy the relevant signals from the report (`npx is-this-vibecoded owner/repo --verbose` shows the evidence behind each one).
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Model version
+      description: Shown at the bottom of the report, or in `modelVersion` in the JSON.
+      placeholder: 2.1.0

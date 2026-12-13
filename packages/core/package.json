@@ -4,6 +4,17 @@
   "private": true,
   "type": "module",
   "description": "Analysis engine shared by isvibecoded.com and the is-this-vibecoded CLI.",
+  "license": "MIT",
+  "author": "davru",
+  "homepage": "https://github.com/davru/is-this-repo-vibecoded/tree/main/packages/core",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davru/is-this-repo-vibecoded.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/davru/is-this-repo-vibecoded/issues"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./local": "./src/sources/local-git.ts"

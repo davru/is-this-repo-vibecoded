@@ -2,6 +2,18 @@
   "name": "@isvibecoded/web",
   "private": true,
   "version": "1.0.0",
+  "description": "The isvibecoded.com website.",
+  "license": "MIT",
+  "author": "davru",
+  "homepage": "https://isvibecoded.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davru/is-this-repo-vibecoded.git",
+    "directory": "apps/web"
+  },
+  "bugs": {
+    "url": "https://github.com/davru/is-this-repo-vibecoded/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

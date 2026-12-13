@@ -17,12 +17,16 @@
   },
   "keywords": [
     "ai",
+    "ai-detection",
     "vibe-coding",
     "vibecoded",
-    "ai-detection",
+    "coding-agents",
     "claude-code",
-    "cursor",
+    "codex",
     "copilot",
+    "cursor",
+    "gemini-cli",
+    "aider",
     "lovable",
     "git",
     "cli"
@@ -35,7 +39,9 @@
     "url": "git+https://github.com/davru/is-this-repo-vibecoded.git",
     "directory": "packages/cli"
   },
-  "bugs": "https://github.com/davru/is-this-repo-vibecoded/issues",
+  "bugs": {
+    "url": "https://github.com/davru/is-this-repo-vibecoded/issues"
+  },
   "devDependencies": {
     "@isvibecoded/core": "workspace:*",
     "esbuild": "0.28.2"

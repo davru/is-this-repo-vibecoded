@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How the score works
+    url: https://isvibecoded.com/methodology
+    about: Every signal, its weight and the known limits of the model.
+  - name: Report a security vulnerability
+    url: https://github.com/davru/is-this-repo-vibecoded/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

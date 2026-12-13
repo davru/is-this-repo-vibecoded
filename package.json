@@ -4,6 +4,16 @@
   "private": true,
   "type": "module",
   "description": "isvibecoded.com and the is-this-vibecoded CLI: one analysis core, two clients.",
+  "license": "MIT",
+  "author": "davru",
+  "homepage": "https://isvibecoded.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davru/is-this-repo-vibecoded.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davru/is-this-repo-vibecoded/issues"
+  },
   "scripts": {
     "dev": "pnpm --filter @isvibecoded/web dev",
     "build": "pnpm --filter @isvibecoded/web build",

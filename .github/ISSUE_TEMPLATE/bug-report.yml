@@ -1,0 +1,43 @@
+name: Bug report
+description: The website, the API, the badge or the CLI does not work as documented.
+title: "[bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Website (isvibecoded.com)
+        - API or badge
+        - CLI (npx is-this-vibecoded)
+        - Development setup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The repository you analyzed, the URL or command you ran, and what happened.
+      placeholder: |
+        1. npx is-this-vibecoded owner/repo
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: Error message, response body or terminal output. Remove any token first.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, or Node.js version, OS and CLI version (`npx is-this-vibecoded --version`).

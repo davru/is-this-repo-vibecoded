@@ -13,7 +13,7 @@
     "@remotion/transitions": "4.0.268",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "remotion": "4.0.268"
+    "remotion": "4.0.410"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",

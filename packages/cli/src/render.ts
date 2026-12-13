@@ -1,4 +1,4 @@
-import { type Report, reportUrl, type Signal, type Verdict } from '@isvibecoded/core'
+import { formatModels, type Report, reportUrl, type Signal, type Verdict } from '@isvibecoded/core'
 import { type Palette, visibleLength } from './color.ts'
 
 export { renderMarkdown, reportUrl, SITE_URL } from '@isvibecoded/core'
@@ -53,6 +53,8 @@ function signalPoints(signal: Signal): string {
 function toolDetail(tool: Report['tools'][number], analyzed: number): string {
   const parts: string[] = []
   if (tool.commits > 0) parts.push(`${tool.commits} of ${analyzed} commits`)
+  const models = formatModels(tool, 2)
+  if (models) parts.push(models)
   if (tool.files.length > 0) {
     const shown = tool.files.slice(0, 2).join(', ')
     parts.push(tool.files.length > 2 ? `${shown} +${tool.files.length - 2}` : shown)

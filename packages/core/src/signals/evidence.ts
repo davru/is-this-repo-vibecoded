@@ -3,10 +3,16 @@
  * accounts, agent configuration files, app-builder templates). These are facts,
  * not guesses, so they carry most of the weight when present.
  */
-import { authoredCommits, identity, shortSha, subject } from '../commits.ts'
+import { authoredCommits, identity, isMerge, shortSha, subject } from '../commits.ts'
 import { findReadme } from '../files.ts'
 import { SELF_DECLARATION, TOOLS, TOOLS_BY_ID, type ToolFingerprint } from '../tools.ts'
-import type { AiInvolvementLevel, DetectedTool, RepoSnapshot, Signal } from '../types.ts'
+import type {
+  AiInvolvementLevel,
+  CommitInfo,
+  DetectedTool,
+  RepoSnapshot,
+  Signal,
+} from '../types.ts'
 
 export interface EvidenceResult {
   tools: DetectedTool[]
@@ -18,6 +24,12 @@ export interface EvidenceResult {
 
 const MAX_FILES_PER_TOOL = 5
 const MAX_EXAMPLES = 5
+/**
+ * Agents that open pull requests from their own branches (Copilot coding agent,
+ * Codex cloud, Devin...) appeared in 2025. Older merges from a branch that
+ * happens to be called `copilot/...` are someone's feature branch.
+ */
+export const AGENT_BRANCHES_SINCE = '2025-01-01'
 
 const SELF_DECLARED_TOOL: Array<[RegExp, string]> = [
   [/chatgpt|gpt-?\d/i, 'chatgpt'],
@@ -35,10 +47,28 @@ const SELF_DECLARED_TOOL: Array<[RegExp, string]> = [
 
 /** Things in .gitignore that only make sense when agents are used locally. */
 const IGNORED_AGENT_FILES =
-  /^\/?(\.claude|claude(\.local)?\.md|\.cursor|\.cursorrules|\.aider[^\s]*|\.windsurf(rules)?|\.roo|\.kiro|\.clinerules|gemini\.md|\.gemini|agents\.md|\.codex|\.github\/copilot-instructions\.md|\.junie|\.amazonq|\.opencode|\.specify)\/?\*?$/i
+  /^\/?(\.claude|claude(\.local)?\.md|\.cursor|\.cursorrules|\.aider[^\s]*|\.windsurf(rules)?|\.roo|\.kiro|\.clinerules|gemini\.md|\.gemini|agents\.md|\.codex|\.github\/copilot-instructions\.md|\.junie|\.amazonq|\.opencode|\.specify|\.qwen|qwen\.md|\.factory|\.openhands|\.augment|\.trae|\.continue)\/?\*?$/i
 
 function matchesAny(patterns: RegExp[] | undefined, text: string): boolean {
   return patterns?.some((pattern) => pattern.test(text)) ?? false
+}
+
+/** Source branch of a merge commit, from GitHub's or git's default merge message. */
+export function mergedBranch(commit: CommitInfo): string | null {
+  const first = subject(commit)
+  const pr = /^Merge pull request #\d+ from [^/\s]+\/(\S+)/.exec(first)
+  if (pr?.[1]) return pr[1]
+  const local = /^Merge (?:remote-tracking )?branch '(?:origin\/)?([^']+)'/.exec(first)
+  return local?.[1] ?? null
+}
+
+/** Normalises a model name taken from a signature: trims it and drops context-window suffixes. */
+export function cleanModelName(raw: string): string {
+  return raw
+    .replace(/\s*\(\d+(?:\.\d+)?[km] context\)\s*$/i, '')
+    .replace(/\[\d+[km]\]$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function chatGptTool(): ToolFingerprint {
@@ -56,6 +86,7 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
         kind: tool.kind,
         url: tool.url,
         commits: 0,
+        models: [],
         files: [],
         hints: [],
       }
@@ -75,7 +106,12 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
     // The generic "🤖 Generated with" footer only counts when no specific tool signed the commit.
     const specific = matched.filter((tool) => tool.id !== 'unspecified')
     const credited = specific.length > 0 ? specific : matched
-    for (const tool of credited) ensure(tool).commits++
+    for (const tool of credited) {
+      const entry = ensure(tool)
+      entry.commits++
+      const model = modelOf(tool, commit.message)
+      if (model) countModel(entry, model)
+    }
     if (credited.length > 0) {
       attributed.push({
         sha: commit.sha,
@@ -85,7 +121,25 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
     }
   }
 
-  // 2. Files: agent instructions, app-builder folders.
+  // 2. Merged pull requests that came from an agent's branch (codex/..., copilot/...).
+  const merges = snapshot.commits.filter(isMerge)
+  const agentMerges: Array<{ sha: string; branch: string; tool: string }> = []
+  for (const merge of merges) {
+    if (merge.date < AGENT_BRANCHES_SINCE) continue
+    const branch = mergedBranch(merge)
+    if (!branch) continue
+    const tool = TOOLS.find((candidate) => matchesAny(candidate.branches, branch))
+    if (!tool) continue
+    agentMerges.push({ sha: merge.sha, branch, tool: tool.name })
+    ensure(tool)
+  }
+  for (const tool of detected.values()) {
+    const count = agentMerges.filter((merge) => merge.tool === tool.name).length
+    if (count > 0)
+      tool.hints.push(`${count} merged pull request${count === 1 ? '' : 's'} from its branches`)
+  }
+
+  // 3. Files: agent instructions, app-builder folders.
   for (const path of snapshot.files) {
     for (const tool of TOOLS) {
       const hit = tool.files?.find((file) => file.pattern.test(path))
@@ -95,7 +149,7 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
     }
   }
 
-  // 3. package.json dependencies (e.g. lovable-tagger).
+  // 4. package.json dependencies (e.g. lovable-tagger).
   const packageJson = snapshot.texts['package.json']
   if (packageJson) {
     try {
@@ -114,7 +168,7 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
     }
   }
 
-  // 4. README: app-builder templates and self-declarations.
+  // 5. README: app-builder templates and self-declarations.
   const readmePath = findReadme(snapshot.files)
   const readme = readmePath ? snapshot.texts[readmePath] : undefined
   let selfDeclared: string | null = null
@@ -134,7 +188,7 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
     }
   }
 
-  // 5. .gitignore entries for agent files (used, but kept out of the repo).
+  // 6. .gitignore entries for agent files (used, but kept out of the repo).
   const ignored = (snapshot.texts['.gitignore'] ?? '')
     .split('\n')
     .map((line) => line.trim())
@@ -165,6 +219,24 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
       evidence: attributed
         .slice(0, MAX_EXAMPLES)
         .map((item) => `${shortSha(item.sha)} · ${item.tools.join(', ')} · ${item.subject}`),
+    })
+  }
+
+  if (agentMerges.length > 0) {
+    const names = [...new Set(agentMerges.map((merge) => merge.tool))]
+    const share = agentMerges.length / merges.length
+    signals.push({
+      id: 'evidence.agent-branches',
+      category: 'evidence',
+      direction: 'ai',
+      strength: share >= 0.2 ? 'strong' : 'moderate',
+      points: share >= 0.2 ? 60 : 40,
+      title: `${agentMerges.length} of the last ${merges.length} merges brought in an AI agent's branch (${names.join(', ')})`,
+      explanation:
+        'Cloud agents such as the Copilot coding agent or Codex open pull requests from branches named after themselves. Merging one means an agent wrote that change.',
+      evidence: agentMerges
+        .slice(0, MAX_EXAMPLES)
+        .map((merge) => `${shortSha(merge.sha)} · ${merge.tool} · ${merge.branch}`),
     })
   }
 
@@ -233,10 +305,25 @@ export function collectEvidence(snapshot: RepoSnapshot): EvidenceResult {
   let level: AiInvolvementLevel = 'none'
   if (platforms.length > 0 || ratio >= 0.5) level = 'pervasive'
   else if (ratio >= 0.2) level = 'frequent'
-  else if (attributed.length > 0) level = 'occasional'
+  else if (attributed.length > 0 || agentMerges.length > 0) level = 'occasional'
   else if (signals.length > 0) level = 'configured'
 
   return { tools, signals, attributedCommits: attributed.length, analyzedCommits, level }
+}
+
+function modelOf(tool: ToolFingerprint, message: string): string | null {
+  for (const pattern of tool.models ?? []) {
+    const raw = pattern.exec(message)?.groups?.model
+    if (raw) return cleanModelName(raw) || null
+  }
+  return null
+}
+
+function countModel(tool: DetectedTool, name: string): void {
+  const existing = tool.models.find((model) => model.name.toLowerCase() === name.toLowerCase())
+  if (existing) existing.commits++
+  else tool.models.push({ name, commits: 1 })
+  tool.models.sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
 }
 
 function hasStrongFile(tool: DetectedTool): boolean {

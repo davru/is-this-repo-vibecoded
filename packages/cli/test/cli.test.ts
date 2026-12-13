@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { analyze } from '@isvibecoded/core'
 import { afterAll, describe, expect, it } from 'vitest'
-import { snapshot } from '../../core/test/helpers.ts'
+import { commit, snapshot } from '../../core/test/helpers.ts'
 import { parseCli, UsageError } from '../src/args.ts'
 import { colorEnabled, createPalette, visibleLength } from '../src/color.ts'
 import { renderMarkdown, renderText, wrap } from '../src/render.ts'
@@ -133,6 +133,21 @@ describe('renderers', () => {
     expect(markdown).toMatch(/^## .+ ada\/demo: \d+\/100/)
     expect(markdown).toContain('| [Claude Code](')
     expect(markdown).toContain('`CLAUDE.md`')
+  })
+
+  it('shows the models named in commit signatures', () => {
+    const signed = analyze(
+      snapshot({
+        commits: [
+          commit({ message: 'Fix\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>' }),
+          commit(),
+        ],
+      }),
+    )
+    expect(renderText(signed, createPalette(false))).toContain('Claude Opus 4.5 ×1')
+    expect(renderMarkdown(signed)).toContain('| Models |')
+    expect(renderMarkdown(signed)).toContain('Claude Opus 4.5 ×1')
+    expect(renderMarkdown(report)).not.toContain('| Models |')
   })
 })
 

@@ -2,12 +2,23 @@
  * GitHub-flavoured Markdown version of a report, shared by the CLI
  * (`--format markdown`) and the website's "Copy as Markdown" button.
  */
-import type { Report, Signal } from './types.ts'
+import type { DetectedTool, Report, Signal } from './types.ts'
 
 export const SITE_URL = 'https://isvibecoded.com'
 
 export function reportUrl(report: Report): string | null {
   return report.repo.fullName ? `${SITE_URL}/${report.repo.fullName}` : null
+}
+
+/**
+ * "Claude Opus 4.5 ×12, Claude Sonnet 4.5 ×3": the models a tool's commits name.
+ * Tolerates reports from before model 2.1.0, which have no `models`.
+ */
+export function formatModels(tool: DetectedTool, max = 3): string {
+  const models = tool.models ?? []
+  const shown = models.slice(0, max).map((model) => `${model.name} ×${model.commits}`)
+  if (models.length > max) shown.push(`+${models.length - max} more`)
+  return shown.join(', ')
 }
 
 function signalPoints(signal: Signal): string {
@@ -27,11 +38,17 @@ export function renderMarkdown(report: Report): string {
     '',
   ]
   if (report.tools.length > 0) {
-    lines.push('| AI tool | Commits | Found in |', '| --- | ---: | --- |')
+    const cell = (text: string) => text.replaceAll('|', '\\|') || '-'
+    const withModels = report.tools.some((tool) => (tool.models ?? []).length > 0)
+    lines.push(
+      `| AI tool | Commits |${withModels ? ' Models |' : ''} Found in |`,
+      `| --- | ---: |${withModels ? ' --- |' : ''} --- |`,
+    )
     for (const tool of report.tools) {
-      const where = [...tool.files.map((file) => `\`${file}\``), ...tool.hints].join(', ') || '-'
+      const where = [...tool.files.map((file) => `\`${file}\``), ...tool.hints].join(', ')
+      const models = withModels ? ` ${cell(formatModels(tool))} |` : ''
       lines.push(
-        `| ${tool.url ? `[${tool.name}](${tool.url})` : tool.name} | ${tool.commits} | ${where.replaceAll('|', '\\|')} |`,
+        `| ${tool.url ? `[${tool.name}](${tool.url})` : tool.name} | ${tool.commits} |${models} ${cell(where)} |`,
       )
     }
     lines.push('')

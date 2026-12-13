@@ -95,6 +95,19 @@ function ToolsCard({ report }: { report: Report }) {
                 </p>
               </>
             )}
+            {/* `models` is missing from reports cached before model 2.1.0. */}
+            {(tool.models ?? []).length > 0 && (
+              <p className={cx('mt-1.5 text-sm', MUTED)}>
+                Models:{' '}
+                {tool.models.map((model, i) => (
+                  <span key={model.name}>
+                    {i > 0 && ', '}
+                    <span className="text-black dark:text-white">{model.name}</span> ×
+                    {model.commits}
+                  </span>
+                ))}
+              </p>
+            )}
             {(tool.files.length > 0 || tool.hints.length > 0) && (
               <p className="mt-3 flex flex-wrap gap-1.5">
                 {tool.files.slice(0, 3).map((file) => (

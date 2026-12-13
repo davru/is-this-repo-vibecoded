@@ -5,7 +5,7 @@
  */
 export { type AnalyzeOptions, analyze, HUMAN_DAMPING, THRESHOLDS } from './analyze.ts'
 export { SIGNAL_CATALOG, SIGNALS_BY_ID, type SignalInfo } from './catalog.ts'
-export { renderMarkdown, reportUrl, SITE_URL } from './markdown.ts'
+export { formatModels, renderMarkdown, reportUrl, SITE_URL } from './markdown.ts'
 export { formatRepoRef, parseRepoRef, type RepoRef, RepoRefError } from './repo-ref.ts'
 export { explainScore, type ScoreExplanation } from './score.ts'
 export { AI_ERA_START, HEURISTICS } from './signals/heuristics.ts'

@@ -94,7 +94,7 @@ export type SignalDirection = 'ai' | 'human'
 export type SignalStrength = 'strong' | 'moderate' | 'weak'
 
 export interface Signal {
-  /** Stable identifier, e.g. `evidence.agent-commits`. Documented in docs/SCORING.md. */
+  /** Stable identifier, e.g. `evidence.agent-commits`. Documented in docs/reference/scoring.md. */
   id: string
   category: SignalCategory
   direction: SignalDirection
@@ -113,6 +113,14 @@ export interface Signal {
 
 export type ToolKind = 'agent' | 'assistant' | 'platform' | 'workflow' | 'config'
 
+/** An AI model named by a commit signature, e.g. "Claude Opus 4.5" or "anthropic/claude-sonnet-4". */
+export interface DetectedModel {
+  /** As written in the signature, without context-window suffixes such as "(1M context)". */
+  name: string
+  /** Attributed commits (of the analyzed window) that name this model. */
+  commits: number
+}
+
 export interface DetectedTool {
   id: string
   name: string
@@ -120,6 +128,12 @@ export interface DetectedTool {
   url: string | null
   /** Commits (of the analyzed window) attributed to this tool. */
   commits: number
+  /**
+   * Models named in this tool's commit signatures, most used first. Empty when
+   * the tool does not sign with a model name. Added in model 2.1.0 (schema 2):
+   * reports produced before that do not have it.
+   */
+  models: DetectedModel[]
   /** Files that point to this tool. */
   files: string[]
   /** Other reasons: README declaration, dependency, bot account... */

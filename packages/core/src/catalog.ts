@@ -21,7 +21,15 @@ export const SIGNAL_CATALOG: SignalInfo[] = [
     direction: 'ai',
     points: [30, 60, 85, 95],
     summary:
-      'Commits signed by an AI agent: Co-Authored-By trailers (Claude, Codex, Copilot, Cursor, Amp...), "Generated with" footers, or commits authored by agent bots (Copilot, Devin, Jules, Lovable...). Scales with the share of recent commits.',
+      'Commits signed by an AI agent: Co-Authored-By and Assisted-by trailers (Claude Code, Codex, Copilot, Cursor, Gemini CLI, Aider, Qwen Code...), "Generated with" footers, or commits authored by agent bots (Copilot, Codex, Devin, Jules, Factory, Lovable...). Scales with the share of recent commits.',
+  },
+  {
+    id: 'evidence.agent-branches',
+    category: 'evidence',
+    direction: 'ai',
+    points: [40, 60],
+    summary:
+      'Merges of branches that cloud agents create for their pull requests (copilot/, codex/, claude/, devin/...), from 2025 on. 60 when they are at least a fifth of the recent merges.',
   },
   {
     id: 'evidence.app-builder',

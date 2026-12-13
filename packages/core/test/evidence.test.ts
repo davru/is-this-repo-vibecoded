@@ -287,7 +287,7 @@ describe('models', () => {
     [
       'Fix\n\nCo-authored-by: aider (anthropic/claude-sonnet-4) <noreply@aider.chat>',
       'aider',
-      'anthropic/claude-sonnet-4',
+      'claude-sonnet-4',
     ],
     [
       'Fix\n\nCo-Authored-By: Gemini 4 Neon <218195315+gemini-cli@users.noreply.github.com>',
@@ -299,6 +299,19 @@ describe('models', () => {
     ['Fix\n\nAssisted-by: SomeAgent:some-model-1', 'unspecified', 'some-model-1'],
   ])('reads the model from %j', (message, id, model) => {
     expect(modelsOf([message], id)).toEqual([{ name: model, commits: 1 }])
+  })
+
+  it('merges the same model signed with and without a provider prefix', () => {
+    expect(
+      modelsOf(
+        [
+          'a\n\nCo-Authored-By: Claude Code (kimi-k3) <noreply@anthropic.com>',
+          'b\n\nCo-Authored-By: Claude Code (moonshotai/kimi-k3) <noreply@anthropic.com>',
+          'c\n\nCo-Authored-By: Claude Code (openrouter/moonshotai/Kimi-K3) <noreply@anthropic.com>',
+        ],
+        'claude-code',
+      ),
+    ).toEqual([{ name: 'kimi-k3', commits: 3 }])
   })
 
   it('leaves models empty when the signature does not name one', () => {

@@ -62,9 +62,14 @@ export function mergedBranch(commit: CommitInfo): string | null {
   return local?.[1] ?? null
 }
 
-/** Normalises a model name taken from a signature: trims it and drops context-window suffixes. */
+/**
+ * Normalises a model name taken from a signature: trims it, drops context-window
+ * suffixes and drops provider prefixes (`moonshotai/kimi-k3`, `openrouter/anthropic/…`),
+ * so the same model signed two ways is counted once.
+ */
 export function cleanModelName(raw: string): string {
   return raw
+    .replace(/^\s*(?:[\w.-]+\/)+(?=[^/\s])/, '')
     .replace(/\s*\(\d+(?:\.\d+)?[km] context\)\s*$/i, '')
     .replace(/\[\d+[km]\]$/i, '')
     .replace(/\s+/g, ' ')

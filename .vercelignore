@@ -4,3 +4,4 @@ docs/
 **/test/
 **/*.test.ts
 .env*
+research/

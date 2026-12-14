@@ -8,6 +8,7 @@
       "!.iteration",
       "!evals/fixtures",
       "!evals/results",
+      "!research/*/results.json",
       "!**/dist",
       "!**/.vercel",
       "!**/public"

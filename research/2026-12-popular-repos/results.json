@@ -1,0 +1,4118 @@
+[
+ {
+  "repo": "multica-ai/andrej-karpathy-skills",
+  "stars": 241037,
+  "language": null,
+  "createdAt": "2026-01-27",
+  "score": 93,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 10,
+  "analyzedCommits": 20,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 10,
+    "models": [
+     {
+      "name": "Claude Opus 4.5",
+      "commits": 9
+     },
+     {
+      "name": "Claude Haiku 4.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Graphify-Labs/graphify",
+  "stars": 160728,
+  "language": "Python",
+  "createdAt": "2026-04-03",
+  "score": 88,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 68,
+  "analyzedCommits": 95,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 66,
+    "models": [
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 48
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 16
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "mattpocock/skills",
+  "stars": 346669,
+  "language": "Shell",
+  "createdAt": "2026-02-03",
+  "score": 88,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 79,
+  "analyzedCommits": 82,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 79,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 79
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "thedotmack/claude-mem",
+  "stars": 122845,
+  "language": "TypeScript",
+  "createdAt": "2025-08-31",
+  "score": 88,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 62,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 61,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 61
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "JuliusBrussee/caveman",
+  "stars": 126642,
+  "language": "Go",
+  "createdAt": "2026-04-04",
+  "score": 86,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 42,
+  "analyzedCommits": 76,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 40,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 36
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "OpenMontageInc/OpenMontage",
+  "stars": 87486,
+  "language": "Python",
+  "createdAt": "2026-03-29",
+  "score": 85,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 6,
+  "analyzedCommits": 13,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 3,
+    "models": [
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 1
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Windsurf",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Leonxlnx/taste-skill",
+  "stars": 129078,
+  "language": "JavaScript",
+  "createdAt": "2026-02-19",
+  "score": 84,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 70,
+  "analyzedCommits": 78,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 66,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 66
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 4,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "career-ops-hq/career-ops",
+  "stars": 88333,
+  "language": "JavaScript",
+  "createdAt": "2026-04-04",
+  "score": 83,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 41,
+  "analyzedCommits": 95,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 41,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 23
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 15
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Qwen Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Egonex-AI/Understand-Anything",
+  "stars": 96364,
+  "language": "TypeScript",
+  "createdAt": "2026-03-15",
+  "score": 83,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 20,
+  "analyzedCommits": 76,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 10,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 8
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 8,
+    "models": []
+   },
+   {
+    "name": "Devin",
+    "commits": 2,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "rtk-ai/rtk",
+  "stars": 89822,
+  "language": "Rust",
+  "createdAt": "2026-01-22",
+  "score": 82,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 16,
+  "analyzedCommits": 51,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 16,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 14
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "tt-a1i/archify",
+  "stars": 109898,
+  "language": "JavaScript",
+  "createdAt": "2026-04-15",
+  "score": 82,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 18,
+  "analyzedCommits": 61,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 18,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 18
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "browser-use/browser-use",
+  "stars": 123424,
+  "language": "Python",
+  "createdAt": "2024-10-31",
+  "score": 80,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 48,
+  "analyzedCommits": 63,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 48,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 34
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 14
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "github/spec-kit",
+  "stars": 155481,
+  "language": "Python",
+  "createdAt": "2025-08-21",
+  "score": 80,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 17,
+  "analyzedCommits": 67,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 13,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 4,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 4
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Spec Kit",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Significant-Gravitas/AutoGPT",
+  "stars": 188503,
+  "language": "Python",
+  "createdAt": "2023-03-16",
+  "score": 80,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 85,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 85,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 36
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "modelcontextprotocol/servers",
+  "stars": 92853,
+  "language": "TypeScript",
+  "createdAt": "2024-11-19",
+  "score": 79,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 14,
+  "analyzedCommits": 14,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 14,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 14
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "OpenHands/OpenHands",
+  "stars": 95514,
+  "language": "TypeScript",
+  "createdAt": "2024-03-13",
+  "score": 78,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 43,
+  "analyzedCommits": 72,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 26,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 15
+     }
+    ]
+   },
+   {
+    "name": "OpenHands",
+    "commits": 21,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 3,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "ChatGPTNextWeb/NextChat",
+  "stars": 88974,
+  "language": "TypeScript",
+  "createdAt": "2023-03-10",
+  "score": 77,
+  "verdict": "high",
+  "involvement": "pervasive",
+  "signedCommits": 38,
+  "analyzedCommits": 70,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 38,
+    "models": [
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 34
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     },
+     {
+      "name": "Claude Opus 4.7",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "stars": 139193,
+  "language": "C++",
+  "createdAt": "2023-03-10",
+  "score": 73,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 23,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Gemini CLI",
+    "commits": 7,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 7,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 7,
+    "models": []
+   },
+   {
+    "name": "Unspecified AI tool",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Qwen4-35B-A3B-GGUF",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "msitarzewski/agency-agents",
+  "stars": 175283,
+  "language": "Shell",
+  "createdAt": "2025-10-13",
+  "score": 73,
+  "verdict": "high",
+  "involvement": "occasional",
+  "signedCommits": 7,
+  "analyzedCommits": 48,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 7,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 5
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "stars": 163504,
+  "language": "Python",
+  "createdAt": "2025-11-30",
+  "score": 73,
+  "verdict": "high",
+  "involvement": "occasional",
+  "signedCommits": 17,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 15,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 9
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 3
+     },
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "stars": 98849,
+  "language": "Python",
+  "createdAt": "2023-02-09",
+  "score": 73,
+  "verdict": "high",
+  "involvement": "frequent",
+  "signedCommits": 40,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 35,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 29
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 7,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "obra/superpowers",
+  "stars": 337516,
+  "language": "Shell",
+  "createdAt": "2025-10-09",
+  "score": 67,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 10,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 9,
+    "models": [
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 5
+     },
+     {
+      "name": "Claude Fable 5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 6,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "anthropics/skills",
+  "stars": 207876,
+  "language": "Python",
+  "createdAt": "2025-09-22",
+  "score": 65,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 9,
+  "analyzedCommits": 66,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 9,
+    "models": [
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "OpenCut-app/OpenCut",
+  "stars": 100422,
+  "language": "TypeScript",
+  "createdAt": "2025-06-22",
+  "score": 65,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 7,
+  "analyzedCommits": 94,
+  "tools": [
+   {
+    "name": "Cursor",
+    "commits": 7,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "karpathy/autoresearch",
+  "stars": 102236,
+  "language": "Python",
+  "createdAt": "2026-03-06",
+  "score": 64,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 3,
+  "analyzedCommits": 29,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 3,
+    "models": [
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/vscode",
+  "stars": 195575,
+  "language": "TypeScript",
+  "createdAt": "2015-09-03",
+  "score": 64,
+  "verdict": "medium",
+  "involvement": "pervasive",
+  "signedCommits": 95,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 95,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "3b1b/manim",
+  "stars": 97722,
+  "language": "Python",
+  "createdAt": "2015-03-22",
+  "score": 63,
+  "verdict": "medium",
+  "involvement": "pervasive",
+  "signedCommits": 68,
+  "analyzedCommits": 93,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 68,
+    "models": [
+     {
+      "name": "Claude Opus 5",
+      "commits": 68
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "electron/electron",
+  "stars": 124345,
+  "language": "C++",
+  "createdAt": "2013-04-12",
+  "score": 63,
+  "verdict": "medium",
+  "involvement": "pervasive",
+  "signedCommits": 72,
+  "analyzedCommits": 94,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 56,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 30
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 10
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 23,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/PowerToys",
+  "stars": 142238,
+  "language": "C",
+  "createdAt": "2019-05-01",
+  "score": 63,
+  "verdict": "medium",
+  "involvement": "pervasive",
+  "signedCommits": 50,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 29,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 21,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "rustdesk/rustdesk",
+  "stars": 135235,
+  "language": "Rust",
+  "createdAt": "2020-09-28",
+  "score": 63,
+  "verdict": "medium",
+  "involvement": "pervasive",
+  "signedCommits": 58,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 57,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 55
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Panniantong/Agent-Reach",
+  "stars": 120147,
+  "language": "Python",
+  "createdAt": "2026-02-24",
+  "score": 62,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 9,
+  "analyzedCommits": 52,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 9,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 9
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "stars": 220176,
+  "language": "TypeScript",
+  "createdAt": "2024-04-15",
+  "score": 60,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 6,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Devin",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "langgenius/dify",
+  "stars": 163031,
+  "language": "Python",
+  "createdAt": "2023-04-12",
+  "score": 59,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 7,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "Devin",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "n8n-io/n8n",
+  "stars": 214089,
+  "language": "TypeScript",
+  "createdAt": "2019-06-22",
+  "score": 59,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 35,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 33,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 27
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 3
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "paperclipai/paperclip",
+  "stars": 121719,
+  "language": "TypeScript",
+  "createdAt": "2026-03-02",
+  "score": 59,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 14,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 13,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 13
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Devin",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "DietrichGebert/ponytail",
+  "stars": 212614,
+  "language": "JavaScript",
+  "createdAt": "2026-06-12",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 6,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cline",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Kiro",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Windsurf",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "gohugoio/hugo",
+  "stars": 90716,
+  "language": "Go",
+  "createdAt": "2013-07-04",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 32,
+  "analyzedCommits": 93,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 31,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 31
+     }
+    ]
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "heygen-com/hyperframes",
+  "stars": 102374,
+  "language": "TypeScript",
+  "createdAt": "2026-03-10",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 6,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 6,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 6
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "huggingface/transformers",
+  "stars": 169810,
+  "language": "Python",
+  "createdAt": "2018-10-29",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 20,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 20,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 19
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "langchain-ai/langchain",
+  "stars": 150772,
+  "language": "Python",
+  "createdAt": "2022-10-17",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 11,
+  "analyzedCommits": 84,
+  "tools": [
+   {
+    "name": "Unspecified AI tool",
+    "commits": 11,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "morluto/rea",
+  "stars": 498827,
+  "language": "TypeScript",
+  "createdAt": "2026-04-14",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 12,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 11,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 10
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "nexu-io/open-design",
+  "stars": 112173,
+  "language": "TypeScript",
+  "createdAt": "2026-04-28",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 3,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 3,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "nodejs/node",
+  "stars": 123669,
+  "language": "JavaScript",
+  "createdAt": "2014-11-26",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 27,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "OpenAI Codex",
+    "commits": 17,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 7,
+    "models": [
+     {
+      "name": "opus-5.5",
+      "commits": 3
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "Unspecified AI tool",
+    "commits": 2,
+    "models": [
+     {
+      "name": "GPT-6",
+      "commits": 1
+     },
+     {
+      "name": "GPT-6-Sol",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "twbs/bootstrap",
+  "stars": 175190,
+  "language": "JavaScript",
+  "createdAt": "2011-07-29",
+  "score": 58,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 29,
+  "analyzedCommits": 92,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 29,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 24
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 2
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "addyosmani/agent-skills",
+  "stars": 124651,
+  "language": "JavaScript",
+  "createdAt": "2026-02-15",
+  "score": 57,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 7,
+  "analyzedCommits": 47,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 7,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 5
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "stars": 322589,
+  "language": "JavaScript",
+  "createdAt": "2026-01-18",
+  "score": 57,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 38,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Kiro",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Qwen Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "gin-gonic/gin",
+  "stars": 89778,
+  "language": "Go",
+  "createdAt": "2014-06-16",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 17,
+  "analyzedCommits": 82,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 14,
+    "models": [
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 6
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 4
+     },
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 3
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 3,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "home-assistant/core",
+  "stars": 92852,
+  "language": "Python",
+  "createdAt": "2013-09-17",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 33,
+  "analyzedCommits": 92,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 32,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 27
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 4
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 3,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/TypeScript",
+  "stars": 112050,
+  "language": "Go",
+  "createdAt": "2014-06-17",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 28,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 28,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "mui/material-ui",
+  "stars": 99486,
+  "language": "JavaScript",
+  "createdAt": "2014-08-18",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 26,
+  "analyzedCommits": 74,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 26,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 23
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 3
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "oven-sh/bun",
+  "stars": 97361,
+  "language": "Rust",
+  "createdAt": "2021-04-14",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 31,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 31,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "react/react",
+  "stars": 252575,
+  "language": "JavaScript",
+  "createdAt": "2013-05-24",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "frequent",
+  "signedCommits": 25,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 25,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 16
+     },
+     {
+      "name": "kimi-k3",
+      "commits": 2
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "ruvnet/RuView",
+  "stars": 107347,
+  "language": "Rust",
+  "createdAt": "2025-06-07",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 72,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "ultraworkers/claw-code",
+  "stars": 194513,
+  "language": "Rust",
+  "createdAt": "2026-03-31",
+  "score": 56,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "clash-verge-rev/clash-verge-rev",
+  "stars": 164330,
+  "language": "TypeScript",
+  "createdAt": "2023-11-21",
+  "score": 55,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 5,
+  "analyzedCommits": 68,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 5,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "pingdotgg/t3code",
+  "stars": 99783,
+  "language": "TypeScript",
+  "createdAt": "2026-02-08",
+  "score": 55,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 5,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 4,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Unspecified AI tool",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "koala73/worldmonitor",
+  "stars": 94529,
+  "language": "TypeScript",
+  "createdAt": "2026-01-08",
+  "score": 54,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "cheaper-inference/OmniRoute",
+  "stars": 93971,
+  "language": "TypeScript",
+  "createdAt": "2026-02-13",
+  "score": 53,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 51,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "harry0703/MoneyPrinterTurbo",
+  "stars": 149105,
+  "language": "Python",
+  "createdAt": "2024-03-11",
+  "score": 53,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 16,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 13,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 8
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 4
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "unclecode/crawl4ai",
+  "stars": 88976,
+  "language": "Python",
+  "createdAt": "2024-05-09",
+  "score": 51,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 67,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "hacksider/Deep-Live-Cam",
+  "stars": 99518,
+  "language": "Python",
+  "createdAt": "2023-09-24",
+  "score": 50,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 8,
+  "analyzedCommits": 79,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 8,
+    "models": [
+     {
+      "name": "Claude Opus 4.7",
+      "commits": 5
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "ollama/ollama",
+  "stars": 190164,
+  "language": "Go",
+  "createdAt": "2023-06-26",
+  "score": 50,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 16,
+  "analyzedCommits": 89,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 16,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 16
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "garrytan/gstack",
+  "stars": 143938,
+  "language": "TypeScript",
+  "createdAt": "2026-03-11",
+  "score": 49,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "NousResearch/hermes-agent",
+  "stars": 271908,
+  "language": "Python",
+  "createdAt": "2025-07-22",
+  "score": 48,
+  "verdict": "medium",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "earendil-works/pi",
+  "stars": 127070,
+  "language": "TypeScript",
+  "createdAt": "2025-08-09",
+  "score": 45,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "odysseus-dev/odysseus",
+  "stars": 96419,
+  "language": "Python",
+  "createdAt": "2026-05-31",
+  "score": 45,
+  "verdict": "medium",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 84,
+  "tools": []
+ },
+ {
+  "repo": "mermaid-js/mermaid",
+  "stars": 91447,
+  "language": "TypeScript",
+  "createdAt": "2014-11-01",
+  "score": 44,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 10,
+  "analyzedCommits": 58,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 10,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 10
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "PaddlePaddle/PaddleOCR",
+  "stars": 94406,
+  "language": "Python",
+  "createdAt": "2020-05-08",
+  "score": 44,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 13,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 9,
+    "models": [
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 5
+     },
+     {
+      "name": "Claude Sonnet 4.6",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 4.7",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commits": 4,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "shadcn-ui/ui",
+  "stars": 130574,
+  "language": "TypeScript",
+  "createdAt": "2023-01-04",
+  "score": 44,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 38,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "localsend/localsend",
+  "stars": 103796,
+  "language": "Dart",
+  "createdAt": "2022-12-16",
+  "score": 43,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "666ghj/MiroFish",
+  "stars": 88194,
+  "language": "Python",
+  "createdAt": "2025-11-26",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 0,
+  "analyzedCommits": 73,
+  "tools": [
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "anomalyco/opencode",
+  "stars": 232940,
+  "language": "Rust",
+  "createdAt": "2025-04-30",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "OpenCode",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "axios/axios",
+  "stars": 109388,
+  "language": "JavaScript",
+  "createdAt": "2014-08-18",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 9,
+  "analyzedCommits": 59,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 8,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 5
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "louislam/uptime-kuma",
+  "stars": 95528,
+  "language": "JavaScript",
+  "createdAt": "2021-07-03",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 6,
+  "analyzedCommits": 75,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 6,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 3
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "mrdoob/three.js",
+  "stars": 121125,
+  "language": "JavaScript",
+  "createdAt": "2010-03-23",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 17,
+  "analyzedCommits": 93,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 17,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 15
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "pytorch/pytorch",
+  "stars": 105982,
+  "language": "Python",
+  "createdAt": "2016-08-13",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 16,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 16,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 11
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 2
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 1
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Stirling-Tools/Stirling-PDF",
+  "stars": 98795,
+  "language": "TypeScript",
+  "createdAt": "2023-01-27",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 83,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "supabase/supabase",
+  "stars": 115958,
+  "language": "TypeScript",
+  "createdAt": "2019-10-12",
+  "score": 42,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 17,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 17,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 12
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 4
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "debpalash/VoiceStudio",
+  "stars": 127345,
+  "language": "Python",
+  "createdAt": "2026-04-09",
+  "score": 41,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 60,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "langflow-ai/langflow",
+  "stars": 157265,
+  "language": "Python",
+  "createdAt": "2023-02-08",
+  "score": 41,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 3,
+  "analyzedCommits": 97,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 3,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "openai/codex",
+  "stars": 138378,
+  "language": "Rust",
+  "createdAt": "2025-04-13",
+  "score": 41,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "stablyai/orca",
+  "stars": 181225,
+  "language": "TypeScript",
+  "createdAt": "2026-03-17",
+  "score": 41,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "farion1231/cc-switch",
+  "stars": 161100,
+  "language": "Rust",
+  "createdAt": "2025-08-04",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "ohmyzsh/ohmyzsh",
+  "stars": 191185,
+  "language": "Shell",
+  "createdAt": "2009-08-28",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 5,
+  "analyzedCommits": 94,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 4
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "openclaw/openclaw",
+  "stars": 396135,
+  "language": "TypeScript",
+  "createdAt": "2025-11-24",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "opencv/opencv",
+  "stars": 92042,
+  "language": "C++",
+  "createdAt": "2012-07-19",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 7,
+  "analyzedCommits": 65,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 7,
+    "models": [
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 4
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 3
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "react/react-native",
+  "stars": 127115,
+  "language": "C++",
+  "createdAt": "2015-01-09",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 10,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 10,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 9
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "zed-industries/zed",
+  "stars": 96791,
+  "language": "Rust",
+  "createdAt": "2021-02-20",
+  "score": 40,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 5,
+  "analyzedCommits": 99,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     },
+     {
+      "name": "Claude Sonnet 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "Factory Droid",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "Comfy-Org/ComfyUI",
+  "stars": 151243,
+  "language": "Python",
+  "createdAt": "2023-01-17",
+  "score": 39,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "infiniflow/ragflow",
+  "stars": 95531,
+  "language": "Go",
+  "createdAt": "2023-12-12",
+  "score": 39,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Roo Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "deepseek-ai/deepseek-harness",
+  "stars": 294695,
+  "language": "TypeScript",
+  "createdAt": "2026-08-13",
+  "score": 38,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 63,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "pbakaus/impeccable",
+  "stars": 126287,
+  "language": "Rust",
+  "createdAt": "2025-11-16",
+  "score": 38,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 60,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Devin",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Kiro",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenCode",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "tailwindlabs/tailwindcss",
+  "stars": 99157,
+  "language": "TypeScript",
+  "createdAt": "2017-10-06",
+  "score": 38,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 5,
+  "analyzedCommits": 55,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 5,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 2
+     },
+     {
+      "name": "Claude Opus 5",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "astral-sh/uv",
+  "stars": 93283,
+  "language": "Rust",
+  "createdAt": "2023-10-02",
+  "score": 37,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "openai/whisper",
+  "stars": 114696,
+  "language": "Python",
+  "createdAt": "2022-09-16",
+  "score": 36,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 99,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 1,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "ant-design/ant-design",
+  "stars": 100575,
+  "language": "TypeScript",
+  "createdAt": "2015-04-24",
+  "score": 33,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 4,
+  "analyzedCommits": 85,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 4,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 4
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "anthropics/claude-code",
+  "stars": 159219,
+  "language": "TypeScript",
+  "createdAt": "2025-02-22",
+  "score": 30,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 99,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "excalidraw/excalidraw",
+  "stars": 137390,
+  "language": "TypeScript",
+  "createdAt": "2020-01-02",
+  "score": 29,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 3,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Claude Fable 5.1",
+      "commits": 2
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "fatedier/frp",
+  "stars": 111215,
+  "language": "Go",
+  "createdAt": "2015-12-21",
+  "score": 29,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 99,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "vercel/next.js",
+  "stars": 144022,
+  "language": "JavaScript",
+  "createdAt": "2016-10-05",
+  "score": 29,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Cursor",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "OpenAI Codex",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "flutter/flutter",
+  "stars": 181609,
+  "language": "Dart",
+  "createdAt": "2015-03-06",
+  "score": 28,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "Gemini Code Assist",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "immich-app/immich",
+  "stars": 121382,
+  "language": "TypeScript",
+  "createdAt": "2022-02-03",
+  "score": 28,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 73,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/playwright",
+  "stars": 102475,
+  "language": "TypeScript",
+  "createdAt": "2019-11-15",
+  "score": 28,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Fable 5.2",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "torvalds/linux",
+  "stars": 257900,
+  "language": "C",
+  "createdAt": "2011-09-04",
+  "score": 27,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 50,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "angular/angular",
+  "stars": 101553,
+  "language": "TypeScript",
+  "createdAt": "2014-09-18",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Google Antigravity",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "denoland/deno",
+  "stars": 109124,
+  "language": "Rust",
+  "createdAt": "2018-05-15",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 99,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "golang/go",
+  "stars": 139470,
+  "language": "Go",
+  "createdAt": "2014-08-19",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/markitdown",
+  "stars": 201682,
+  "language": "Python",
+  "createdAt": "2024-11-13",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 97,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 1,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "rust-lang/rust",
+  "stars": 122653,
+  "language": "Rust",
+  "createdAt": "2010-06-16",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 39,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Claude Code",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "tensorflow/tensorflow",
+  "stars": 201325,
+  "language": "C++",
+  "createdAt": "2015-11-07",
+  "score": 26,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   },
+   {
+    "name": "Gemini CLI",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "nvm-sh/nvm",
+  "stars": 96331,
+  "language": "Shell",
+  "createdAt": "2010-04-15",
+  "score": 25,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "stars": 460239,
+  "language": "TypeScript",
+  "createdAt": "2014-12-24",
+  "score": 24,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 77,
+  "tools": [
+   {
+    "name": "Cursor",
+    "commits": 1,
+    "models": []
+   },
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "stars": 128897,
+  "language": "Go",
+  "createdAt": "2014-06-06",
+  "score": 24,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 62,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "sveltejs/svelte",
+  "stars": 90230,
+  "language": "JavaScript",
+  "createdAt": "2016-11-20",
+  "score": 24,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 3,
+  "analyzedCommits": 96,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 3,
+    "models": [
+     {
+      "name": "Claude Opus 4.7",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   },
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "django/django",
+  "stars": 91318,
+  "language": "Python",
+  "createdAt": "2012-04-28",
+  "score": 22,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": [
+   {
+    "name": "GitHub Copilot",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "microsoft/terminal",
+  "stars": 105655,
+  "language": "C++",
+  "createdAt": "2017-08-11",
+  "score": 22,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 98,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "neovim/neovim",
+  "stars": 104354,
+  "language": "Vim Script",
+  "createdAt": "2014-01-31",
+  "score": 22,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 85,
+  "tools": [
+   {
+    "name": "AGENTS.md",
+    "commits": 0,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "tauri-apps/tauri",
+  "stars": 113608,
+  "language": "Rust",
+  "createdAt": "2019-07-13",
+  "score": 21,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 69,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Fable 5",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "2dust/v2rayN",
+  "stars": 122769,
+  "language": "C#",
+  "createdAt": "2019-07-30",
+  "score": 19,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 88,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": []
+   }
+  ]
+ },
+ {
+  "repo": "NationalSecurityAgency/ghidra",
+  "stars": 103006,
+  "language": "Java",
+  "createdAt": "2019-03-01",
+  "score": 19,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 1,
+  "analyzedCommits": 39,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 1,
+    "models": [
+     {
+      "name": "Claude Opus 5.5",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "sherlock-project/sherlock",
+  "stars": 122828,
+  "language": "Python",
+  "createdAt": "2018-12-24",
+  "score": 19,
+  "verdict": "low",
+  "involvement": "occasional",
+  "signedCommits": 2,
+  "analyzedCommits": 60,
+  "tools": [
+   {
+    "name": "Claude Code",
+    "commits": 2,
+    "models": [
+     {
+      "name": "Claude Opus 4.6",
+      "commits": 1
+     },
+     {
+      "name": "Claude Opus 4.8",
+      "commits": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "D4Vinci/Scrapling",
+  "stars": 109370,
+  "language": "Python",
+  "createdAt": "2024-10-13",
+  "score": 16,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 89,
+  "tools": []
+ },
+ {
+  "repo": "open-webui/open-webui",
+  "stars": 161024,
+  "language": "Svelte",
+  "createdAt": "2023-10-06",
+  "score": 12,
+  "verdict": "low",
+  "involvement": "configured",
+  "signedCommits": 0,
+  "analyzedCommits": 99,
+  "tools": []
+ },
+ {
+  "repo": "cloudflare/security-audit-skill",
+  "stars": 87331,
+  "language": "JavaScript",
+  "createdAt": "2026-06-18",
+  "score": 8,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 11,
+  "tools": []
+ },
+ {
+  "repo": "fastapi/fastapi",
+  "stars": 105379,
+  "language": "Python",
+  "createdAt": "2018-12-08",
+  "score": 4,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 94,
+  "tools": []
+ },
+ {
+  "repo": "Genymobile/scrcpy",
+  "stars": 157412,
+  "language": "C",
+  "createdAt": "2017-11-21",
+  "score": 4,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 99,
+  "tools": []
+ },
+ {
+  "repo": "yt-dlp/yt-dlp",
+  "stars": 215368,
+  "language": "Python",
+  "createdAt": "2020-10-26",
+  "score": 4,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 97,
+  "tools": []
+ },
+ {
+  "repo": "react/create-react-app",
+  "stars": 103190,
+  "language": "JavaScript",
+  "createdAt": "2016-07-17",
+  "score": 3,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 75,
+  "tools": []
+ },
+ {
+  "repo": "AUTOMATIC1111/stable-diffusion-webui",
+  "stars": 165435,
+  "language": "Python",
+  "createdAt": "2022-08-22",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 54,
+  "tools": []
+ },
+ {
+  "repo": "bitcoin/bitcoin",
+  "stars": 92420,
+  "language": "C++",
+  "createdAt": "2010-12-19",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 54,
+  "tools": []
+ },
+ {
+  "repo": "d3/d3",
+  "stars": 114135,
+  "language": "Shell",
+  "createdAt": "2010-09-27",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": []
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-R1",
+  "stars": 92088,
+  "language": null,
+  "createdAt": "2025-01-20",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 25,
+  "tools": []
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-V3",
+  "stars": 105032,
+  "language": "Python",
+  "createdAt": "2024-12-26",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 51,
+  "tools": []
+ },
+ {
+  "repo": "godotengine/godot",
+  "stars": 122103,
+  "language": "C++",
+  "createdAt": "2014-01-04",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 8,
+  "tools": []
+ },
+ {
+  "repo": "nvbn/thefuck",
+  "stars": 98236,
+  "language": "Python",
+  "createdAt": "2015-04-08",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": []
+ },
+ {
+  "repo": "PanJiaChen/vue-element-admin",
+  "stars": 90053,
+  "language": "Vue",
+  "createdAt": "2017-04-17",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 99,
+  "tools": []
+ },
+ {
+  "repo": "puppeteer/puppeteer",
+  "stars": 95961,
+  "language": "TypeScript",
+  "createdAt": "2017-05-09",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 81,
+  "tools": []
+ },
+ {
+  "repo": "syncthing/syncthing",
+  "stars": 91698,
+  "language": "Go",
+  "createdAt": "2013-11-26",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 94,
+  "tools": []
+ },
+ {
+  "repo": "TauricResearch/TradingAgents",
+  "stars": 126298,
+  "language": "TypeScript",
+  "createdAt": "2024-12-28",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 95,
+  "tools": []
+ },
+ {
+  "repo": "vuejs/vue",
+  "stars": 211879,
+  "language": "TypeScript",
+  "createdAt": "2013-07-29",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": []
+ },
+ {
+  "repo": "ytdl-org/youtube-dl",
+  "stars": 141761,
+  "language": "Python",
+  "createdAt": "2010-10-31",
+  "score": 0,
+  "verdict": "low",
+  "involvement": "none",
+  "signedCommits": 0,
+  "analyzedCommits": 100,
+  "tools": []
+ }
+]

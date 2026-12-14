@@ -2,6 +2,8 @@
 
 We ran [is-this-vibecoded](https://isvibecoded.com) on the 141 most-starred GitHub repositories that contain software, on 14 December 2026, with detection model 2.1.0. Lists, books, course notes and other non-code repositories were left out (see [Method](#method)).
 
+AI-written code is the new normal, and this study is about curiosity, not blame: which agents and models are in use, and how openly projects credit them. For the record, the tool's own repository scores 87/100: it is built with Claude Code.
+
 ## Key findings
 
 - **85% use AI coding agents in some way.** 120 of 141 repositories commit an agent configuration file (CLAUDE.md, AGENTS.md, `.cursor/rules`, Copilot instructions…) or have commits signed by an AI tool.
@@ -40,7 +42,7 @@ We ran [is-this-vibecoded](https://isvibecoded.com) on the 141 most-starred GitH
 | django/django            |    22 |                 0 / 100 | GitHub Copilot                                           |
 | vuejs/vue                |     0 |                 0 / 100 | none                                                     |
 
-Two things stand out. The companies that build coding agents do not sign their own commits: openai/codex has 0 signed commits in its latest 100 and anthropics/claude-code has 1. And microsoft/vscode signs almost everything: 95 of its latest 100 commits credit GitHub Copilot.
+Signing habits vary a lot. microsoft/vscode credits GitHub Copilot in 95 of its latest 100 commits, about as transparent as a project gets. Others, including the teams behind coding agents such as openai/codex and anthropics/claude-code, rarely add a trailer. How much a repository shows depends on its conventions, not only on how much AI it uses.
 
 ## The highest scores
 
